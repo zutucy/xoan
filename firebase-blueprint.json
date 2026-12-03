@@ -1,0 +1,383 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Member or administrator profile on xoan without sensitive PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "bio": { "type": "string", "maxLength": 300 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["owner", "admin", "member"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "deleted"] },
+        "mustChangePassword": { "type": "boolean" },
+        "recoveredFromUid": { "type": "string", "maxLength": 128 },
+        "recoveredToUid": { "type": "string", "maxLength": 128 },
+        "recoveryDigest": { "type": "string", "maxLength": 128 },
+        "preferences": { "type": "object" },
+        "privacy": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "role", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for user email and recovery metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "recoveryNote": { "type": "string", "maxLength": 300 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry enforcing the two-admin cap.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "mustChangePassword": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "AdminSystemConfig": {
+      "title": "AdminSystemConfig",
+      "description": "Platform-wide configuration and two-administrator slot counter.",
+      "type": "object",
+      "properties": {
+        "maxAdmins": { "type": "number" },
+        "activeAdminCount": { "type": "number" },
+        "ownerEmail": { "type": "string", "maxLength": 254 },
+        "idleThresholdSeconds": { "type": "number" },
+        "qualifiedViewRatio": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["maxAdmins", "activeAdminCount", "ownerEmail", "updatedAt"]
+    },
+    "Invitation": {
+      "title": "Invitation",
+      "description": "Seven-digit one-time invitation or recovery code keyed by HMAC digest.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "codeDigest": { "type": "string", "minLength": 32, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["onboarding", "recovery"] },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "note": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "redeemed", "expired", "revoked"] },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "redeemedByUid": { "type": "string", "maxLength": 128 },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "redeemedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "codeDigest", "type", "status", "createdByUid", "expiresAt", "createdAt"]
+    },
+    "VideoPost": {
+      "title": "VideoPost",
+      "description": "Unified external-URL or uploaded video post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "sourceType": { "type": "string", "enum": ["external", "upload"] },
+        "provider": { "type": "string", "enum": ["youtube", "vimeo", "tiktok", "instagram", "facebook", "direct", "gcs_transcoder", "generic"] },
+        "originalUrl": { "type": "string", "maxLength": 2000 },
+        "externalVideoId": { "type": "string", "maxLength": 256 },
+        "embedUrl": { "type": "string", "maxLength": 2000 },
+        "mediaAssetId": { "type": "string", "maxLength": 128 },
+        "thumbnailUrl": { "type": "string", "maxLength": 2000 },
+        "thumbnailAspectRatio": { "type": "string", "maxLength": 24 },
+        "durationSeconds": { "type": "number" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "subcategory": { "type": "string", "maxLength": 64 },
+        "tags": { "type": "array" },
+        "submittedByUserId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "hideSubmitterPublicly": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["members", "unlisted", "removed"] },
+        "processingStatus": { "type": "string", "enum": ["uploading", "uploaded", "processing", "ready", "failed", "cancelled"] },
+        "publicationStatus": { "type": "string", "enum": ["published", "draft", "removed"] },
+        "capabilities": { "type": "object" },
+        "likesCount": { "type": "number" },
+        "savesCount": { "type": "number" },
+        "qualifiedViewsCount": { "type": "number" },
+        "externalOpensCount": { "type": "number" },
+        "totalWatchSeconds": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "sourceType", "provider", "categoryId", "submittedByUserId", "visibility", "processingStatus", "publicationStatus", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Video discovery category and subcategories.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 240 },
+        "subcategories": { "type": "array" },
+        "order": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "order", "isActive", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded video or image asset metadata stored outside Firestore.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUserId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "mediaType": { "type": "string", "enum": ["video", "image"] },
+        "storageProvider": { "type": "string", "enum": ["gcs", "firebase_storage", "inline_preview"] },
+        "objectKey": { "type": "string", "maxLength": 512 },
+        "originalFilename": { "type": "string", "maxLength": 255 },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "fileSizeBytes": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "aspectRatio": { "type": "string", "maxLength": 24 },
+        "uploadStatus": { "type": "string", "enum": ["selected", "uploading", "uploaded", "failed", "cancelled", "deleted"] },
+        "processingStatus": { "type": "string", "enum": ["pending", "processing", "ready", "failed", "cancelled"] },
+        "playbackUrl": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUserId", "mediaType", "storageProvider", "mimeType", "fileSizeBytes", "uploadStatus", "processingStatus", "createdAt", "updatedAt"]
+    },
+    "VideoLike": {
+      "title": "VideoLike",
+      "description": "Deterministic per-user per-video like record.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userId", "createdAt"]
+    },
+    "SavedVideo": {
+      "title": "SavedVideo",
+      "description": "Private saved video or Watch Later item.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "watchLater": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userId", "createdAt"]
+    },
+    "PinnedVideo": {
+      "title": "PinnedVideo",
+      "description": "Pinned video by owner on their profile.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userId", "createdAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Private watch history & resume progress for a user.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lastPositionSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "progressPercent": { "type": "number" },
+        "verifiedWatchSeconds": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "removedFromContinue": { "type": "boolean" },
+        "lastWatchedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userId", "lastPositionSeconds", "progressPercent", "verifiedWatchSeconds", "completed", "lastWatchedAt", "updatedAt"]
+    },
+    "UserCollection": {
+      "title": "UserCollection",
+      "description": "Private user playlist/collection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "coverUrl": { "type": "string", "maxLength": 2000 },
+        "videoIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "videoIds", "createdAt", "updatedAt"]
+    },
+    "QualifiedView": {
+      "title": "QualifiedView",
+      "description": "24-hour deduplicated qualified view record (7% unique timeline).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dayBucket": { "type": "string", "maxLength": 16 },
+        "coverageRatio": { "type": "number" },
+        "verifiedSeconds": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "videoId", "userId", "dayBucket", "coverageRatio", "verifiedSeconds", "createdAt"]
+    },
+    "UserDailyStat": {
+      "title": "UserDailyStat",
+      "description": "User daily aggregated active platform time and verified watch time.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "activeSeconds": { "type": "number" },
+        "watchSeconds": { "type": "number" },
+        "videosWatched": { "type": "number" },
+        "qualifiedViews": { "type": "number" },
+        "videosShared": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "userId", "activeSeconds", "watchSeconds", "updatedAt"]
+    },
+    "PersonalRecord": {
+      "title": "PersonalRecord",
+      "description": "Monthly active time personal record milestone.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "monthKey": { "type": "string", "minLength": 7, "maxLength": 7 },
+        "activeSeconds": { "type": "number" },
+        "previousRecordSeconds": { "type": "number" },
+        "previousRecordMonth": { "type": "string", "maxLength": 7 },
+        "dismissed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "monthKey", "activeSeconds", "dismissed", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Minimal user notification record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["security", "invitation", "milestone", "announcement", "moderation"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "message", "read", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "User-submitted report on a video post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "enum": ["broken_link", "inappropriate", "spam", "copyright", "misleading", "other"] },
+        "details": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "resolvedByUid": { "type": "string", "maxLength": 128 },
+        "resolutionNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "videoId", "reporterUid", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit record without secrets.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetType": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "result": { "type": "string", "enum": ["success", "failure", "denied"] },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "action", "targetType", "targetId", "result", "createdAt"]
+    },
+    "LegalDocument": {
+      "title": "LegalDocument",
+      "description": "Published legal policy version metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "docType": { "type": "string", "enum": ["terms", "privacy", "copyright"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "effectiveDate": { "type": "string", "minLength": 10, "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "docType", "title", "version", "effectiveDate", "updatedAt"]
+    },
+    "LegalAcceptance": {
+      "title": "LegalAcceptance",
+      "description": "Immutable onboarding user acceptance timestamp for versioned legal documents.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "docType": { "type": "string", "enum": ["terms", "privacy"] },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "acceptedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "docType", "version", "acceptedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User public-safe profile documents" },
+    "/users/{uid}/private/{docId}": { "schema": { "$ref": "#/entities/UserPrivateInfo" }, "description": "Isolated user PII documents" },
+    "/users/{uid}/savedVideos/{videoId}": { "schema": { "$ref": "#/entities/SavedVideo" }, "description": "User saved videos & Watch Later" },
+    "/users/{uid}/pinnedVideos/{videoId}": { "schema": { "$ref": "#/entities/PinnedVideo" }, "description": "User pinned own videos" },
+    "/users/{uid}/watchHistory/{videoId}": { "schema": { "$ref": "#/entities/WatchHistoryEntry" }, "description": "Private watch history & resume progress" },
+    "/users/{uid}/collections/{collectionId}": { "schema": { "$ref": "#/entities/UserCollection" }, "description": "Private user video collections" },
+    "/users/{uid}/dailyStats/{dateKey}": { "schema": { "$ref": "#/entities/UserDailyStat" }, "description": "Daily active & watch stats" },
+    "/users/{uid}/personalRecords/{recordId}": { "schema": { "$ref": "#/entities/PersonalRecord" }, "description": "Monthly active time record milestones" },
+    "/users/{uid}/notifications/{notificationId}": { "schema": { "$ref": "#/entities/UserNotification" }, "description": "User notifications" },
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Authorized admin role registry" },
+    "/adminConfig/{docId}": { "schema": { "$ref": "#/entities/AdminSystemConfig" }, "description": "System configuration and admin cap" },
+    "/invitations/{codeDigest}": { "schema": { "$ref": "#/entities/Invitation" }, "description": "HMAC-hashed 7-digit invitation records" },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/VideoPost" }, "description": "Published and processing video posts" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Video categories" },
+    "/mediaAssets/{assetId}": { "schema": { "$ref": "#/entities/MediaAsset" }, "description": "Uploaded media metadata" },
+    "/videoLikes/{likeId}": { "schema": { "$ref": "#/entities/VideoLike" }, "description": "Deterministic video like records" },
+    "/qualifiedViews/{viewId}": { "schema": { "$ref": "#/entities/QualifiedView" }, "description": "24-hour deduplicated qualified views" },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/ContentReport" }, "description": "Moderation reports" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit logs" },
+    "/legalDocuments/{docType}": { "schema": { "$ref": "#/entities/LegalDocument" }, "description": "Public version metadata for Terms, Privacy, and Copyright" },
+    "/legalAcceptances/{acceptanceId}": { "schema": { "$ref": "#/entities/LegalAcceptance" }, "description": "Immutable user legal acceptance timestamps" }
+  }
+}

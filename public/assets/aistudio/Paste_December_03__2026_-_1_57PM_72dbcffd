@@ -1,0 +1,1041 @@
+# PROMPT 12 — XOAN FINAL ACCESS CONTROL, PRIVATE VIDEO SHARING, COOKIE VERIFICATION, OFFLINE EXPERIENCE, LOADING REDESIGN & COMPLETE PRODUCTION SETUP
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack engineer, authentication and security specialist, frontend performance engineer, browser compatibility engineer and production deployment specialist.
+
+You are working on the EXISTING XOAN project.
+
+This is the final access-control, reliability, performance, offline-experience and production-verification phase.
+
+Do not create a new application.
+
+Do not rebuild the existing project from scratch.
+
+Inspect the current project, its previous requirements, actual authentication implementation, database, routes, deployment configuration and existing features before changing anything.
+
+Your objective is to make XOAN a reliable, private, fast and deployment-ready application.
+
+Every important feature must work with real backend functionality.
+
+Do not create fake functionality or claim unverified success.
+
+---
+
+# 2. ABSOLUTE PRIVACY RULE — INVITATION-ONLY ACCESS
+
+XOAN is a private platform.
+
+Only authorized invited members may access videos and application features.
+
+Sharing a video URL must NEVER automatically grant someone access to the video.
+
+Examples:
+
+- A member shares a XOAN link on WhatsApp.
+- Someone shares the same link on Telegram.
+- Someone opens the URL in a new browser.
+- Someone opens a link on another device.
+- Someone copies a video URL and sends it through another chat.
+
+In every case, the application must verify the visitor's authentication and authorization before displaying private video content.
+
+### Required Rule
+
+**No valid authenticated session = No access to private XOAN content.**
+
+There must be no public access to:
+
+- Home.
+- Explore.
+- Trending.
+- Search results.
+- Video details.
+- Private video thumbnails.
+- Uploaded media.
+- User profiles.
+- Personal statistics.
+- Watch history.
+- Saved videos.
+- Collections.
+- Admin pages.
+- Private APIs.
+
+Do not allow anyone to bypass invitation-based membership by using a shared video URL.
+
+---
+
+# 3. COOKIE AND SESSION CHECK — FIRST PRIORITY
+
+Implement a proper server-side authentication and session verification mechanism.
+
+This is mandatory.
+
+Whenever someone opens a protected route, the application must verify their session before loading private content.
+
+### Required Access Flow
+
+```text
+User Opens XOAN URL
+        |
+        v
+Request Reaches Server
+        |
+        v
+Check Secure Session Cookie
+        |
+        v
+Validate Session Server-Side
+        |
+        +----------------------+
+        |                      |
+        v                      v
+Valid Session             No Valid Session
+        |                      |
+        v                      v
+Check Account Status      Redirect to Entry
+        |                      |
+        v                      v
+Check Permissions         Invitation Screen
+        |                      |
+        v                      v
+Load Authorized Content
+```
+
+### Important Security Rules
+
+Do not check only whether a cookie exists.
+
+A cookie may be:
+
+- Expired.
+- Revoked.
+- Invalid.
+- Tampered with.
+- Associated with a suspended account.
+
+Verify the actual session with the trusted backend.
+
+If XOAN currently uses PostgreSQL sessions:
+
+- Validate the session token.
+- Check its stored hash.
+- Check expiry.
+- Check revocation.
+- Check account status.
+
+If the current application uses Firebase session cookies:
+
+- Verify the cookie through Firebase Admin SDK.
+- Check revocation where required.
+- Verify the authenticated user's status and role.
+
+Preserve the existing authentication architecture.
+
+Do not introduce a duplicate authentication system.
+
+### Cookie Requirements
+
+Use appropriate production cookie attributes:
+
+- HttpOnly.
+- Secure.
+- SameSite.
+- Appropriate Path.
+- Appropriate expiration.
+
+Keep session secrets out of JavaScript and localStorage.
+
+Apply CSRF protection for state-changing requests.
+
+Never rely solely on frontend route guards.
+
+---
+
+# 4. SHARED VIDEO LINKS — WHATSAPP, TELEGRAM AND OTHER APPS
+
+This flow must work correctly.
+
+### Situation A — Member Already Logged In
+
+1. A member shares a XOAN video link.
+2. Another authorized member opens it.
+3. The browser checks the existing secure session.
+4. The server validates membership and account status.
+5. The requested video's authorization is checked.
+6. The video details page opens.
+7. Playback is available according to source capabilities.
+
+The user should not be asked for an invitation code again when their valid session already exists.
+
+### Situation B — Visitor Is Not Logged In
+
+1. A person opens a shared XOAN video URL.
+2. The server checks the session.
+3. No valid session is found.
+4. The person is redirected to the invitation entry screen.
+5. No private video information is loaded.
+6. No private title, thumbnail, uploader or statistics are exposed.
+7. The visitor must obtain a valid invitation from an administrator.
+8. After successful invitation redemption and onboarding, the person can access the platform.
+9. If the invitation was intended for that person and is successfully redeemed, return them to the originally requested video route where appropriate.
+
+### Situation C — Expired or Invalid Session
+
+- Reject the old session.
+- Clear invalid application authentication state.
+- Redirect to the correct entry route.
+- Preserve the intended internal destination safely.
+- Allow existing-member recovery through the approved administrator-issued recovery-code system.
+
+Do not create another user profile during recovery.
+
+### Safe Redirect Requirement
+
+Use a validated internal `next` or return-path parameter.
+
+Only allow approved relative application paths.
+
+Reject external URLs.
+
+Prevent open-redirect attacks.
+
+Never redirect users to arbitrary destinations supplied through a URL parameter.
+
+---
+
+# 5. PUBLIC SOCIAL PREVIEW WITHOUT PRIVATE CONTENT
+
+XOAN has already established social-sharing preview requirements.
+
+Preserve them.
+
+A generic brand preview may remain publicly accessible for WhatsApp, Telegram and other social crawlers.
+
+### Allowed Public Information
+
+- XOAN name.
+- Existing supplied logo.
+- Approved tagline: "A private place for videos."
+- Generic platform description.
+- Approved generic social-sharing image.
+
+### Never Expose Publicly
+
+- Private video titles.
+- Private video thumbnails.
+- Private descriptions.
+- Member names.
+- User identities.
+- Profile details.
+- Watch history.
+- Statistics.
+- Original private media URLs.
+- Signed storage links.
+- Authentication information.
+
+### Open Graph Rules
+
+Provide safe generic Open Graph metadata for protected shared links where necessary.
+
+The public preview must not require exposing the actual private video's metadata.
+
+Actual video access must always require a valid authorized session.
+
+### Cache Rules
+
+Protected responses must use appropriate private/no-store cache controls.
+
+Do not cache authenticated video content in public shared caches.
+
+Do not allow social crawlers to obtain private content through an Open Graph endpoint.
+
+---
+
+# 6. COMPLETE LOADING SCREEN REDESIGN
+
+The current loading experience must be reviewed and redesigned.
+
+I want a simple, refined, professional loading screen.
+
+Not a flashy splash screen.
+
+Not an oversized animated logo.
+
+Not a large loading dashboard.
+
+### Exact Design Direction
+
+- Existing XOAN logo.
+- Small logo presentation.
+- Existing charcoal background.
+- Existing orange accent.
+- Geist Sans.
+- Minimal status text.
+- Small, smooth progress indicator.
+- Comfortable spacing.
+
+### Logo
+
+Use the exact supplied logo.
+
+Suggested presentation:
+
+- Approximately 44–56px logo container.
+- Preserve artwork.
+- Do not distort.
+- Do not crop.
+- Do not generate a replacement logo.
+
+### Loading Indicator
+
+Use a lightweight animation.
+
+Suitable options:
+
+- Small orange progress indicator.
+- Subtle circular loading indicator.
+- Small horizontal progress animation where real progress information is available.
+
+Do not display invented numerical percentages.
+
+### Loading Text
+
+Use contextual messages when useful:
+
+- Starting XOAN...
+- Checking your session...
+- Loading your videos...
+- Restoring your workspace...
+- Connecting...
+
+Do not rapidly change text or flash messages.
+
+Do not show unnecessary loading information after everything is already loaded.
+
+### Important Performance Rule
+
+Do not add an artificial waiting delay to make the loading screen look impressive.
+
+Remove it as soon as the relevant application state is ready.
+
+Do not keep users on the loading screen while unrelated background requests complete.
+
+---
+
+# 7. AUTHENTICATION LOADING AND DATA LOADING
+
+Handle authentication loading separately from ordinary page loading.
+
+### Initial Application Startup
+
+1. Render the minimal application shell.
+2. Check the existing session.
+3. Restore or reject the session.
+4. Load authorized user information.
+5. Display the correct application route.
+
+Do not flash private page content before session verification.
+
+Do not show an incorrect logged-out screen for a valid session.
+
+### API Loading
+
+Use appropriate skeletons for:
+
+- Video cards.
+- Profile information.
+- Statistics.
+- Search results.
+- Collection lists.
+- Notification lists.
+
+Skeleton sizes must match the final components.
+
+### Loading Requirements
+
+- No infinite spinner.
+- No unnecessary full-page blocking.
+- No repeated API requests.
+- No fake progress.
+- No unnecessary reload.
+- No broken content flashing.
+- No layout shifts.
+
+---
+
+# 8. OFFLINE MODE — PRACTICAL AND SAFE IMPLEMENTATION
+
+Add a useful offline experience.
+
+Do not claim that the entire platform works offline.
+
+The offline experience should allow the application to remain understandable and recover gracefully when the internet connection is interrupted.
+
+## 8.1 Offline Detection
+
+Use:
+
+- Browser online/offline events.
+- Actual network request results.
+- Appropriate connection checks.
+
+Do not rely only on `navigator.onLine` as proof that the backend is reachable.
+
+### Offline Indicator
+
+Display a subtle status indicator:
+
+`You're offline`
+
+When the connection returns:
+
+`Connection restored`
+
+Keep notifications small and non-intrusive.
+
+## 8.2 Offline Page Behaviour
+
+When offline:
+
+- Preserve the currently visible application shell where possible.
+- Show a clear offline message.
+- Provide a Retry button.
+- Avoid repeated failed requests.
+- Keep local non-sensitive drafts where safe.
+- Do not falsely claim that video data is fully synchronized.
+- Do not expose private cached data after the session has been revoked.
+
+## 8.3 Offline Caching
+
+Use a service worker only where appropriate and compatible with the current application setup.
+
+Recommended caching:
+
+- Static application shell.
+- Versioned JavaScript assets.
+- Stylesheets.
+- Public logo assets.
+- Generic non-sensitive images where appropriate.
+
+Do not cache:
+
+- Authenticated API responses.
+- Private video information.
+- Watch history.
+- User statistics.
+- Session cookies.
+- Signed media URLs.
+- Temporary upload credentials.
+- Private profile data.
+- Administrator responses.
+
+Private content must not become available offline to an unauthorized person simply because the browser previously loaded it.
+
+## 8.4 Offline Drafts
+
+Where practical, allow local draft preservation for:
+
+- Unsaved post title.
+- Description.
+- Category selection.
+- Tags.
+
+Do not store sensitive authentication information in local browser storage.
+
+Do not claim a video upload completed while offline.
+
+If a draft is restored, clearly identify it as unsynchronized until the backend confirms saving.
+
+## 8.5 Offline Mutations
+
+Do not silently count likes, saves or views while offline.
+
+Only show successful state changes after server confirmation.
+
+If non-critical actions are temporarily queued, they must use safe idempotency identifiers and show a clearly pending state.
+
+Do not replay duplicate operations after reconnection.
+
+---
+
+# 9. RETRY AND RECOVERY SYSTEM
+
+Create reusable retry behaviour across the application.
+
+### Retry Button
+
+Provide Retry for recoverable failures such as:
+
+- Network request failed.
+- Video metadata request failed.
+- Media processing status check failed.
+- Statistics retrieval failed.
+- Image loading failed.
+- Search request failed.
+
+### Retry Rules
+
+- Retry only appropriate operations.
+- Use exponential backoff where appropriate.
+- Add jitter to repeated background retries.
+- Respect provider `Retry-After` information.
+- Do not retry authentication failures indefinitely.
+- Do not retry invalid data.
+- Avoid duplicate writes.
+- Cancel obsolete requests.
+
+### Application Reload
+
+Provide a safe way to reload the application if necessary.
+
+Before reloading:
+
+- Preserve safe local drafts.
+- Avoid interrupting a legitimate upload without warning.
+- Save available watch progress.
+- Do not delete browser data automatically.
+- Do not clear valid sessions unnecessarily.
+
+Do not add a fake Restart Server button to the normal user interface.
+
+Server restart and application deployment must remain developer/administrator operations.
+
+### Connection Restoration
+
+When the connection returns:
+
+1. Verify connectivity.
+2. Revalidate the session if necessary.
+3. Refresh relevant data.
+4. Resume safe pending operations.
+5. Restore user navigation state.
+6. Display the actual result.
+
+Avoid sending every background request simultaneously.
+
+---
+
+# 10. GLOBAL APPLICATION ERROR MANAGEMENT
+
+Inspect every page and API for unhandled failures.
+
+Provide proper handling for:
+
+### 401 — Unauthorized
+
+- Clear invalid session state.
+- Redirect to invitation or recovery entry.
+- Preserve intended internal route safely.
+
+### 403 — Forbidden
+
+Show a professional access-denied state.
+
+### 404 — Not Found
+
+Show the custom XOAN page-not-found interface.
+
+### 429 — Rate Limited
+
+Respect retry timing.
+
+### 500 — Internal Error
+
+Show a clean error message and request ID.
+
+### 502/503 — Service Unavailable
+
+Display a recoverable service error.
+
+### Network Error
+
+Show offline or connection-failure state.
+
+### Firebase/PostgreSQL Error
+
+Use appropriate safe error handling.
+
+Do not expose private infrastructure information.
+
+### Media Error
+
+Differentiate:
+
+- Unsupported video source.
+- Private video.
+- Removed video.
+- Playback error.
+- Processing failure.
+
+Never display a generic successful state after an error.
+
+---
+
+# 11. SECURITY AND ACCESS TESTING
+
+Test these cases explicitly.
+
+### Shared Link Security
+
+1. Open a private video URL without a cookie.
+2. Verify invitation entry appears.
+3. Verify video details remain hidden.
+4. Verify private thumbnail is not exposed.
+5. Verify direct media URL cannot be used without authorization.
+6. Open the same link with a valid session.
+7. Verify video access works.
+8. Try an expired session.
+9. Verify private content is blocked.
+10. Try a suspended account.
+11. Verify access is blocked.
+12. Try a modified video ID.
+13. Verify unauthorized records remain inaccessible.
+
+### Cache Security
+
+- Check private response headers.
+- Check service-worker cache.
+- Check browser back navigation.
+- Check multiple accounts on the same browser.
+- Verify logout or revocation cannot reveal stale private content.
+
+Clear sensitive in-memory data after authentication invalidation.
+
+Do not rely solely on browser back-button behaviour.
+
+Revalidate authorization when a protected page becomes active again where appropriate.
+
+### Admin and User Sessions
+
+Respect the previously approved rules:
+
+- Administrator logout requires confirmation.
+- Normal members do not have an ordinary manual sign-out control.
+- Normal members maintain persistent sessions.
+- Existing members use a separate recovery process if their session is lost.
+- Consumed invitation codes are never reused.
+
+---
+
+# 12. FIREBASE / DATABASE AUTHENTICATION COMPATIBILITY
+
+Inspect the actual existing authentication system.
+
+Do not introduce a second identity system.
+
+Preserve the application's configured backend and database.
+
+If Firebase Auth is used, verify the server-managed session-cookie mechanism and user status.
+
+If PostgreSQL sessions are used, verify the stored session hash and expiry.
+
+In either case:
+
+- Check server-side session validity.
+- Check user account status.
+- Check authorization.
+- Enforce private route access.
+- Handle revocation.
+- Prevent stale sessions from accessing protected information.
+
+The browser must never decide whether a user is authorized merely because a local variable says they are logged in.
+
+---
+
+# 13. BROWSER AND NAVIGATION STABILITY
+
+Check:
+
+- Direct URL navigation.
+- Page refresh.
+- Back and forward buttons.
+- New tabs.
+- Shared link opening.
+- Multiple tabs.
+- Browser restart.
+- Expired sessions.
+- Slow connections.
+- Offline navigation.
+- Reconnection.
+
+Ensure:
+
+- No blank screens.
+- No redirect loops.
+- No repeated login prompts for a valid session.
+- No private content flash.
+- No broken page after refresh.
+- No infinite loading.
+- No unhandled promise rejection.
+
+Ensure correct route fallback configuration for the existing Vite/server deployment.
+
+Do not change routing architecture unnecessarily.
+
+---
+
+# 14. PERFORMANCE AND FAST STARTUP
+
+Make the application load quickly.
+
+### Requirements
+
+- Minimal startup JavaScript.
+- Lazy-load heavy components.
+- Lazy-load video players.
+- Load visible data first.
+- Use paginated feeds.
+- Cancel obsolete network requests.
+- Prevent duplicate requests.
+- Avoid unnecessary rerenders.
+- Optimize images.
+- Keep application shell lightweight.
+- Avoid unnecessary animations.
+- Avoid unnecessary full-page loading screens.
+
+### Authentication
+
+Session verification should happen before private data is exposed.
+
+However, it must be implemented efficiently.
+
+Do not repeatedly validate the same session on every small UI interaction.
+
+Use an appropriate server-side validation and refresh strategy.
+
+### Database
+
+Optimize:
+
+- Feed queries.
+- Profile queries.
+- Watch history.
+- Statistics.
+- Search.
+- Video details.
+
+Use proper indexes and pagination.
+
+### Media
+
+Do not load full videos before a user opens them.
+
+Use provider-supported playback methods.
+
+---
+
+# 15. COMPLETE FINAL APPLICATION SETUP
+
+Inspect the current package configuration and determine the correct setup process.
+
+Do not automatically switch package managers.
+
+If the project uses `bun.lock`, use Bun.
+
+If it uses `pnpm-lock.yaml`, use pnpm.
+
+If it uses `package-lock.json`, use npm.
+
+Do not replace the existing lockfile unnecessarily.
+
+Provide actual working commands for the current repository.
+
+Verify:
+
+- Dependency installation.
+- Environment configuration.
+- Database connectivity.
+- Database migrations.
+- Authentication setup.
+- Media provider credentials.
+- Development startup.
+- Production build.
+- Test scripts.
+
+Do not invent credentials, project IDs or deployment URLs.
+
+Create or update the `.env.example` with all actual required variables.
+
+Never commit production secrets.
+
+---
+
+# 16. COMPLETE CONSOLE, TERMINAL AND BUILD AUDIT
+
+This is mandatory before declaring the project finished.
+
+Inspect and resolve all genuine errors in:
+
+### Browser Console
+
+- JavaScript errors.
+- React errors.
+- Unhandled promise rejections.
+- Failed API requests.
+- Broken image requests.
+- Authentication errors.
+- Incorrect event handlers.
+- WebSocket failures.
+
+### Terminal
+
+- TypeScript errors.
+- Build errors.
+- Dependency warnings.
+- Server startup failures.
+- Runtime exceptions.
+- Database connection problems.
+- Migration errors.
+- Environment validation failures.
+
+### Vite and Development Runtime
+
+Check previously observed problems where they still exist:
+
+- `__dirname` compatibility warning.
+- HMR WebSocket failure.
+- Unnecessary server restarts.
+- Firebase Auth `DB_TIMEOUT`.
+
+Do not merely suppress these warnings.
+
+Identify their actual cause.
+
+Fix the underlying issue.
+
+Re-run the development environment.
+
+Verify HMR and application startup.
+
+### Security
+
+- Exposed credentials.
+- Unsafe routes.
+- Insecure session handling.
+- Public storage objects.
+- Unauthorized APIs.
+- Cross-user data exposure.
+- Dependency vulnerabilities.
+
+Do not claim a clean console when actual errors remain.
+
+Distinguish harmless external-provider warnings from genuine application errors.
+
+---
+
+# 17. FINAL END-TO-END TESTS
+
+Run complete user journeys.
+
+### Test A — Authorized Member
+
+1. Open a shared XOAN URL.
+2. Verify the valid session cookie.
+3. Open the video.
+4. Play the video.
+5. Navigate to another page.
+6. Test the mini player.
+7. Verify progress.
+8. Refresh.
+9. Verify access remains valid.
+
+### Test B — Unauthorized Visitor
+
+1. Open a shared XOAN URL in a clean browser.
+2. Verify the invitation screen.
+3. Confirm no private content is loaded.
+4. Confirm generic social branding does not reveal video details.
+5. Try direct API access.
+6. Confirm access is denied.
+
+### Test C — Existing Member Recovery
+
+1. Remove or expire the existing session in a test environment.
+2. Open the platform.
+3. Use administrator-issued recovery access.
+4. Restore the original account.
+5. Verify existing posts, history and profile remain intact.
+6. Verify the recovery code cannot be reused.
+
+### Test D — Offline Mode
+
+1. Open the application online.
+2. Disconnect the network.
+3. Verify the offline status.
+4. Attempt to navigate.
+5. Verify protected data is not newly fetched.
+6. Restore the network.
+7. Retry.
+8. Verify the session and content state recover safely.
+
+### Test E — Loading and Performance
+
+1. Open the application with a normal connection.
+2. Verify the loading screen.
+3. Verify it disappears when ready.
+4. Simulate slow network conditions.
+5. Verify skeletons and error states.
+6. Verify no infinite spinner.
+7. Verify no unnecessary reload.
+
+### Test F — Error Handling
+
+Test:
+
+- 401.
+- 403.
+- 404.
+- 429.
+- 500.
+- 503.
+- Offline.
+- API timeout.
+- Media unavailable.
+- Session expiry.
+
+### Test G — Browser Stability
+
+Test:
+
+- Chrome desktop.
+- Chrome mobile or responsive emulation.
+- Tablet viewport.
+- New browser tab.
+- Back/forward.
+- Direct deep links.
+- Browser refresh.
+
+Document any browser-specific limitations.
+
+---
+
+# 18. FINAL PRODUCTION READINESS
+
+After all implementation and testing, inspect the entire application again.
+
+Verify:
+
+- Frontend builds.
+- Backend builds.
+- Database connections work.
+- Migrations work.
+- Admin authentication works.
+- Invitation access works.
+- Shared URLs are protected.
+- Cookie validation works.
+- Video playback works.
+- Uploads work.
+- Analytics work.
+- Loading states work.
+- Offline handling works.
+- Error pages work.
+- Mobile layouts work.
+- No critical security issues remain.
+
+Prepare:
+
+- Production environment variables.
+- Deployment commands.
+- Domain configuration.
+- Secure cookie settings.
+- CORS configuration.
+- Database backup instructions.
+- Media-storage configuration.
+- Health checks.
+- Monitoring instructions.
+- Rollback instructions.
+
+Do not claim successful deployment until it has actually been completed and verified.
+
+---
+
+# 19. REQUIRED FINAL REPORT
+
+Create:
+
+`docs/XOAN_FINAL_ACCESS_OFFLINE_AND_DEPLOYMENT_REPORT.md`
+
+Include:
+
+1. Shared-link access verification.
+2. Cookie/session validation implementation.
+3. Invitation-only protection.
+4. Protected API testing.
+5. Social preview privacy verification.
+6. Loading screen redesign.
+7. Offline-mode implementation.
+8. Retry and recovery implementation.
+9. Browser cache security.
+10. Authentication restoration.
+11. Vite and WebSocket issues.
+12. Firebase or database errors.
+13. Console error audit.
+14. Terminal error audit.
+15. Build results.
+16. Security findings.
+17. Performance measurements.
+18. Browser compatibility results.
+19. Deployment setup.
+20. Remaining limitations.
+
+Use honest statuses:
+
+- Implemented and verified.
+- Implemented but awaiting credentials.
+- Implemented with limitations.
+- Not implemented.
+- Blocked.
+
+---
+
+# 20. NON-NEGOTIABLE RULES
+
+- Do not rebuild XOAN.
+- Do not remove working features.
+- Do not change the logo.
+- Do not change approved colours.
+- Do not change the approved fonts.
+- Do not replace the icon library.
+- Do not create public user access.
+- Do not expose private videos through shared links.
+- Do not trust cookies without server verification.
+- Do not expose signed media URLs.
+- Do not cache private content publicly.
+- Do not reveal private data in social previews.
+- Do not create fake loading progress.
+- Do not create infinite retry loops.
+- Do not silently log out valid members.
+- Do not reuse invitation codes.
+- Do not create duplicate accounts.
+- Do not bypass authentication for convenience.
+- Do not expose stack traces.
+- Do not ignore terminal errors.
+- Do not suppress real browser console errors.
+- Do not claim offline playback works universally.
+- Do not claim all external sources support the same playback controls.
+- Do not mark the application deployment-ready without testing.
+
+---
+
+# 21. FINAL OBJECTIVE
+
+XOAN must behave as a genuinely private and reliable application.
+
+When someone opens a shared XOAN link, the server must check their valid session before providing private content.
+
+Unauthorized visitors must see the invitation entry screen, not the video.
+
+Authenticated members should be able to open shared links directly without repeatedly entering invitation codes.
+
+The loading experience must be minimal, clean and fast.
+
+The offline experience must communicate network problems honestly and recover safely.
+
+Retry, session restoration and error handling must work correctly.
+
+The application must be stable across desktop, tablet and mobile.
+
+All genuine browser console errors, terminal errors, security issues and production blockers must be identified and fixed where possible.
+
+**FINAL REQUIREMENT: Perform a complete final audit, fix every reproducible critical and high-priority issue, verify all essential user journeys and deliver an honest production-readiness report. Do not pretend that any unfinished feature is complete.**

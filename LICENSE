@@ -1,0 +1,10 @@
+# Private Proprietary License — XOAN
+
+Copyright © 2026. All rights reserved.
+
+This software and its associated design assets, documentation, and configuration files constitute private and proprietary materials created for an invitation-only video discovery platform.
+
+Unless explicitly authorized in writing by the platform owner (`[Configuration Required Before Production]`):
+1. Public redistribution, mirroring, resale, sublicensing, or unauthorized commercial deployment is prohibited.
+2. Access to the running service is strictly limited to invited members and authorized administrators.
+3. All open-source dependencies remain subject to their upstream license terms documented in `THIRD_PARTY_NOTICES.md`.

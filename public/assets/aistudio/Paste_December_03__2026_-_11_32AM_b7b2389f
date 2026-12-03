@@ -1,0 +1,1515 @@
+# PROMPT 2 — COMPLETE APPLICATION PAGES, FEATURES, INTERACTIONS & USER FLOWS
+
+## 1. Your Role
+
+Act as a senior product designer, UX architect, frontend engineering lead and application workflow specialist.
+
+Your responsibility is to define the complete application experience, including every page, section, feature, interaction, button, navigation item, modal, user action, permission and important application state.
+
+You must translate the product requirements into a complete, understandable and implementation-ready page-by-page specification.
+
+Do not create a generic dashboard or a collection of disconnected pages.
+
+Every page must have a clear purpose and must connect correctly with the rest of the application.
+
+The product is a private, invitation-only Video Discovery, Sharing and Watching Platform for a small group of friends.
+
+## 2. Important Existing Requirements
+
+The following decisions are already established and must not be changed.
+
+### Platform Access
+
+- Exactly two pre-authorized administrators.
+- Administrators log in using their email and password.
+- Normal users enter using an administrator-generated seven-digit invitation code.
+- Invitation expiry is seven minutes.
+- Each invitation can be redeemed only once.
+- Users receive persistent authenticated sessions after successful onboarding.
+- No public registration.
+
+### Content Sharing
+
+Users can share content through:
+
+1. External video URLs from supported platforms.
+2. Authorized video files uploaded directly from their devices.
+3. Custom thumbnails or images uploaded from their devices.
+
+Both external URLs and uploaded videos must use a consistent post creation and discovery experience.
+
+### Privacy
+
+- Private membership-based platform.
+- No advertisements.
+- No comments.
+- No direct messaging.
+- No public user discovery.
+- No unauthorized media downloading.
+- Users manage their own posts and profile information.
+- Watch history and individual analytics remain private by default.
+- Public-facing video cards must not reveal the identity of the submitting user by default.
+- Internal ownership information must remain available for account management and moderation.
+
+### Visual Identity
+
+Use the existing approved dark charcoal and warm orange colour palette without modification.
+
+Use the exact logo asset supplied by me.
+
+Do not invent a replacement logo or introduce another colour identity.
+
+The full design system and detailed visual rules will be specified in Prompt 3.
+
+---
+
+# 3. Complete Application Navigation
+
+Create a consistent application navigation system.
+
+## Desktop Navigation
+
+Use a left sidebar and top header.
+
+Primary navigation:
+
+1. Home
+2. Explore
+3. Trending
+4. Saved
+5. Continue Watching
+6. Watch History
+
+Additional navigation:
+
+7. Collections
+8. Statistics
+9. Profile
+10. Settings
+
+Provide a prominent Create / Add Video action.
+
+The top header should contain:
+
+- My supplied logo.
+- Global search.
+- Notification access where applicable.
+- User avatar.
+- Account menu.
+- Settings shortcut.
+
+Do not overcrowd the navigation.
+
+## Mobile Navigation
+
+Use a responsive bottom navigation with five primary destinations:
+
+1. Home
+2. Explore
+3. Trending
+4. Saved
+5. More
+
+The More section should provide access to:
+
+- Continue Watching.
+- Watch History.
+- Collections.
+- Statistics.
+- Profile.
+- Settings.
+
+The Create Video action should remain easy to access without covering the main content.
+
+## Tablet Navigation
+
+Use an adaptive collapsed sidebar or bottom navigation depending on available screen space.
+
+Navigation must never overlap the video player, cards or essential controls.
+
+---
+
+# 4. Complete Page Specifications
+
+Every page described below must have a clearly defined purpose, content structure, actions, permissions and appropriate loading, empty, success and error states.
+
+## PAGE 01 — Invitation Entry
+
+Route: `/invite`
+
+### Purpose
+
+Allow a first-time invited member to enter the platform.
+
+### Elements
+
+- Existing supplied logo.
+- Welcome heading.
+- Short platform description.
+- Seven-digit invitation input.
+- Continue button.
+- Clear validation message.
+- Loading state.
+
+### Interactions
+
+- Accept exactly seven numeric digits.
+- Support normal keyboard input and pasting.
+- Validate the entered code through the backend.
+- Display appropriate invalid, expired or already-used messages.
+- Prevent repeated uncontrolled attempts.
+- Show successful verification before moving to onboarding.
+
+### Important Rules
+
+- Do not show a public registration option.
+- Do not expose invitation information.
+- Do not allow users to bypass validation.
+- Do not create an account before successful redemption.
+
+## PAGE 02 — Profile Setup
+
+Route: `/profile-setup`
+
+### Purpose
+
+Collect the minimum information required to create a user's account.
+
+### Fields
+
+- Display name.
+- Unique username.
+- Optional profile image.
+- Optional short bio.
+
+### Actions
+
+- Choose profile image.
+- Edit username.
+- Validate username availability.
+- Save profile.
+- Complete onboarding.
+
+### Rules
+
+- No unnecessary personal information.
+- Do not expose email addresses or sensitive data publicly.
+- Account creation must be completed securely.
+- A successfully redeemed invitation must not accidentally create multiple profiles.
+
+After completion, redirect the member to Home.
+
+## PAGE 03 — Home
+
+Route: `/home`
+
+### Purpose
+
+The primary video discovery and browsing experience.
+
+Home should present relevant, recently shared and interesting content without unnecessary clutter.
+
+### Sections
+
+**A. Recommended For You**
+
+Display videos relevant to the user's interests.
+
+**B. Recently Added**
+
+Show newly published videos.
+
+**C. Continue Watching**
+
+Show previously started videos that are not yet completed.
+
+**D. Popular Today**
+
+Show recently popular content based on verified engagement.
+
+**E. Your Interests**
+
+Display content from categories the user regularly watches.
+
+**F. More To Explore**
+
+Provide additional discovery suggestions, including older content.
+
+### Actions
+
+- Open a video.
+- Save or unsave a video.
+- Like or unlike a video.
+- Open a category.
+- Open a hashtag.
+- Open video details.
+- View additional videos.
+- Access Create Video.
+
+### Behaviour
+
+- Personalized content.
+- Cursor-based pagination.
+- No duplicate cards in the same feed page.
+- Avoid repeatedly showing completed or dismissed recommendations.
+- Maintain appropriate loading and error states.
+
+Home should never become an endless collection of identical recommendations.
+
+## PAGE 04 — Explore
+
+Route: `/explore`
+
+### Purpose
+
+Let users discover both newly shared and older videos.
+
+### Main Sections
+
+- All Videos.
+- Recently Added.
+- Oldest Videos.
+- Popular Videos.
+- Most Viewed.
+- Most Saved.
+- Recently Discovered.
+- Categories.
+- Popular Hashtags.
+
+### Sorting Options
+
+- Newest First.
+- Oldest First.
+- Most Viewed.
+- Most Liked.
+- Most Saved.
+- Most Relevant.
+
+### Filters
+
+- Category.
+- Subcategory.
+- Hashtag.
+- Source website.
+- Date range.
+- Video duration, where available.
+- Content type: External or Uploaded.
+
+### Date Filtering
+
+Provide:
+
+- Today.
+- Last 7 Days.
+- Last 30 Days.
+- This Year.
+- Custom Date Range.
+
+Allow users to reset filters easily.
+
+### Actions
+
+- Open video.
+- Save video.
+- Like video.
+- Open category.
+- Open hashtag.
+- Change sorting.
+- Apply or clear filters.
+
+## PAGE 05 — Trending
+
+Route: `/trending`
+
+### Purpose
+
+Show videos currently receiving genuine attention within the private platform.
+
+### Sections
+
+- Trending Today.
+- Trending This Week.
+- Trending This Month.
+- Most Viewed.
+- Fast Growing.
+- Most Completed.
+- Most Saved.
+
+### Ranking Signals
+
+- Qualified views.
+- Recent view growth.
+- Unique viewers.
+- Actual verified watch time.
+- Completion rate.
+- Likes.
+- Saves.
+- Content freshness.
+
+### Behaviour
+
+Trending must not be based only on lifetime view totals.
+
+Use a configurable ranking system.
+
+Prevent duplicate heartbeat events and repeated refreshes from artificially increasing rankings.
+
+Only use verifiable viewing information for qualified-view calculations.
+
+External opens must be distinguished from verified video views.
+
+Provide time-period switching and clear sorting information.
+
+## PAGE 06 — Global Search
+
+Route: `/search`
+
+### Purpose
+
+Provide a fast, useful search experience across all accessible platform videos.
+
+### Search Fields
+
+- Video title.
+- Description.
+- Categories.
+- Subcategories.
+- Hashtags.
+- Custom tags.
+- Source platform.
+- Relevant video metadata.
+
+### Search Features
+
+- Autocomplete.
+- Search suggestions.
+- Recently searched terms.
+- Popular hashtags.
+- Search history management.
+- Clear search.
+- Fast results.
+- Pagination.
+- Empty search result suggestions.
+
+### Filters
+
+- Newest.
+- Oldest.
+- Most Viewed.
+- Most Liked.
+- Most Saved.
+- Category.
+- Source.
+- Date Range.
+- Duration, where available.
+
+### Important
+
+Search results must respect the member-only content restrictions.
+
+Private viewing history and other users' private analytics must never appear in search results.
+
+## PAGE 07 — Video Details and Playback
+
+Route: `/videos/[id]`
+
+### Purpose
+
+Provide a dedicated location for watching and understanding an individual video.
+
+### Page Structure
+
+**A. Video Player**
+
+Display the video in a large responsive player.
+
+**B. Video Information**
+
+- Title.
+- Description.
+- Category.
+- Hashtags.
+- Source website.
+- Video duration.
+- Original source link.
+- Published date.
+
+Do not reveal the submitting user's identity publicly by default.
+
+**C. Engagement**
+
+- Like/unlike.
+- Save/unsave.
+- Share link.
+- Pin where the post owner is authorized.
+- More options.
+
+**D. Discovery**
+
+- Related videos.
+- Similar categories.
+- More from relevant interests.
+
+Do not add comments.
+
+### Player Controls
+
+Where supported:
+
+- Play/Pause.
+- Seek bar.
+- Volume.
+- Mute.
+- Fullscreen.
+- Playback speed.
+- Available video quality.
+- Captions.
+- Picture-in-Picture.
+- Resume playback.
+- Theater mode.
+
+Speed options:
+
+- 0.5x
+- 0.75x
+- 1x
+- 1.25x
+- 1.5x
+- 1.75x
+- 2x
+
+Do not promise controls that the original provider does not support.
+
+### Unsupported Sources
+
+When in-platform playback is unavailable:
+
+- Show a clear explanation.
+- Display the original source name.
+- Show the destination domain.
+- Provide Cancel.
+- Provide Open Original Video.
+- Open the external destination in a safe new tab.
+
+Do not silently redirect users.
+
+### Playback Behaviour
+
+- Maintain the last valid playback position.
+- Record supported player events.
+- Save progress at sensible intervals.
+- Pause tracking when playback pauses.
+- Do not count seeking as actual watching.
+- Respect browser visibility and provider capabilities.
+- Handle player errors and unavailable videos gracefully.
+
+## PAGE 08 — Create / Add Video
+
+Route: `/share`
+
+This is one of the most important application pages.
+
+Provide two clearly separated creation methods.
+
+### METHOD A — Add Through External URL
+
+#### Step 1: Enter URL
+
+- URL input.
+- Paste action.
+- Validate URL button.
+
+#### Step 2: Detect Source
+
+Identify supported video sources.
+
+Validate the provider and source URL.
+
+Do not fetch arbitrary URLs without proper security validation.
+
+#### Step 3: Fetch Available Metadata
+
+Where supported, retrieve:
+
+- Video title.
+- Thumbnail.
+- Source.
+- Duration.
+- Creator information.
+- Original URL.
+
+#### Step 4: Edit Details
+
+The user can modify:
+
+- Title.
+- Description.
+- Category.
+- Subcategory.
+- Hashtags.
+- Custom tags.
+- Thumbnail, if permitted.
+
+#### Step 5: Preview
+
+Display an accurate preview of the resulting post card.
+
+#### Step 6: Publish
+
+Validate required fields and publish the post.
+
+If the provider supports neither in-platform embedding nor reliable watch tracking, clearly identify those limitations.
+
+### METHOD B — Upload From Device
+
+Allow users to upload authorized media files directly from:
+
+- Windows PC.
+- Laptop.
+- Android device.
+- iPhone.
+- Supported tablet and browser file pickers.
+
+Provide:
+
+- File selection.
+- Drag and drop on compatible devices.
+- Upload progress.
+- Upload cancellation.
+- Upload retry where supported.
+- File validation.
+- Media preview.
+- Processing status.
+
+### Supported Media
+
+Initially support approved common video formats such as:
+
+- MP4.
+- WebM.
+- MOV, where the processing provider supports it.
+
+Support image formats such as:
+
+- JPEG.
+- PNG.
+- WebP.
+
+The actual supported formats must be verified against the media provider.
+
+### Custom Thumbnail Upload
+
+Allow users to upload their own authorized thumbnail.
+
+Do not force automatic image cropping.
+
+Preserve the original image ratio and display the complete image.
+
+### Upload Workflow
+
+1. Select file.
+2. Validate file.
+3. Create secure upload session.
+4. Upload directly to the approved storage/media service.
+5. Track upload progress.
+6. Wait for media processing.
+7. Retrieve verified processing metadata.
+8. Generate or select a thumbnail.
+9. Show post preview.
+10. Publish after successful processing.
+
+### Upload Status
+
+Support these states:
+
+- Selected.
+- Uploading.
+- Uploaded.
+- Processing.
+- Ready.
+- Failed.
+- Cancelled.
+- Deleted.
+
+Do not publish an unfinished or failed media upload.
+
+### Storage Rules
+
+Original video binaries must not be stored in Neon PostgreSQL.
+
+Store media in the approved media-storage service.
+
+Store metadata, ownership, provider references and processing status in Neon.
+
+### Duplicate Detection
+
+Warn users when the same external video or uploaded asset is already present.
+
+Allow an appropriate safe resolution rather than silently creating duplicates.
+
+## PAGE 09 — Saved Videos
+
+Route: `/saved`
+
+### Purpose
+
+Provide a personal library of saved videos.
+
+### Features
+
+- Saved video grid.
+- Watch Later.
+- Sort by saved date.
+- Sort by publication date.
+- Search saved videos.
+- Filter by category.
+- Remove from saved.
+- Open video.
+
+Saved information is private and user-specific.
+
+Display clear empty states when there are no saved videos.
+
+## PAGE 10 — Continue Watching
+
+Route: `/continue-watching`
+
+### Purpose
+
+Allow users to resume unfinished videos.
+
+### Card Information
+
+- Thumbnail.
+- Title.
+- Duration, where available.
+- Watch progress.
+- Remaining time, where available.
+- Last watched date.
+
+### Actions
+
+- Continue playback.
+- Remove from Continue Watching.
+- Open video details.
+
+Completed videos should normally leave the unfinished list.
+
+For providers that do not support reliable resume information, display the appropriate limitation.
+
+## PAGE 11 — Watch History
+
+Route: `/history`
+
+### Purpose
+
+Provide a private record of previously watched videos.
+
+### Information
+
+- Video title.
+- Thumbnail.
+- Last watched time.
+- Actual verified watch time.
+- Progress.
+- Completion state.
+
+### Actions
+
+- Reopen video.
+- Resume video.
+- Remove individual history entry.
+- Clear history.
+- Search history.
+- Filter by date.
+- Filter by category.
+
+### Privacy
+
+This page must only be accessible to the authenticated user.
+
+It must never expose another user's watch history.
+
+## PAGE 12 — Collections
+
+Route: `/collections`
+
+### Purpose
+
+Let users organize videos into personal collections and playlists.
+
+### Features
+
+- Create collection.
+- Edit collection name.
+- Edit collection description.
+- Add videos.
+- Remove videos.
+- Reorder videos.
+- Delete collection.
+- Open collection.
+- Change collection cover, where supported.
+
+Collections should be private by default.
+
+Do not introduce collaborative editing in the initial release unless explicitly approved later.
+
+## PAGE 13 — Profile
+
+Route: `/profile`
+
+### Purpose
+
+Display the user's own account information and content-management options.
+
+### Sections
+
+- Profile image.
+- Display name.
+- Username.
+- Bio.
+- Joined date.
+- User-created video posts.
+- Pinned own posts.
+- Personal activity summary.
+- Statistics shortcut.
+
+### Profile Actions
+
+- Edit profile.
+- Change avatar.
+- Edit display name.
+- Edit username.
+- Edit bio.
+- Manage own posts.
+- Edit own post.
+- Delete own post.
+- Pin/unpin own post.
+- Open statistics.
+- Manage privacy.
+
+### Content Ownership
+
+A user must only edit or delete their own videos.
+
+Administrators can moderate or remove content under authorized moderation rules.
+
+Do not expose private viewing history through the profile.
+
+Public profile information must respect the account's privacy settings.
+
+## PAGE 14 — Statistics and Activity
+
+Route: `/statistics`
+
+### Purpose
+
+Give every user a detailed view of their own platform activity.
+
+### Time Filters
+
+- Today.
+- Yesterday.
+- This Week.
+- This Month.
+- This Year.
+- All Time.
+- Custom Range.
+
+### Main Metrics
+
+- Total active platform time.
+- Total verified video watch time.
+- Videos watched.
+- Videos shared.
+- Qualified views.
+- Completed videos.
+- Most watched category.
+- Most watched videos.
+- Most active days.
+
+### Charts
+
+- Daily activity.
+- Weekly activity.
+- Monthly activity.
+- Yearly activity.
+- Category-wise watch time.
+- Video completion statistics.
+
+### Personal Records
+
+Calculate the user's highest active-time month.
+
+When a new completed month exceeds the previous personal record:
+
+- Display a congratulations card.
+- Show the new record.
+- Show the previous record.
+- Show total active time.
+- Show the month.
+- Allow dismissal.
+- Display the celebration only once per record.
+
+The user must be able to disable personal-record celebrations.
+
+### Accuracy Rules
+
+- Idle time must not count as active time.
+- Hidden tabs must not count as active platform usage.
+- Video watch time and platform time must remain separate metrics.
+- External video activity must only be counted when legitimate telemetry exists.
+- Do not create fake numbers to fill empty charts.
+
+## PAGE 15 — Settings
+
+Route: `/settings`
+
+### Sections
+
+**Account**
+
+- Profile settings.
+- Username.
+- Account information.
+- Account recovery information where configured.
+- Account deletion.
+
+**Privacy**
+
+- Profile visibility.
+- Public profile information.
+- Personal statistics visibility.
+- Anonymous submission preference.
+- Privacy controls.
+
+**Appearance**
+
+- Existing dark theme.
+- Optional light theme if implemented later.
+- System theme selection.
+
+Do not change the established default colour palette.
+
+**Watching Preferences**
+
+- Default playback speed.
+- Autoplay preferences.
+- Resume playback.
+- Video quality preference where supported.
+
+**Activity**
+
+- Clear watch history.
+- Manage search history.
+- Export personal information where supported.
+
+**Notifications**
+
+- Personal record reminders.
+- Important security notifications.
+- Platform announcements where enabled.
+
+**Accessibility**
+
+- Reduced motion.
+- Keyboard access.
+- Accessible playback controls.
+
+## PAGE 16 — Notifications
+
+Route: `/notifications`
+
+Keep notifications minimal and useful.
+
+Possible notifications:
+
+- Account security events.
+- New invitation/access events.
+- Personal activity milestones.
+- Relevant platform announcements.
+- Administrative moderation updates.
+
+Provide:
+
+- Read/unread state.
+- Mark as read.
+- Clear notification.
+- Manage notification preferences.
+
+Do not generate unnecessary notifications for every video or action.
+
+## PAGE 17 — Admin Login
+
+Route: `/admin/login`
+
+Separate from normal user entry.
+
+### Fields
+
+- Admin email.
+- Password.
+- Login button.
+
+### Security
+
+- Only the two pre-authorized accounts.
+- No public admin registration.
+- Secure sessions.
+- Login rate limiting.
+- Clear authentication errors.
+- Additional admin authentication protection where configured.
+
+## PAGE 18 — Admin Dashboard
+
+Route: `/admin/dashboard`
+
+### Overview Metrics
+
+- Total members.
+- Active members.
+- Total videos.
+- Uploaded videos.
+- External-link videos.
+- Qualified views.
+- Verified watch time.
+- Popular categories.
+- Broken sources.
+- Reported videos.
+- Recent administrative activity.
+
+### Sections
+
+- Recent members.
+- Recent videos.
+- Recent invitations.
+- Content reports.
+- Platform health indicators.
+
+Statistics must be based on actual database records.
+
+## PAGE 19 — Invitation Management
+
+Route: `/admin/invitations`
+
+### Features
+
+- Generate seven-digit invitation.
+- Display expiry.
+- Copy code.
+- View status.
+- View successful redemption.
+- Revoke unused code.
+- Issue existing-user recovery code.
+
+### Statuses
+
+- Active.
+- Redeemed.
+- Expired.
+- Revoked.
+
+Never display stored invitation secrets after the initial creation response.
+
+## PAGE 20 — User Management
+
+Route: `/admin/users`
+
+### Features
+
+- Search members.
+- View user profiles.
+- View account creation date.
+- View account status.
+- Suspend account.
+- Restore account.
+- Revoke active sessions.
+- Review authorized moderation information.
+- Issue account recovery access.
+
+Never allow administrators to change account roles through ordinary user-management forms.
+
+The two primary admin identities must remain protected from unauthorized role changes.
+
+## PAGE 21 — Content Management
+
+Route: `/admin/videos`
+
+### Features
+
+- View all submitted posts.
+- Search videos.
+- Filter by source.
+- Filter by category.
+- Filter by processing status.
+- Inspect broken links.
+- Remove inappropriate content.
+- Review uploader information.
+- Review processing failures.
+- Handle reported posts.
+
+Administrative removal must create an audit log.
+
+## PAGE 22 — Categories and Tags Management
+
+Route: `/admin/categories`
+
+### Features
+
+- Create category.
+- Edit category.
+- Deactivate category.
+- Reorder categories.
+- Create subcategory.
+- Merge or normalize duplicate tags.
+- Review popular hashtags.
+
+Do not delete categories in a way that silently breaks existing video relationships.
+
+## PAGE 23 — Reports
+
+Route: `/admin/reports`
+
+Report types:
+
+- Broken link.
+- Inappropriate content.
+- Spam.
+- Copyright concern.
+- Misleading content.
+- Other.
+
+### Report Workflow
+
+1. User submits a report.
+2. Report is stored.
+3. Administrator reviews the report.
+4. Administrator inspects the associated content.
+5. Administrator takes an appropriate action.
+6. Report status is updated.
+7. Action is recorded in the audit log.
+
+## PAGE 24 — Admin Audit Logs
+
+Route: `/admin/audit-logs`
+
+Display:
+
+- Administrator identity.
+- Action.
+- Target record.
+- Timestamp.
+- Result.
+- Relevant safe metadata.
+
+Audit logs must not expose passwords, raw invitation codes or session secrets.
+
+## PAGE 25 — Platform Health
+
+Route: `/admin/system`
+
+Display operational information such as:
+
+- Backend availability.
+- Database connectivity.
+- Recent application errors.
+- Media processing status.
+- Failed upload count.
+- Storage usage where available.
+- Scheduled task status.
+
+Never expose private infrastructure credentials or sensitive server information in the dashboard.
+
+---
+
+# 5. Complete User Interaction Rules
+
+Every interactive control must have a real function.
+
+### Video Cards
+
+Available actions:
+
+- Open.
+- Play.
+- Like/unlike.
+- Save/unsave.
+- Share.
+- Pin when authorized.
+- Report.
+- View source information.
+
+### More Options
+
+For a normal user viewing someone else's post:
+
+- Save.
+- Share.
+- Report.
+
+For the post owner:
+
+- Edit.
+- Delete.
+- Pin/unpin.
+- Save/unsave.
+
+For an authorized administrator:
+
+- Review.
+- Remove content.
+- Moderate.
+
+Do not show actions that the user is not authorized to perform.
+
+### Confirmation Dialogs
+
+Use clear confirmation dialogs for destructive actions:
+
+- Delete post.
+- Delete collection.
+- Clear history.
+- Delete account.
+- Remove saved items in bulk.
+- Revoke invitation.
+
+Do not require confirmation for harmless actions such as opening a video.
+
+### Common UI States
+
+Every important page and feature must support:
+
+1. Initial loading.
+2. Skeleton loading.
+3. Empty state.
+4. Successful state.
+5. Validation error.
+6. Network error.
+7. Server error.
+8. Permission denied.
+9. Unavailable content.
+10. Retry where appropriate.
+
+Avoid confusing blank screens and generic error messages.
+
+---
+
+# 6. Complete User Flows
+
+Define the following flows clearly and create diagrams where useful.
+
+## Flow A — New User
+
+Open platform → Invitation screen → Enter seven-digit code → Validate code → Profile setup → Create account → Establish secure session → Home.
+
+## Flow B — Returning User
+
+Open platform → Validate existing session → Home.
+
+If the session is invalid, provide the appropriate access or account-recovery route.
+
+## Flow C — Admin Login
+
+Open admin route → Enter email and password → Backend authentication → Create secure session → Admin Dashboard.
+
+## Flow D — Admin Invitation
+
+Admin Dashboard → Invitations → Generate Code → Copy Code → Share With Friend → Friend Redeems Code.
+
+## Flow E — Share External Video
+
+Home → Create → External URL → Validate → Detect Provider → Retrieve Metadata → Edit Details → Preview → Publish → Video Appears in Discovery.
+
+## Flow F — Upload From Device
+
+Home → Create → Device Upload → Select File → Validate → Secure Upload → Processing → Thumbnail Creation → Preview → Publish → Video Appears in Discovery.
+
+## Flow G — Watch a Video
+
+Home/Explore/Search/Trending → Select Video → Check Playback Capability → Open Embedded Player or External Confirmation → Watch → Save Progress → Update History → Evaluate Qualified View.
+
+## Flow H — Continue Watching
+
+Open Continue Watching → Select Video → Resume From Last Valid Position → Update Progress.
+
+## Flow I — Save Video
+
+Select Video → Click Save → Persist Saved Record → Update Saved Page.
+
+## Flow J — Create Collection
+
+Open Collections → Create Collection → Add Title → Add Videos → Save → Open Collection.
+
+## Flow K — Search Video
+
+Enter Search Term → Retrieve Results → Apply Filters → Sort → Open Selected Video.
+
+## Flow L — Personal Analytics
+
+Open Statistics → Select Time Range → Retrieve Data → Display Charts and Metrics.
+
+## Flow M — Monthly Personal Record
+
+Complete Month Statistics → Compare Previous Personal Record → Detect New Record → Create Unique Milestone → Show Congratulations Card On Next Visit → Mark As Displayed.
+
+## Flow N — Edit Own Video
+
+Profile → My Posts → Open More Options → Edit → Change Metadata → Save → Update Post.
+
+## Flow O — Delete Own Video
+
+Profile → My Posts → Delete → Confirmation → Backend Ownership Verification → Delete Post → Update Relevant Lists.
+
+## Flow P — Report Content
+
+Open Video → More Options → Report → Select Reason → Submit → Confirmation.
+
+## Flow Q — Account Recovery
+
+Existing Member → Contact Admin → Admin Issues Linked Recovery Code → Verify Existing Account → Restore Access → Create New Session.
+
+## Flow R — Moderation
+
+Admin Dashboard → Reports → Review Content → Take Action → Update Content Status → Save Audit Record.
+
+## Flow S — Account Deletion
+
+Settings → Account → Delete Account → Explain Consequences → Confirm → Process Authorized Deletion → Revoke Sessions → Apply Data Retention Rules.
+
+---
+
+# 7. Important Edge Cases
+
+Specify the expected behavior for all the following situations:
+
+### Invitation
+
+- Invalid code.
+- Expired code.
+- Already redeemed code.
+- Revoked code.
+- Simultaneous redemption.
+- Rate-limited requests.
+- Interrupted onboarding.
+- Recovery code for an existing account.
+
+### External Videos
+
+- Invalid URL.
+- Unsupported source.
+- Private source.
+- Removed source.
+- Embedding disabled.
+- Metadata unavailable.
+- Missing thumbnail.
+- Missing duration.
+- Duplicate URL.
+- Provider unavailable.
+- Playback failure.
+
+### Uploaded Media
+
+- Unsupported file format.
+- File exceeds configured limit.
+- Incorrect file extension.
+- Upload interrupted.
+- User cancels upload.
+- Processing failure.
+- Missing thumbnail.
+- Insufficient storage quota.
+- Duplicate asset.
+- User loses connection.
+- User tries to publish before processing completes.
+- User deletes media during processing.
+
+### User Activity
+
+- Repeated view events.
+- Browser refresh.
+- Video seeking.
+- Playback paused.
+- Background tab.
+- Multiple devices.
+- Repeated save action.
+- Repeated like action.
+- Deleted video in history.
+- Unavailable video in Continue Watching.
+
+### Application
+
+- No search results.
+- No videos available.
+- Empty profile.
+- Slow network.
+- Database temporarily unavailable.
+- Session expiry.
+- Unauthorized route access.
+- Failed API request.
+- Failed image load.
+
+Each situation must have a predictable user-facing response.
+
+---
+
+# 8. Navigation and Content Consistency
+
+The application must maintain consistent behavior between all pages.
+
+Examples:
+
+- Publishing a video updates relevant feeds.
+- Editing a video updates its card and detail page.
+- Deleting a video removes it from discovery results.
+- Removing a saved video updates Saved.
+- Completing a video updates Continue Watching and History.
+- Updating a profile updates its own profile information.
+- Deleting a collection must not automatically delete its underlying videos.
+- Changing category metadata must update relevant discovery filters.
+- Moderating content must prevent it from appearing in normal member feeds.
+- Changing privacy preferences must update public data exposure.
+
+Avoid duplicated or contradictory content states.
+
+---
+
+# 9. UI/UX Requirements for This Stage
+
+The interface should be defined for:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Keep the following principles:
+
+- Consistent navigation.
+- Clear content hierarchy.
+- Reusable component behavior.
+- Predictable button actions.
+- Comfortable spacing.
+- Clear typography.
+- No unnecessary interface elements.
+- No excessive animation.
+- No comments.
+- No direct messaging.
+- No advertising components.
+
+### Important Card Requirements
+
+All standard video cards must follow consistent dimensions and aspect-ratio rules.
+
+- Standard landscape thumbnail frame: 16:9.
+- Never crop important image content.
+- Never stretch thumbnails.
+- Never force portrait videos into a cropped landscape image.
+- Avoid blurred backgrounds.
+- Preserve original media proportions.
+- Display the full image wherever possible.
+- Maintain consistent card layouts within each responsive grid.
+
+Detailed visual styles, component measurements and design tokens will be defined in Prompt 3.
+
+---
+
+# 10. Scope Management
+
+Separate all features into three categories.
+
+### Core MVP
+
+Features required for the first working release:
+
+- Invitation entry.
+- Profile setup.
+- Admin authentication.
+- Admin dashboard.
+- Video URL submission.
+- Device media upload.
+- Video processing.
+- Home.
+- Explore.
+- Trending.
+- Search.
+- Video playback.
+- Qualified views.
+- Watch history.
+- Continue Watching.
+- Saved videos.
+- User profile.
+- Statistics.
+- Essential privacy and settings.
+- Moderation.
+- Responsive layouts.
+
+### Recommended First-Version Improvements
+
+- Personal collections.
+- Pinned content.
+- Custom thumbnails.
+- Monthly activity recap.
+- Broken-source indicators.
+- Search autocomplete.
+- Duplicate detection.
+- User data export.
+
+### Future Possibilities
+
+Do not implement automatically:
+
+- Watch Together rooms.
+- Collaborative playlists.
+- Advanced AI recommendations.
+- Native mobile applications.
+- Advanced social discovery.
+- Additional streaming infrastructure.
+
+These require separate approval.
+
+---
+
+# 11. Expected Deliverable
+
+Create a comprehensive document titled:
+
+`COMPLETE_PAGE_SPECIFICATIONS_AND_USER_FLOWS.md`
+
+It must include:
+
+1. Complete navigation structure.
+2. Full page inventory.
+3. Page-by-page specifications.
+4. Every important section on each page.
+5. All buttons and actions.
+6. Component behavior.
+7. User permissions.
+8. Modal and confirmation behavior.
+9. Loading, empty, success and error states.
+10. Complete user-flow diagrams.
+11. Upload workflows.
+12. Video playback workflows.
+13. Analytics workflows.
+14. Admin workflows.
+15. Edge cases.
+16. Navigation consistency rules.
+17. Responsive page behavior.
+18. Core MVP and future-feature classification.
+
+Make the document detailed enough that frontend and backend engineers can use it as a direct implementation reference.
+
+Do not start implementing the application code in this stage.
+
+Do not create fake screenshots or claim that features already work.
+
+Do not silently remove requirements.
+
+If any functionality depends on external video provider limitations, clearly document the restriction and correct fallback behavior.
+
+**Final Objective:**
+
+Produce a complete, carefully structured specification of every application page, feature, user interaction and workflow.
+
+Every page must have a clear purpose. Every button must have a defined action. Every important operation must have a defined result. Every user role must have clearly defined permissions.
+
+The complete application experience should feel like one cohesive, private and professionally designed video platform rather than a collection of unrelated screens.
+:::

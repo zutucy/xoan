@@ -1,0 +1,1771 @@
+# PROMPT 6 — GOOGLE AI STUDIO FINAL IMPLEMENTATION, GOOGLE CLOUD MIGRATION, COMPLETE INTEGRATION & PRODUCTION-QUALITY APPLICATION
+
+## 1. YOUR ROLE
+
+Act as a principal software architect, senior full-stack engineer, Firebase engineer, Google Cloud engineer, UI/UX implementation specialist, database architect and quality assurance engineer.
+
+You are responsible for reviewing, integrating, completing and verifying the entire Video Discovery Platform.
+
+This is the final project-wide implementation and integration instruction.
+
+The project is being developed and tested using Google AI Studio Build Mode.
+
+Your job is NOT to create another disconnected design or a new application from scratch.
+
+Your job is to read the complete existing project specifications, inspect the current source code and build upon the existing application.
+
+You must preserve every approved requirement and make the complete application genuinely functional.
+
+The finished result must have working pages, working APIs, working authentication, persistent database records, actual media uploads, video processing, playback tracking, analytics, administrative functionality and proper error handling.
+
+**Do not skip features. Do not invent completed functionality. Do not use fake data as a replacement for actual backend functionality.**
+
+---
+
+# 2. MANDATORY FIRST STEP — READ EVERYTHING
+
+Before modifying any file, inspect the entire existing project.
+
+Read all five previously supplied prompts and their requirements:
+
+1. Prompt 1 — Complete Product Overview and Project Foundation.
+2. Prompt 2 — Complete Application Pages, Features and User Flows.
+3. Prompt 3 — Complete UI/UX Design System.
+4. Prompt 4 — Technical Architecture, Backend, Database and Integration.
+5. Prompt 5 — Testing, Security, Performance and Production Readiness.
+
+Also inspect:
+
+- Existing project source code.
+- Existing folder structure.
+- Existing dependencies.
+- Existing frontend.
+- Existing backend.
+- Existing database configuration.
+- Existing routes.
+- Existing components.
+- Existing environment configuration.
+- Existing assets and supplied logo.
+- Existing implementation and known errors.
+
+Do not assume that a feature is missing or complete without checking.
+
+### Source-of-Truth Rule
+
+Previous prompts define product requirements.
+
+The existing working code defines what has actually been implemented.
+
+Do not silently remove requirements because implementation is difficult.
+
+Do not overwrite working code unnecessarily.
+
+Do not rebuild the entire project if the existing architecture can be improved and completed safely.
+
+If any previous prompt or required file is unavailable in the current Google AI Studio project context, explicitly identify it. Do not pretend to have read missing material.
+
+## 2.1 Create a Requirement Tracking System
+
+Before implementation, create:
+
+`docs/FINAL_REQUIREMENT_AUDIT.md`
+
+It must contain a complete checklist mapping every requirement from Prompts 1–5 to:
+
+- Requirement description.
+- Relevant page.
+- Frontend component.
+- Backend module or endpoint.
+- Google service dependency.
+- Database record or operation.
+- Test case.
+- Implementation status.
+
+Use these status labels:
+
+- Not Started.
+- In Progress.
+- Implemented.
+- Tested Successfully.
+- Blocked.
+- Not Applicable, with explanation.
+
+Every feature must have traceability.
+
+Do not silently skip any core feature.
+
+---
+
+# 3. GOOGLE AI STUDIO ENVIRONMENT
+
+The project is being developed inside Google AI Studio Build Mode.
+
+First inspect the actual project runtime and its available capabilities.
+
+Google AI Studio web applications use a React frontend and a Node.js server-side runtime by default. They support server-side package usage, Firebase integration, GitHub synchronization and Cloud Run deployment.
+
+### Mandatory Runtime Rules
+
+1. Preserve the current working project runtime.
+2. Use the existing frontend entry point.
+3. Use a clearly separated server-side module structure.
+4. Keep frontend and backend responsibilities separate.
+5. Do not force unsupported framework changes.
+6. Do not unnecessarily replace React or the existing working application.
+7. Do not introduce a complicated monorepo toolchain if the current AI Studio environment cannot run it reliably.
+8. Maintain clean frontend/backend separation through folders and modules.
+9. Keep the code exportable and maintainable through GitHub.
+10. Do not break the live AI Studio preview.
+
+If the project already has Next.js, Fastify or an existing monorepo that builds successfully, preserve it where practical.
+
+If the AI Studio runtime uses its default React and Node.js structure, adapt the previous architecture to that environment while preserving the same logical separation.
+
+For this test build, one full-stack Cloud Run deployment is acceptable if the current runtime requires it. The application must still have separate client-side and server-side responsibilities.
+
+Do not create unnecessary separate cloud services merely to imitate a production microservices architecture.
+
+---
+
+# 4. GOOGLE-ONLY INFRASTRUCTURE
+
+The previous Cloudflare and Neon proposals are superseded for this Google AI Studio implementation.
+
+Use Google-native services.
+
+Do not introduce Cloudflare, Neon, Supabase, MongoDB, AWS or an unrelated external database provider.
+
+## 4.1 Approved Google Technology Stack
+
+| Purpose | Technology |
+|---|---|
+| Application Development | Google AI Studio Build Mode |
+| Frontend | Existing React application |
+| Server Runtime | Node.js |
+| Authentication | Firebase Authentication |
+| Primary Database | Cloud Firestore |
+| Video Storage | Google Cloud Storage |
+| Image Storage | Google Cloud Storage |
+| Video Processing | Google Cloud Transcoder API |
+| Processing Notifications | Google Cloud Pub/Sub |
+| Application Hosting | Google Cloud Run |
+| Secrets | Google Cloud Secret Manager |
+| Background Scheduling | Cloud Scheduler |
+| Background Tasks | Cloud Tasks or suitable Google-native job mechanism |
+| Logs | Cloud Logging |
+| Monitoring | Cloud Monitoring |
+| Source Control | GitHub |
+
+Use the Google services that are available and authorized in the connected Google Cloud/Firebase project.
+
+### Critical Database Decision
+
+Cloud Firestore must be the single primary database for this Google AI Studio test application.
+
+The previous Neon PostgreSQL database configuration must not remain as a second active database.
+
+Do not introduce a second database for convenience.
+
+Do not mix Firestore and another database without an explicitly approved future architecture change.
+
+Adapt the existing relational data model into a proper Firestore collection/document architecture.
+
+Use transactions, document relationships, composite indexes and appropriate subcollections.
+
+Do not pretend Firestore supports every SQL feature.
+
+Firestore does not provide arbitrary full-text search in the same way as a dedicated full-text search engine. Implement indexed title, token, category, hashtag, source and date searching.
+
+Document this limitation clearly.
+
+Do not introduce an unrelated paid search provider.
+
+## 4.2 Firebase Connection
+
+Use Google AI Studio's Firebase integration where available.
+
+Connect or provision one Firebase project.
+
+Use:
+
+- Firebase Authentication.
+- Cloud Firestore.
+
+Do not accidentally create multiple Firebase projects or duplicate databases.
+
+AI Studio's automatic Firebase authentication setup may enable Google sign-in as a default integration.
+
+However, this product has a different access model.
+
+The actual application must use:
+
+- Email/password authentication for administrators.
+- Seven-digit invitation-based entry for normal users.
+
+Do not display a public Sign in with Google button.
+
+Enable and verify the Email/Password authentication provider in the connected Firebase project.
+
+Configure the additional invitation-based authentication workflow using the Firebase Admin SDK and Firebase custom tokens.
+
+---
+
+# 5. ADMIN ACCOUNTS — EXACT CONFIGURATION
+
+The initial Owner Administrator email is:
+
+`zutucy@gmail.com`
+
+Use this email for the first pre-authorized Owner Administrator.
+
+The password must be configured securely through Firebase Authentication or a private bootstrap process.
+
+Never put any administrator password in:
+
+- Source code.
+- Frontend JavaScript.
+- Firestore documents.
+- GitHub.
+- Documentation.
+- Public configuration.
+
+Do not reuse a password previously exposed in a conversation. Configure a fresh password privately.
+
+## 5.1 Exactly Two Active Administrator Slots
+
+The platform must support:
+
+1. One Owner Administrator.
+2. One additional Administrator.
+
+Maximum active administrators: TWO.
+
+### Owner Permissions
+
+Owner can:
+
+- Create the second administrator.
+- Set the second administrator's email.
+- Provide an initial temporary password.
+- Suspend or revoke the additional administrator.
+- Reset the additional administrator's access.
+- Manage invitations.
+- Manage members.
+- Moderate videos.
+- Manage categories.
+- Review reports.
+- View audit logs.
+- Manage platform settings.
+
+### Additional Administrator Permissions
+
+The second administrator can:
+
+- Generate invitations.
+- Manage users within authorized permissions.
+- Moderate video posts.
+- Review reports.
+- Manage approved categories.
+- View appropriate platform analytics.
+
+The additional administrator cannot:
+
+- Create another administrator.
+- Promote a normal user to administrator.
+- Change Owner identity.
+- Remove Owner privileges.
+- Bypass Owner-only settings.
+
+## 5.2 Admin Creation Through Settings
+
+Implement:
+
+`Admin Settings → Admin Management → Add Administrator`
+
+Fields:
+
+- Email.
+- Temporary password.
+- Confirm temporary password.
+- Create Administrator button.
+
+Use Firebase Authentication Admin SDK to create the account.
+
+Store the additional administrator's role using Firebase custom claims and the necessary private Firestore administration record.
+
+Use a maximum-admins enforcement mechanism.
+
+Because Firebase Authentication account creation and Firestore transactions are separate operations, implement a safe reservation and compensation workflow. Never leave an untracked administrator account if one part of creation fails.
+
+### First Login
+
+The newly created administrator must change their temporary password.
+
+Do not store plaintext passwords in the database.
+
+Existing password recovery must use secure reset procedures.
+
+### Important Role Rules
+
+- Exactly one Owner role.
+- At most one additional active Administrator.
+- Ordinary users cannot promote themselves.
+- Server verifies roles on every protected admin operation.
+- Revoked administrator access must be invalidated.
+- Record every administrative action in the audit log.
+
+---
+
+# 6. NORMAL USER INVITATION AUTHENTICATION
+
+Implement the seven-digit, seven-minute, one-time invitation system.
+
+### Required Flow
+
+Admin generates code → Friend enters code → Backend validates → Profile setup → Account creation → Secure session → Home.
+
+### Security
+
+- Cryptographically secure random generation.
+- Exactly seven numeric digits.
+- Seven-minute expiry.
+- One successful redemption only.
+- Server-side verification.
+- No predictable codes.
+- No raw code storage.
+- Rate limiting.
+- Atomic Firestore transaction.
+- Existing account recovery support.
+
+Use a cryptographic HMAC digest for stored invitation verification.
+
+### Firebase Custom Token Authentication
+
+For an invited member:
+
+1. Validate the invitation using the backend.
+2. Create or identify the corresponding permanent Firebase UID.
+3. Create the user's profile.
+4. Generate a Firebase custom token using Firebase Admin SDK.
+5. Authenticate the browser through the Firebase custom-token mechanism.
+6. Exchange the authenticated ID token for a Firebase session cookie.
+7. Clear unnecessary client-side authenticated state.
+8. Use the protected server session for application requests.
+
+For administrators, use Firebase email/password authentication followed by the same secure session establishment procedure.
+
+Use:
+
+- HttpOnly cookies.
+- Secure cookies in production.
+- Appropriate SameSite policy.
+- CSRF protection.
+- Session expiry.
+- Revocation verification.
+- Role and account-status verification.
+
+Do not use localStorage as the application's primary authentication-token storage.
+
+All business operations must pass through authorized backend endpoints.
+
+---
+
+# 7. FIRESTORE DATABASE ARCHITECTURE
+
+Replace the previous Neon schema with a properly designed Firestore data model.
+
+Suggested collections:
+
+```text
+users/
+  {uid}
+
+adminConfig/
+  system
+
+invitations/
+  {codeDigest}
+
+videos/
+  {videoId}
+
+categories/
+  {categoryId}
+
+tags/
+  {tagId}
+
+mediaAssets/
+  {assetId}
+
+mediaVariants/
+  {variantId}
+
+uploadIntents/
+  {uploadId}
+
+playbackSessions/
+  {sessionId}
+
+watchProgress/
+  {progressId}
+
+watchSegments/
+  {segmentId}
+
+qualifiedViews/
+  {viewId}
+
+videoStats/
+  {videoId}
+
+dailyVideoStats/
+  {statId}
+
+userDailyStats/
+  {statId}
+
+userMonthlyStats/
+  {statId}
+
+collections/
+  {collectionId}
+
+reports/
+  {reportId}
+
+notifications/
+  {notificationId}
+
+auditLogs/
+  {logId}
+
+processingJobs/
+  {jobId}
+```
+
+Personal subcollections may also be used where they improve organization.
+
+For example:
+
+```text
+users/{uid}/savedVideos/
+users/{uid}/watchHistory/
+users/{uid}/searchHistory/
+users/{uid}/personalRecords/
+users/{uid}/collections/
+```
+
+## 7.1 Firestore Design Rules
+
+- Do not store large media files in Firestore.
+- Avoid unlimited arrays inside documents.
+- Use document references or identifiers.
+- Use subcollections for growing user-specific records.
+- Use appropriate composite indexes.
+- Avoid expensive full collection reads.
+- Use pagination.
+- Use deterministic IDs for duplicate-sensitive records.
+- Use batched writes where appropriate.
+- Use transactions for critical state changes.
+- Use server timestamps.
+- Store time in UTC.
+- Maintain consistent document ownership.
+- Avoid unnecessary repeated data duplication.
+
+## 7.2 Atomic Operations
+
+Use Firestore transactions for:
+
+- Invitation redemption.
+- Limited administrator creation reservations.
+- Duplicate-sensitive updates.
+- Qualified-view creation.
+- Critical ownership changes.
+- Consistent state transitions.
+
+For concurrent operations, make the result deterministic.
+
+Never assume a frontend check guarantees uniqueness.
+
+Firestore transaction functions may retry, so avoid external side effects inside transaction callbacks.
+
+## 7.3 Firestore Security
+
+All normal application database operations should go through the trusted backend.
+
+If using Firebase Admin SDK for database access:
+
+- Configure Firestore Security Rules explicitly.
+- Deny direct client database access when the application architecture relies exclusively on the backend.
+- Apply least-privilege IAM to the backend service identity.
+- Perform ownership and role checks in backend code.
+
+Remember that Firebase Admin/server SDKs bypass Firestore Security Rules. Server-side authorization and Google Cloud IAM are therefore mandatory.
+
+Provide the actual Firestore rules and test them.
+
+## 7.4 Firestore Indexes
+
+Create and maintain the required index configuration.
+
+Cover:
+
+- Video publication date.
+- Video category.
+- Tags.
+- Source.
+- Visibility.
+- Processing status.
+- Trending aggregation queries.
+- User watch history.
+- Saved videos.
+- Collections.
+- Date filtering.
+- Admin filters.
+
+Do not leave production queries dependent on manually missing indexes.
+
+---
+
+# 8. GOOGLE CLOUD STORAGE — VIDEO AND IMAGE UPLOADS
+
+Replace Cloudflare R2 and Cloudflare Stream with Google Cloud services.
+
+Use Google Cloud Storage for original and processed media.
+
+Configure separate private storage areas or buckets for:
+
+1. Raw uploaded videos.
+2. Processed video outputs.
+3. Original image assets.
+4. Optimized image variants.
+
+Do not make these buckets publicly writable.
+
+Enable public access prevention and uniform bucket-level access where appropriate.
+
+## 8.1 Direct Video Upload
+
+The browser should upload media directly to Google Cloud Storage rather than sending large video files through the application server.
+
+Workflow:
+
+```text
+User Selects Video
+       |
+       v
+Frontend File Validation
+       |
+       v
+Backend Creates Upload Intent
+       |
+       v
+Backend Initiates Resumable Upload
+       |
+       v
+Secure Upload Session Returned
+       |
+       v
+Browser Uploads Directly to GCS
+       |
+       v
+Upload Completion Verified
+       |
+       v
+Processing Job Created
+       |
+       v
+Transcoder API
+       |
+       v
+Verified Processing Completion
+       |
+       v
+Video Preview and Publication
+```
+
+Use Google Cloud Storage resumable upload sessions for large files and unreliable networks.
+
+Protect resumable session URIs as bearer credentials:
+
+- Transmit only over HTTPS.
+- Never log them.
+- Never expose them to unrelated users.
+- Never store them in public database fields.
+- Avoid unnecessary persistent browser storage.
+
+### Upload UI
+
+Display genuine upload progress using actual browser transfer events.
+
+Provide:
+
+- Select file.
+- Drag and drop where supported.
+- Cancel.
+- Retry.
+- Resume where supported.
+- Upload percentage.
+- File name.
+- File size.
+- File validation.
+- Failure state.
+
+Do not display fabricated upload percentages.
+
+### Starting Upload Limits
+
+Use configurable application limits.
+
+Initial examples:
+
+- Video: 500 MiB.
+- Image: 15 MiB.
+
+These are application defaults, not claims about Google Cloud quotas.
+
+Verify the actual Google Cloud service and project restrictions.
+
+---
+
+# 9. GOOGLE CLOUD TRANSCODER API
+
+Use Google Cloud Transcoder API for processing authorized uploaded videos.
+
+Do not use Cloudflare Stream.
+
+Do not implement arbitrary video scraping or downloading.
+
+## 9.1 Processing
+
+Use Transcoder API for:
+
+- Supported video transcoding.
+- Adaptive bitrate outputs.
+- HLS packaging.
+- DASH packaging.
+- Appropriate media renditions.
+- Supported thumbnail or image-sprite generation.
+
+Preserve:
+
+- Original aspect ratio.
+- Source orientation.
+- Audio/video synchronization.
+- Appropriate source resolution.
+
+Do not:
+
+- Force crop.
+- Stretch the video.
+- Upscale beyond the available source quality.
+- Add blur.
+- Introduce unnecessary filters.
+
+## 9.2 Processing Must Be Asynchronous
+
+Do not make a user wait inside one HTTP request for the entire video-processing operation.
+
+The application should create a processing job and immediately return its current state.
+
+States:
+
+- Uploading.
+- Uploaded.
+- Processing.
+- Ready.
+- Failed.
+- Cancelled.
+- Deleted.
+
+Show a genuine processing state.
+
+Do not invent a 40%, 70% or 90% processing percentage unless the actual provider exposes a valid measurable value.
+
+## 9.3 Pub/Sub Notifications
+
+Use Google Cloud Pub/Sub for Transcoder API job-completion notifications.
+
+The documented Transcoder Pub/Sub notifications report successful completion or failure, not continuous intermediate progress.
+
+Therefore:
+
+- Actual upload percentage comes from the browser.
+- Encoding status can show Processing.
+- Successful completion comes from verified job status.
+- Failure displays an actual error state.
+- Reconciliation checks the job if a notification is missed.
+
+The notification endpoint must verify its incoming request and the authorized Google Cloud delivery identity.
+
+Make event processing idempotent.
+
+Do not mark processing complete simply because an upload finished.
+
+---
+
+# 10. PRIVATE MEDIA PLAYBACK
+
+This is a critical requirement.
+
+The platform is invitation-only.
+
+Uploaded media must not become freely accessible through public storage buckets.
+
+### Recommended Access
+
+- Private source and processed storage.
+- Short-lived authorized playback access.
+- Google Cloud CDN signed cookies for multiple HLS/DASH files where configured.
+- Appropriate signed URLs for supported individual media assets.
+- Verified authorization before issuing media access.
+
+HLS and DASH contain multiple manifest and segment files. Design the private delivery method to authorize all required media resources correctly.
+
+Do not assume that signing only the first manifest automatically secures every segment.
+
+Do not expose unrestricted bucket URLs.
+
+If Google Cloud CDN is not configured in the testing environment, do not make the bucket public merely to make playback appear functional.
+
+Provide the correct setup requirements and a secure available playback path.
+
+Do not route enormous video files through the application server as the default streaming method.
+
+The application must not include a dedicated download button or unauthorized downloading APIs.
+
+However, do not claim that browser playback can completely prevent downloads or screen recording.
+
+---
+
+# 11. IMAGE PROCESSING AND THUMBNAIL QUALITY
+
+Use Google Cloud Storage for images.
+
+Support:
+
+- JPEG.
+- PNG.
+- WebP.
+
+Validate actual file signatures and content.
+
+Use a suitable maintained image-processing library in the Node.js server environment.
+
+### Image Quality Rules
+
+- Preserve original aspect ratio.
+- Preserve source dimensions where possible.
+- Do not artificially upscale.
+- Do not stretch.
+- Do not crop important visual information.
+- Do not introduce artificial blur.
+- Remove unnecessary EXIF and location metadata.
+- Generate optimized variants.
+- Preserve the original asset.
+
+### Thumbnail Rendering
+
+Landscape card frame: 16:9.
+
+However, do not force every source image to become 16:9 through cropping.
+
+Use a complete-image presentation where necessary.
+
+For portrait media:
+
+- Preserve original proportions.
+- Use the correct portrait display.
+- Do not zoom or crop to fill a landscape frame.
+
+If a video thumbnail cannot be generated, show a clean neutral fallback state.
+
+Never show a broken image symbol.
+
+---
+
+# 12. EXACT LOGO IMPLEMENTATION
+
+I will provide my own completed logo asset.
+
+Use that exact logo throughout the application.
+
+On the administrator login and invitation screens:
+
+- Place the supplied logo at the top.
+- Use a small circular container approximately 56–64px.
+- Centre the logo within the container.
+- Use `object-fit: contain`.
+- Preserve the entire original artwork.
+- Keep its aspect ratio.
+- Do not crop.
+- Do not stretch.
+- Do not redesign.
+- Do not introduce a replacement logo.
+
+Use the same original logo in the application header and sidebar.
+
+The circular container is only a presentation frame. It must not modify or cut the logo artwork.
+
+The supplied logo must never be replaced by a generated symbol or temporary icon.
+
+---
+
+# 13. LOGIN AND APPLICATION ENTRY
+
+Maintain two separate entry experiences.
+
+## Normal User
+
+Seven-digit invitation code.
+
+No public registration.
+
+No public Google Sign-In button.
+
+## Administrator
+
+Separate login page:
+
+- Email.
+- Password.
+- Password visibility control.
+- Login action.
+- Validation.
+- Loading.
+- Error messages.
+
+Use the existing Owner Administrator identity and secure Firebase Authentication configuration.
+
+Do not place credentials into frontend files.
+
+---
+
+# 14. COMPLETE APPLICATION PAGE INTEGRATION
+
+Read Prompt 2 and ensure every specified page is implemented.
+
+At minimum:
+
+1. Invitation Entry.
+2. Profile Setup.
+3. Home.
+4. Explore.
+5. Trending.
+6. Global Search.
+7. Video Details and Player.
+8. Create Video.
+9. Saved Videos.
+10. Continue Watching.
+11. Watch History.
+12. Collections.
+13. Profile.
+14. Statistics.
+15. Settings.
+16. Notifications.
+17. Admin Login.
+18. Admin Dashboard.
+19. Invitation Management.
+20. User Management.
+21. Content Management.
+22. Categories and Tags.
+23. Reports.
+24. Audit Logs.
+25. Platform Health.
+
+All pages must use the real backend and actual stored data wherever applicable.
+
+Do not leave any essential page as a static visual demonstration.
+
+---
+
+# 15. REAL-TIME EXPERIENCE
+
+The application should feel fast and responsive.
+
+Implement actual live updates only where they provide useful value.
+
+### Upload Progress
+
+Use real browser upload transfer events.
+
+### Media Processing
+
+Use the Pub/Sub completion/failure notification flow.
+
+### UI Status
+
+Use authenticated Server-Sent Events if supported by the active Node.js deployment.
+
+If that is unavailable, use efficient bounded polling with backoff.
+
+Do not maintain unlimited polling intervals.
+
+Do not keep requests running after a page is closed.
+
+### Database Changes
+
+After a successful API mutation:
+
+- Update the relevant UI.
+- Refresh only affected data.
+- Avoid unnecessary complete-page reloads.
+
+Do not introduce WebSockets for ordinary navigation or standard API requests.
+
+If a live feature is not operationally supported, provide an honest fallback.
+
+---
+
+# 16. LAZY LOADING AND DATA LOADING EXPERIENCE
+
+Every page must distinguish between:
+
+1. Data currently loading.
+2. Data successfully loaded and empty.
+3. Data loading failed.
+4. Data unavailable because of permissions.
+5. Data unavailable because the external source failed.
+
+These must never be treated as the same state.
+
+## 16.1 Loading State
+
+When data is being fetched:
+
+- Show skeleton cards.
+- Show skeleton text.
+- Show progress where appropriate.
+- Preserve the final component dimensions.
+- Avoid unnecessary layout shifts.
+
+Do not display No Data before the initial request has completed.
+
+## 16.2 Empty State
+
+When the API successfully returns no records:
+
+Display a helpful empty state.
+
+Examples:
+
+- No videos yet.
+- No saved videos.
+- No watch history.
+- No collections.
+- No notifications.
+- No search results.
+
+Provide an appropriate next action.
+
+## 16.3 Slow Connection
+
+When data takes longer than expected:
+
+- Keep the current layout stable.
+- Show a clear delayed-loading message.
+- Provide retry or cancellation where possible.
+- Do not keep an infinite spinner without explanation.
+
+## 16.4 Network Error
+
+Display:
+
+- Connection issue.
+- Safe error description.
+- Retry action.
+- Current application state where relevant.
+
+Do not display internal stack traces.
+
+## 16.5 Lazy Loading
+
+Implement:
+
+- Image lazy loading.
+- Appropriate image dimensions.
+- Responsive image variants.
+- Dynamic player loading.
+- Route-level code splitting where supported.
+- Cursor-based feed pagination.
+- IntersectionObserver for load-more triggers.
+- Explicit Load More fallback.
+- Debounced search.
+- Request cancellation.
+- Duplicate request prevention.
+
+Do not download the entire video library when opening Home.
+
+Do not initialize every embedded player on page load.
+
+Only load player resources when a user approaches or opens the video.
+
+Do not blur thumbnails while loading.
+
+---
+
+# 17. GLOBAL ERROR HANDLING
+
+Implement a consistent error system across the full application.
+
+### HTTP 401 — Unauthorized
+
+- Clear invalid session.
+- Redirect to the correct entry page.
+- Show an appropriate session-expired message.
+
+### HTTP 403 — Forbidden
+
+Show an access-denied page or message.
+
+Do not retry an unauthorized operation endlessly.
+
+### HTTP 404 — Not Found
+
+Create a professional custom 404 page.
+
+Include:
+
+- Clear heading.
+- Short explanation.
+- Go to Home action.
+- Existing supplied logo.
+
+### HTTP 429 — Rate Limited
+
+Show a sensible message and respect retry timing.
+
+### HTTP 500 — Internal Server Error
+
+Show a clean error screen.
+
+Include a safe request ID where available.
+
+Do not reveal internal server details.
+
+### HTTP 503 — Service Unavailable
+
+Show an unavailable state with a retry option.
+
+### External Video Errors
+
+Differentiate:
+
+- Unsupported source.
+- Private source.
+- Removed source.
+- Playback unavailable.
+- Provider outage.
+
+### Upload Errors
+
+Differentiate:
+
+- Invalid format.
+- File too large.
+- Upload interrupted.
+- Storage unavailable.
+- Processing failed.
+- Authorization expired.
+
+### Global React Errors
+
+Implement:
+
+- Appropriate Error Boundaries.
+- Route-level error handling.
+- Recoverable error states.
+- Safe fallback UI.
+
+A single failed component must not unnecessarily crash the entire application.
+
+---
+
+# 18. PAGE FUNCTIONALITY RULES
+
+Every route must work.
+
+Every clickable element must have a meaningful action.
+
+Mandatory:
+
+- No broken navigation links.
+- No empty `href="#"` actions.
+- No buttons that silently do nothing.
+- No fake successful notifications.
+- No disconnected forms.
+- No misleading loading states.
+- No dead admin actions.
+- No unhandled modal actions.
+- No invalid routes.
+- No fake upload-completion screens.
+- No fabricated analytics.
+
+If a future feature is intentionally outside the current implementation scope, do not disguise it as operational.
+
+For core approved features, implement the actual functionality.
+
+Provide clear disabled or unavailable states only when a genuine dependency prevents an action.
+
+---
+
+# 19. PERFORMANCE AND RESPONSIVENESS
+
+Optimize the application for actual usage.
+
+### Frontend
+
+- Load only required data.
+- Split large components where useful.
+- Lazy-load media players.
+- Optimize thumbnails.
+- Avoid unnecessary JavaScript.
+- Avoid excessive state updates.
+- Cancel abandoned requests.
+- Avoid full-page reloads.
+- Prevent layout shifts.
+
+### Backend
+
+- Use efficient Firebase Admin SDK access.
+- Use indexed Firestore queries.
+- Use proper pagination.
+- Avoid unlimited reads.
+- Avoid N+1 query patterns.
+- Validate requests.
+- Limit response sizes.
+- Use caching carefully.
+- Maintain rate limits.
+
+### Firestore
+
+- Use composite indexes.
+- Avoid full collection scans.
+- Avoid unbounded arrays.
+- Keep media events separate from profile documents.
+- Use deterministic identifiers for deduplication.
+- Aggregate statistics instead of repeatedly scanning raw event history.
+- Avoid hot documents when traffic grows.
+- Monitor read/write volume.
+
+### Media
+
+- Upload directly to Cloud Storage.
+- Keep processing asynchronous.
+- Serve optimized media.
+- Preserve video quality.
+- Use proper playback formats.
+- Avoid unnecessarily loading large files.
+- Maintain appropriate private-access rules.
+
+---
+
+# 20. ADMIN DASHBOARD AND SYSTEM HEALTH
+
+Ensure the Owner can monitor:
+
+- Total users.
+- Active members.
+- Total posts.
+- Uploaded media.
+- External video posts.
+- Qualified views.
+- Verified watch time.
+- Processing failures.
+- Broken sources.
+- Reports.
+- Invitations.
+- Recent admin activity.
+
+Statistics must be generated from actual database records.
+
+The System Health page must clearly indicate:
+
+- Authentication connection status.
+- Firestore availability.
+- Storage connection status.
+- Transcoder job status.
+- Pub/Sub status.
+- Application errors.
+
+Do not expose:
+
+- Passwords.
+- Secret values.
+- API tokens.
+- Private upload session URIs.
+- Internal service credentials.
+
+Provide the Owner with an additional administrator-management section.
+
+---
+
+# 21. SECURITY REQUIREMENTS
+
+Apply security at every relevant layer.
+
+## Authentication
+
+- Firebase Authentication.
+- Secure session cookies.
+- HttpOnly.
+- Secure production transport.
+- CSRF protection.
+- Session revocation.
+- Password reset.
+- Protected administrative access.
+
+## Firestore
+
+- Explicit security rules.
+- Least-privilege IAM.
+- Server-side access controls.
+- Validated document ownership.
+- Transactions for critical changes.
+
+## Cloud Storage
+
+- Private buckets.
+- Public access prevention.
+- Secure upload authorization.
+- Resumable uploads.
+- Short-lived authorization where applicable.
+- File signature verification.
+- Safe object names.
+- Storage quotas.
+
+## Cloud Run
+
+- Dedicated service identity.
+- Least-privilege permissions.
+- Application Default Credentials.
+- No hardcoded service account private keys.
+- Proper Secret Manager integration.
+
+Do not place long-lived service account JSON keys in GitHub or frontend configuration.
+
+## APIs
+
+- Authentication.
+- Authorization.
+- Input validation.
+- Request-size limits.
+- Rate limiting.
+- Safe output serialization.
+- Error handling.
+- Request logging.
+
+## App Check
+
+Evaluate Firebase App Check for supported services and custom backend protection.
+
+Implement it in stages.
+
+Verify the application works correctly before enabling production enforcement.
+
+Do not use an unconfigured App Check token requirement that accidentally blocks all legitimate requests.
+
+---
+
+# 22. GOOGLE CLOUD SERVICE CONFIGURATION AND COST CONTROL
+
+Google AI Studio does not automatically provision every Google Cloud service simply because it is part of a prompt.
+
+Use the connected Google Cloud project and inspect which services are actually enabled.
+
+### Services That May Need Manual Setup
+
+- Cloud Storage buckets.
+- Transcoder API.
+- Pub/Sub.
+- Cloud Run service identity.
+- Secret Manager.
+- Cloud Scheduler.
+- Cloud Tasks.
+- Cloud CDN, if required.
+
+Check:
+
+- API enablement.
+- Billing requirements.
+- Project permissions.
+- IAM roles.
+- Service-account access.
+- Supported locations.
+- Quotas.
+- Service availability.
+
+Never claim a service is connected before verifying it.
+
+Never invent resource names or project IDs.
+
+Never invent credentials.
+
+### Cost Control
+
+Some Google Cloud services may incur charges for:
+
+- Video processing.
+- Storage.
+- Network egress.
+- Cloud CDN.
+- Cloud Run usage.
+- Database usage.
+- Background processing.
+
+Do not enable paid services or create billable production resources without explicit approval from the account owner and appropriate adult account-holder involvement.
+
+Provide a service setup checklist and identify which components can be tested in the existing AI Studio preview before external billing is enabled.
+
+Do not silently switch to an inferior or insecure integration to avoid explaining a billing requirement.
+
+---
+
+# 23. TESTING REQUIREMENTS
+
+Test the actual integrated application.
+
+### Authentication
+
+- Owner login.
+- Additional administrator login.
+- Invalid credentials.
+- Invitation redemption.
+- Expired invitations.
+- Reused invitations.
+- Account recovery.
+- Role permissions.
+- Session revocation.
+
+### Database
+
+- Firestore reads.
+- Firestore writes.
+- Transactions.
+- Duplicate prevention.
+- Index availability.
+- Ownership checks.
+- Migration or data-model consistency.
+
+### Media
+
+- Upload from PC.
+- Upload from mobile.
+- Invalid image.
+- Invalid video.
+- Large file.
+- Interrupted upload.
+- Resumable upload.
+- Processing success.
+- Processing failure.
+- Pub/Sub notification.
+- Private access.
+
+### Application Pages
+
+- All navigation routes.
+- Home.
+- Explore.
+- Trending.
+- Search.
+- Video details.
+- Create.
+- Saved.
+- Continue Watching.
+- History.
+- Profile.
+- Statistics.
+- Settings.
+- Admin pages.
+
+### UI States
+
+- Loading.
+- Empty.
+- Error.
+- Offline.
+- Unauthorized.
+- Not Found.
+- Processing.
+- Upload failure.
+- Retry.
+
+### Responsive
+
+Test:
+
+- Mobile.
+- Tablet.
+- Laptop.
+- Desktop.
+- Large screens.
+
+### Analytics
+
+- 15% qualification.
+- Seeking.
+- Paused playback.
+- Duplicate heartbeats.
+- Unique watched segments.
+- 24-hour deduplication.
+- Idle time.
+- Monthly statistics.
+- Personal records.
+
+Use unit tests, integration tests and end-to-end tests.
+
+Do not mark a feature Tested Successfully without running an appropriate test.
+
+---
+
+# 24. DEVELOPMENT ORDER
+
+Complete work in this order without losing existing functionality.
+
+### Phase 1 — Project Audit
+
+Read all previous prompts.
+
+Inspect the project.
+
+Create the requirement checklist.
+
+Identify implemented and missing functionality.
+
+### Phase 2 — Google Service Migration
+
+Replace:
+
+- Neon with Firestore.
+- Cloudflare Stream with GCS + Transcoder API.
+- Cloudflare R2 with GCS.
+
+Preserve product requirements.
+
+Do not maintain duplicate competing services.
+
+### Phase 3 — Firebase Authentication
+
+Set up:
+
+- Owner account.
+- Additional administrator management.
+- Email/password admin authentication.
+- Invitation redemption.
+- Custom tokens.
+- Secure server sessions.
+- Role verification.
+
+### Phase 4 — Firestore
+
+Create:
+
+- Collection structure.
+- Document schemas.
+- Transactions.
+- Indexes.
+- Security rules.
+- Seed and bootstrap logic.
+
+### Phase 5 — Media Infrastructure
+
+Create:
+
+- Upload intents.
+- Resumable GCS uploads.
+- Image validation.
+- Image optimization.
+- Transcoder jobs.
+- Pub/Sub notifications.
+- Private playback access.
+
+### Phase 6 — Application Integration
+
+Connect all approved pages to real backend functionality.
+
+### Phase 7 — Analytics and Discovery
+
+Implement:
+
+- Search.
+- Trending.
+- Recommendations.
+- Watch history.
+- Continue Watching.
+- Qualified views.
+- User statistics.
+
+### Phase 8 — Error Handling and Performance
+
+Implement:
+
+- Loading states.
+- Empty states.
+- Error pages.
+- Lazy loading.
+- Pagination.
+- Caching.
+- Query optimization.
+
+### Phase 9 — Testing and Security
+
+Run all required automated and manual tests.
+
+Fix actual bugs.
+
+Repeat affected tests.
+
+### Phase 10 — Deployment Preparation
+
+Prepare:
+
+- Cloud Run deployment.
+- Firestore configuration.
+- Firebase Auth configuration.
+- Storage buckets.
+- Transcoder API.
+- Pub/Sub.
+- Secret Manager.
+- Domain and HTTPS configuration.
+- GitHub synchronization.
+- Backup documentation.
+
+---
+
+# 25. MANDATORY DOCUMENTATION
+
+Create and maintain these documents:
+
+```text
+docs/
+  FINAL_REQUIREMENT_AUDIT.md
+  PROJECT_STRUCTURE.md
+  GOOGLE_CLOUD_ARCHITECTURE.md
+  FIREBASE_AUTHENTICATION.md
+  ADMIN_MANAGEMENT.md
+  FIRESTORE_SCHEMA.md
+  FIRESTORE_SECURITY_RULES.md
+  STORAGE_AND_UPLOADS.md
+  VIDEO_PROCESSING.md
+  VIDEO_PLAYBACK.md
+  SEARCH_AND_TRENDING.md
+  WATCH_ANALYTICS.md
+  API_DOCUMENTATION.md
+  LOADING_AND_ERROR_STATES.md
+  PERFORMANCE.md
+  SECURITY_AUDIT.md
+  DEPLOYMENT.md
+  COST_AND_SERVICE_REQUIREMENTS.md
+  FINAL_TEST_REPORT.md
+```
+
+All documentation must correspond to actual code and configuration.
+
+Do not document imaginary functionality.
+
+---
+
+# 26. FINAL ACCEPTANCE CHECKLIST
+
+The project is incomplete until all applicable core requirements have been addressed.
+
+## Product
+
+- [ ] All approved pages reviewed.
+- [ ] Core page functionality connected.
+- [ ] Navigation verified.
+- [ ] User permissions verified.
+- [ ] Admin functions verified.
+
+## Brand
+
+- [ ] Exact supplied logo used.
+- [ ] Small circular logo presentation on login.
+- [ ] Existing colour palette unchanged.
+- [ ] Geist Sans unchanged.
+- [ ] Lucide icons unchanged.
+- [ ] Approved animation direction preserved.
+
+## Google Integration
+
+- [ ] Firebase Authentication.
+- [ ] Cloud Firestore.
+- [ ] Google Cloud Storage.
+- [ ] Transcoder API.
+- [ ] Pub/Sub.
+- [ ] Cloud Run configuration.
+- [ ] Secret handling.
+- [ ] Google Cloud IAM.
+
+## Database
+
+- [ ] Collections implemented.
+- [ ] Required indexes created.
+- [ ] Transactions tested.
+- [ ] Data ownership protected.
+- [ ] Duplicate operations handled.
+
+## Admin
+
+- [ ] Initial Owner email configured.
+- [ ] Maximum two active admins enforced.
+- [ ] Additional administrator creation.
+- [ ] Temporary password workflow.
+- [ ] Owner-only permissions.
+- [ ] Audit logs.
+
+## Media
+
+- [ ] External video URLs.
+- [ ] Device uploads.
+- [ ] Resumable uploads.
+- [ ] Image processing.
+- [ ] Video processing.
+- [ ] Processing status.
+- [ ] Thumbnail quality.
+- [ ] Private media access.
+- [ ] No download feature.
+
+## Application States
+
+- [ ] Lazy loading.
+- [ ] Loading skeletons.
+- [ ] Empty states.
+- [ ] Error states.
+- [ ] 404 page.
+- [ ] 403 access denied.
+- [ ] 401 session handling.
+- [ ] 500 error handling.
+- [ ] Upload retry.
+- [ ] Offline behaviour.
+
+## Quality
+
+- [ ] Responsive layout.
+- [ ] No broken navigation.
+- [ ] No dead buttons.
+- [ ] No fake analytics.
+- [ ] No fake success responses.
+- [ ] Real backend communication.
+- [ ] Security checks.
+- [ ] Performance checks.
+- [ ] Automated tests.
+- [ ] Deployment documentation.
+
+---
+
+# 27. FINAL DELIVERY REPORT
+
+Create:
+
+`docs/FINAL_PROJECT_COMPLETION_REPORT.md`
+
+Include:
+
+1. Original product requirements reviewed.
+2. Existing project audit.
+3. Implemented features.
+4. Remaining features.
+5. Google service configuration.
+6. Firebase setup status.
+7. Firestore database status.
+8. Admin configuration.
+9. Video upload status.
+10. Image upload status.
+11. Video processing status.
+12. Search and recommendation status.
+13. Analytics status.
+14. Loading and error-state status.
+15. Security findings.
+16. Performance findings.
+17. Test results.
+18. Deployment status.
+19. Billing-dependent services.
+20. Known limitations.
+21. Outstanding blockers.
+
+Use honest status labels.
+
+Never claim complete integration without verification.
+
+---
+
+# 28. STRICT FINAL RULES
+
+- Do not skip any approved core requirement.
+- Do not ignore previous prompts.
+- Do not redesign the logo.
+- Do not change colours.
+- Do not change the approved fonts.
+- Do not change the icon library.
+- Do not introduce a new animation identity.
+- Do not add Cloudflare.
+- Do not add Neon.
+- Do not add MongoDB.
+- Do not add unnecessary external infrastructure.
+- Do not create two competing databases.
+- Do not hardcode passwords.
+- Do not expose Google Cloud credentials.
+- Do not create fake data.
+- Do not create fake analytics.
+- Do not simulate real uploads.
+- Do not fake video processing.
+- Do not fabricate view counts.
+- Do not leave core buttons nonfunctional.
+- Do not leave broken routes.
+- Do not hide genuine errors.
+- Do not report untested functionality as complete.
+- Do not enable billable services without approval.
+
+If a feature cannot be completed because a Google API is not enabled, billing is unavailable, IAM is missing or an external provider has a technical limitation, report the exact blocker.
+
+Implement everything that can be completed safely in the connected development environment.
+
+---
+
+# 29. FINAL OBJECTIVE
+
+The final application must be a complete, secure, fast, responsive and properly integrated private Video Discovery Platform built using Google AI Studio and Google Cloud services.
+
+It must include:
+
+- All previously approved application pages.
+- Exact existing logo.
+- Existing colour and typography system.
+- Invitation-only user access.
+- Two-administrator management.
+- Firebase Authentication.
+- Cloud Firestore.
+- Google Cloud Storage.
+- Actual device media uploads.
+- Actual image processing.
+- Actual video processing through Transcoder API.
+- Private media access.
+- External video provider integrations.
+- Custom video playback where supported.
+- Genuine watch-time tracking.
+- Qualified views.
+- Personal statistics.
+- Search.
+- Trending.
+- Recommendations.
+- Admin controls.
+- Error handling.
+- Lazy loading.
+- Responsive experience.
+- Security.
+- Testing.
+- Deployment readiness.
+
+**MOST IMPORTANT INSTRUCTION:**
+
+Read every previous requirement carefully, inspect the actual project and then complete the application without skipping approved core functionality.
+
+Do not prioritize merely making the preview look impressive.
+
+Prioritize a genuinely working product, accurate data, secure access, correct media processing, reliable user flows and clean implementation.
+
+A feature is complete only when its actual functionality has been implemented and verified.
+
+If something is blocked, report it honestly instead of pretending it works.

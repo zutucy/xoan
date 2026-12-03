@@ -1,0 +1,1988 @@
+# PROMPT 8 — XOAN EXISTING PROJECT REPAIR, ADVANCED FEATURES, BUG FIXES, VIDEO ANALYTICS, SOCIAL SHARING & PERFORMANCE OPTIMIZATION
+
+## 1. YOUR ROLE
+
+Tum ek senior full-stack engineer, backend developer, database architect, UI/UX engineer, video-platform specialist aur debugging expert ki tarah kaam karo.
+
+Ye ek EXISTING PROJECT hai jiska naam XOAN hai.
+
+Mujhe naya application nahi chahiye.
+
+Mujhe poora existing project dobara generate nahi karwana.
+
+Mujhe existing application inspect karke uske bugs fix karwane hain, incomplete features properly implement karwane hain aur application ko fast, stable, smooth aur fully functional banana hai.
+
+Existing working functionality ko preserve karna mandatory hai.
+
+**Primary objective: FIX THE EXISTING PROJECT, DO NOT REBUILD IT FROM SCRATCH.**
+
+---
+
+# 2. MOST IMPORTANT RULE — READ THE EXISTING PROJECT FIRST
+
+Koi bhi code change karne se pehle:
+
+1. Complete existing project folder structure read karo.
+2. `package.json` inspect karo.
+3. Lockfile inspect karo.
+4. Existing `vite.config.ts` inspect karo.
+5. Existing `server.ts` inspect karo.
+6. Existing backend routes inspect karo.
+7. Firebase configuration inspect karo.
+8. Existing PostgreSQL connection inspect karo.
+9. Existing authentication implementation inspect karo.
+10. Existing video upload implementation inspect karo.
+11. Existing analytics implementation inspect karo.
+12. Existing menu and navigation inspect karo.
+13. Existing reference images inspect karo.
+14. Existing database schema aur migrations inspect karo.
+15. Existing components, styles aur application routes inspect karo.
+
+Har existing feature ka actual implementation check karo.
+
+Jo feature already properly work karta hai use unnecessarily replace mat karo.
+
+Jo incomplete hai use complete karo.
+
+Jo broken hai use fix karo.
+
+Jo absent hai aur neeche required hai use existing architecture mein add karo.
+
+Agar koi required reference image, credential ya external service unavailable hai, toh uski absence clearly report karo. Imaginary data se implementation complete mat dikhana.
+
+---
+
+# 3. FIX THE ACTUAL ERRORS FROM THE PROVIDED LOGS
+
+Maine existing application ke ye logs provide kiye hain.
+
+Inhe carefully inspect karo.
+
+## ISSUE A — VITE CONFIGURATION WARNING
+
+Existing log:
+
+```text
+(!) Your Vite config uses features that are unsupported
+by configLoader: 'native':
+
+__dirname (vite.config.ts:22:40)
+
+Use import.meta.dirname instead.
+```
+
+### Required Fix
+
+1. Existing Vite configuration inspect karo.
+2. Installed Vite version identify karo.
+3. Node.js runtime version identify karo.
+4. Project ka ESM/CommonJS configuration inspect karo.
+5. `vite.config.ts` mein directory resolution ka correct implementation use karo.
+6. ESM support available ho toh appropriate `import.meta.dirname` implementation use karo.
+7. Agar current module configuration mein ye compatible nahi hai, toh appropriate `fileURLToPath(import.meta.url)` approach use karo.
+8. Configuration ko actual runtime mein test karo.
+
+Warning ko sirf suppress mat karna.
+
+`VITE_CONFIG_NATIVE_IGNORE_WARNING=true` set karke issue hide mat karna.
+
+Configuration clean, compatible aur maintainable honi chahiye.
+
+## ISSUE B — VITE WEBSOCKET CONNECTION FAILURE
+
+Existing logs:
+
+```text
+[vite] connecting...
+
+[vite] failed to connect to websocket
+Error: WebSocket closed without opened.
+```
+
+Server logs:
+
+```text
+Server restarting...
+Server stopped.
+Server started on port 3000.
+
+[xoan] server listening on http://0.0.0.0:3000
+```
+
+### Required Investigation
+
+Check:
+
+- Vite HMR configuration.
+- WebSocket proxy support.
+- AI Studio preview reverse proxy.
+- External HTTPS hostname.
+- WebSocket protocol.
+- Public preview port.
+- HMR client connection URL.
+- Development server restart behaviour.
+- Duplicate Vite client initialization.
+- Server process lifecycle.
+- File watcher configuration.
+
+### Required Fix
+
+- Maintain the existing application server on its correct port.
+- Keep correct host binding.
+- Configure WebSocket handling compatible with the installed Vite version.
+- Use `server.ws` or the version-appropriate HMR configuration after checking the actual installed Vite version.
+- Ensure the AI Studio preview proxy supports WebSocket upgrades.
+- Respect the environment's actual public preview hostname.
+- Never hardcode a temporary AI Studio hostname.
+- Prevent unnecessary server restarts.
+- Prevent dependency installation from triggering repeatedly on ordinary application reloads.
+- Maintain stable HMR operation.
+
+Do not set `server.ws: false` merely to hide the error.
+
+Do not disable HMR without a valid reason.
+
+Do not set CORS to allow every origin.
+
+Do not suppress the error overlay as a replacement for fixing the problem.
+
+### Verification
+
+After implementing the fix:
+
+1. Start the application.
+2. Keep the preview open.
+3. Make a small source-code change.
+4. Verify HMR reconnects correctly.
+5. Check browser console.
+6. Check backend logs.
+7. Reload the application.
+8. Verify the server does not unnecessarily restart.
+
+If Google AI Studio's preview proxy itself has a platform limitation, document it honestly and use the safest supported fallback.
+
+## ISSUE C — FIREBASE AUTHENTICATION DB_TIMEOUT
+
+Existing log:
+
+```text
+@firebase/auth:
+Auth (13.4.0):
+Firebase Auth cross-tab polling failed with error:
+Error: DB_TIMEOUT
+```
+
+This must be investigated instead of ignored.
+
+### Inspect
+
+- Firebase SDK version.
+- Firebase app initialization.
+- Authentication initialization.
+- Duplicate Firebase app instances.
+- Duplicate Auth instances.
+- Cross-tab authentication communication.
+- Browser storage support.
+- IndexedDB availability.
+- Browser privacy restrictions.
+- Authentication persistence settings.
+- Hot reload behaviour.
+- Multiple authentication listeners.
+- Existing session handling.
+
+### Required Fix
+
+- Initialize Firebase only once.
+- Use a shared Firebase configuration module.
+- Avoid duplicate Auth initialization.
+- Select a valid authentication persistence strategy.
+- Handle browser storage limitations safely.
+- Handle Auth initialization asynchronously.
+- Handle initialization errors properly.
+- Prevent repeated polling errors from endlessly appearing.
+- Ensure login and logout work.
+- Ensure sessions survive the intended refresh/reload behaviour.
+- Ensure cross-tab sign-in and sign-out behavior is predictable.
+
+Test the supported persistence modes where necessary.
+
+Use persistent local sessions where the application requires them and the browser supports them.
+
+Use a suitable session-only or memory fallback only where required, with clear implications.
+
+Do not silently log out users whenever a storage operation fails.
+
+Do not disable authentication security to remove a warning.
+
+Do not clear all user browser data automatically.
+
+Do not treat this internal timeout as proof that the user's password or account is invalid.
+
+### Verification
+
+Test:
+
+- First login.
+- Browser refresh.
+- New tab.
+- Multiple tabs.
+- Logout.
+- Session restoration.
+- Browser restart.
+- Restricted storage environment.
+- Expired session.
+
+Show useful authentication errors only when a real user-facing failure occurs.
+
+---
+
+# 4. KEEP THE EXISTING PROJECT ARCHITECTURE
+
+The existing application is already running with a Vite-powered development environment and a Node.js server.
+
+Do not unnecessarily convert the entire application to another framework.
+
+Inspect the actual architecture and preserve its working structure.
+
+### Database
+
+Use the existing PostgreSQL database.
+
+If Neon is already configured, continue using that same Neon database.
+
+Do not introduce Firestore as a second database.
+
+Do not create duplicate PostgreSQL databases.
+
+### Media
+
+Use Cloudflare Stream for uploaded video processing and playback.
+
+Use Cloudflare R2 for custom images and thumbnails if already configured or approved.
+
+### Other Rules
+
+- Maintain existing API routes where functional.
+- Keep frontend/backend responsibilities separate.
+- Reuse current components where appropriate.
+- Preserve existing data.
+- Create safe database migrations.
+- Do not delete working files unnecessarily.
+- Do not replace functioning dependencies without a technical reason.
+
+---
+
+# 5. ORIGINAL BRAND AND DESIGN MUST REMAIN UNCHANGED
+
+Keep everything exactly as previously approved.
+
+### Logo
+
+Use my supplied original XOAN logo.
+
+- Do not redesign it.
+- Do not replace it.
+- Do not change the shape.
+- Do not alter its colours.
+- Preserve its aspect ratio.
+
+### Small Login Logo
+
+On the invitation screen and admin login:
+
+- Use a circular presentation container of approximately 56–64px.
+- Centre the supplied logo.
+- Use `object-fit: contain`.
+- Do not crop.
+- Do not stretch.
+- Do not add an unnecessary glow.
+
+### Existing Colour Palette
+
+| Purpose | HEX |
+|---|---|
+| Main Background | #0D0F12 |
+| Card Background | #15191F |
+| Elevated Surface | #1D232B |
+| Border | #2B323C |
+| Primary Text | #F5F5F2 |
+| Secondary Text | #A0A7B1 |
+| Orange Accent | #F07845 |
+| Orange Hover | #DC6336 |
+| Success | #55B88A |
+| Warning | #E8B65A |
+| Error | #E16A6A |
+
+### Typography and Icons
+
+- Primary font: Geist Sans.
+- Icon library: Lucide.
+- Existing animation style.
+- Existing spacing system.
+- Existing card radius.
+- Existing responsive layouts.
+
+Do not introduce new fonts, random colours or another icon library.
+
+---
+
+# 6. FIX THE MENU USING THE SECOND REFERENCE IMAGE
+
+Inspect the second reference image I provide with this prompt.
+
+Use it as the reference for the application menu structure, navigation presentation, menu grouping, interactions and overall menu styling.
+
+### Required Work
+
+- Compare the reference image with the existing application menu.
+- Identify missing menu items.
+- Identify unnecessary menu items.
+- Identify incorrect grouping.
+- Identify inconsistent icon usage.
+- Identify spacing and alignment problems.
+- Identify active navigation styling.
+- Identify mobile menu behaviour.
+- Identify expandable navigation sections.
+- Reproduce the useful menu structure and visual direction.
+
+Maintain XOAN's existing brand identity.
+
+Do not change the complete application's design because of one reference image.
+
+Do not copy a different brand's logo or identity.
+
+### If the Reference Image Is Missing
+
+Do not invent what the second image contains.
+
+Continue other implementation tasks and report that the menu reference is unavailable for exact visual comparison.
+
+---
+
+# 7. BROWSER DEFAULTS AND GLOBAL UI CLEANUP
+
+Clean the default browser styling throughout the existing application.
+
+Implement a suitable global CSS reset or normalization.
+
+Handle:
+
+- Default body margin.
+- Box sizing.
+- Default button styles.
+- Default input styles.
+- Default heading margins.
+- Default list spacing.
+- Image alignment.
+- Font inheritance.
+- Link styling.
+- Form controls.
+- Focus states.
+- Scrollbar appearance.
+
+However, do not remove browser accessibility.
+
+Maintain visible keyboard focus.
+
+Do not disable native form functionality.
+
+Do not prevent users from selecting text unnecessarily.
+
+Do not disable keyboard shortcuts.
+
+### Custom Interface
+
+Use a consistent application-wide style for:
+
+- Buttons.
+- Inputs.
+- Dropdowns.
+- Popovers.
+- Tooltips.
+- Toasts.
+- Confirmation dialogs.
+- Menus.
+- Tabs.
+- Loading indicators.
+- Error messages.
+
+Remove accidental browser-default appearances.
+
+Make every interaction consistent with the approved XOAN design.
+
+---
+
+# 8. GLOBAL POPUP, TOAST AND ERROR SYSTEM
+
+Create or repair one reusable feedback system.
+
+Do not implement unrelated popup systems independently on every page.
+
+### Toast Types
+
+- Success.
+- Error.
+- Warning.
+- Information.
+- Loading.
+
+### Behaviour
+
+- Appropriate position.
+- Smooth entry and exit.
+- Proper duration.
+- Manual dismissal.
+- Optional action button.
+- No duplicate repeated messages.
+- Accessible announcements.
+
+### Confirmation Dialogs
+
+Use confirmation dialogs for:
+
+- Delete post.
+- Delete uploaded media.
+- Clear watch history.
+- Delete account.
+- Revoke invitation.
+- Suspend user.
+- Remove administrator.
+- Other destructive actions.
+
+Do not ask for confirmation for harmless actions.
+
+### Error Pages
+
+Implement and verify:
+
+- 401 Unauthorized.
+- 403 Forbidden.
+- 404 Not Found.
+- 429 Rate Limited.
+- 500 Internal Error.
+- 503 Service Unavailable.
+- Network failure.
+- Video unavailable.
+- Image unavailable.
+- Upload failed.
+- Processing failed.
+
+### Custom 404 Page
+
+Create a proper XOAN-branded page.
+
+Include:
+
+- Existing logo.
+- Clear error heading.
+- Short explanation.
+- Go to Home action.
+- Correct navigation behaviour.
+
+Do not show raw stack traces.
+
+Do not leave blank pages.
+
+Do not show a success message after a failed API request.
+
+---
+
+# 9. UPLOAD AND VIDEO INGESTION SYSTEM
+
+Complete the external URL ingestion and uploaded-video workflow.
+
+## A. External URL Workflow
+
+1. User pastes a video URL.
+2. Backend validates the URL.
+3. Backend identifies the supported provider.
+4. Provider adapter retrieves available metadata.
+5. Preview is shown.
+6. User edits title and description.
+7. User selects category and hashtags.
+8. User previews the actual card.
+9. User publishes the video.
+10. Post becomes discoverable after successful validation.
+
+### Metadata Retrieval
+
+Use official provider APIs, supported oEmbed endpoints or approved metadata methods.
+
+Retrieve:
+
+- Title.
+- Description.
+- Thumbnail.
+- Source provider.
+- Duration where available.
+- Original URL.
+- Creator information where available.
+
+Do not scrape arbitrary website HTML indiscriminately.
+
+Apply SSRF protection:
+
+- Allow only HTTP/HTTPS.
+- Validate provider domains.
+- Block localhost.
+- Block private network destinations.
+- Validate redirects.
+- Use request timeouts.
+- Limit response size.
+- Reject dangerous URL schemes.
+
+If metadata cannot be retrieved, allow appropriate manual metadata entry.
+
+Never generate fake metadata.
+
+## B. Upload From Device
+
+Users can upload authorized video files from PC, laptop or mobile.
+
+Use Cloudflare Stream direct creator uploads.
+
+### Upload Architecture
+
+```text
+Select Video
+    |
+    v
+Backend Creates Upload Intent
+    |
+    v
+Backend Requests One-Time Cloudflare Upload URL
+    |
+    v
+Secure Upload URL Returned
+    |
+    v
+Browser Uploads Directly to Cloudflare
+    |
+    v
+Video Processing Starts
+    |
+    v
+Cloudflare Webhook Sent
+    |
+    v
+Webhook Signature Verified
+    |
+    v
+PostgreSQL Status Updated
+    |
+    v
+Video Marked Ready
+    |
+    v
+User Publishes Video
+```
+
+Do not expose the Cloudflare API token.
+
+### Upload Protocol
+
+- For smaller files with reliable connections, use the supported basic direct-upload method.
+- For files over 200 MB, use TUS resumable upload.
+- For unreliable connections, prefer TUS even for smaller files.
+- Verify the real upload size and provider limits.
+- Set allowed video-duration limits.
+- Provide cancellation and retry.
+
+Do not route large files through the Node.js server unnecessarily.
+
+## C. Video Processing Status
+
+Create clear database processing states:
+
+`pending_upload`
+
+`uploading`
+
+`uploaded`
+
+`processing`
+
+`ready`
+
+`failed`
+
+`cancelled`
+
+`deleted`
+
+Separate these from publication status:
+
+`draft`
+
+`published`
+
+`hidden`
+
+`deleted`
+
+### Mandatory Publishing Rule
+
+An uploaded video must not be discoverable until:
+
+- Upload succeeded.
+- Provider processing completed.
+- Webhook signature verified.
+- Provider asset ID matched.
+- `readyToStream` is true.
+- Provider state is `ready`.
+- `pctComplete` is 100.
+- Required thumbnail or playback information is available.
+
+Do not treat upload completion as processing completion.
+
+If a webhook is delayed, reconcile by checking provider status.
+
+If processing fails, keep the post hidden and show a proper retry or error state.
+
+Make webhook handling idempotent.
+
+---
+
+# 10. POSTGRESQL INVITATION SYSTEM — EXACT IMPLEMENTATION
+
+Implement the seven-digit, seven-minute, one-time invitation system using the existing PostgreSQL database.
+
+Do not replace it with an in-memory array or browser storage.
+
+### Database Table
+
+Create or migrate the invitation table using a schema equivalent to:
+
+```sql
+CREATE TABLE invitation_codes (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    code_hash BYTEA NOT NULL UNIQUE,
+
+    created_by_admin_id UUID NOT NULL
+        REFERENCES users(id),
+
+    intended_email TEXT,
+
+    purpose TEXT NOT NULL DEFAULT 'invite'
+        CHECK (purpose IN ('invite', 'recovery')),
+
+    status TEXT NOT NULL DEFAULT 'active'
+        CHECK (
+            status IN (
+                'active',
+                'redeemed',
+                'expired',
+                'revoked'
+            )
+        ),
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    expires_at TIMESTAMPTZ NOT NULL,
+
+    redeemed_at TIMESTAMPTZ,
+
+    redeemed_by_user_id UUID
+        REFERENCES users(id),
+
+    revoked_at TIMESTAMPTZ,
+
+    CHECK (expires_at > created_at)
+);
+```
+
+Adapt foreign-key names to the actual existing database schema.
+
+Do not create duplicate user tables if the project already has a users table.
+
+### Code Generation
+
+Generate exactly seven numeric digits using a cryptographically secure random generator.
+
+Use a string, not an integer, so codes with leading zeros remain valid.
+
+Example implementation:
+
+```ts
+import { randomInt, createHmac } from "node:crypto";
+
+function generateInvitationCode(): string {
+  return randomInt(0, 10_000_000)
+    .toString()
+    .padStart(7, "0");
+}
+
+function hashInvitationCode(code: string): Buffer {
+  return createHmac(
+    "sha256",
+    process.env.INVITATION_CODE_PEPPER!
+  )
+    .update(code)
+    .digest();
+}
+```
+
+Validate the secret environment variable at server startup.
+
+Never log the plaintext code.
+
+Store only the HMAC digest in PostgreSQL.
+
+Show the plaintext invitation to the administrator only when the code is generated.
+
+### Expiration
+
+On code creation:
+
+`expires_at = created_at + INTERVAL '7 minutes'`
+
+Use the database timestamp as the authority.
+
+Do not trust the browser timer for code validation.
+
+### Atomic One-Time Redemption
+
+Use a PostgreSQL transaction.
+
+The final code-consumption operation must be atomic.
+
+Example:
+
+```sql
+UPDATE invitation_codes
+SET
+    status = 'redeemed',
+    redeemed_at = NOW(),
+    redeemed_by_user_id = $1
+WHERE
+    code_hash = $2
+    AND status = 'active'
+    AND expires_at > NOW()
+    AND redeemed_at IS NULL
+    AND revoked_at IS NULL
+RETURNING id;
+```
+
+If no row is returned, the invitation must not be accepted.
+
+The user/account creation flow must be safely coordinated with redemption.
+
+If Firebase Authentication is already used for identity, coordinate external Firebase account creation with database redemption using a safe reservation/compensation workflow.
+
+Do not assume a PostgreSQL transaction can automatically roll back a Firebase Authentication operation.
+
+### Additional Invitation Security
+
+- Unique digest.
+- Code collision handling.
+- Rate limiting.
+- Invalid-attempt tracking.
+- Admin revocation.
+- Expiry cleanup.
+- Single-use validation.
+- Optional intended-email matching.
+- Existing-user recovery support.
+- Audit logging.
+
+Do not reveal unnecessarily specific invitation failure information to unauthenticated attackers.
+
+### Invitation UI
+
+The admin should be able to:
+
+- Generate code.
+- Copy code.
+- See expiration.
+- See whether it is used.
+- Revoke unused codes.
+- Review successful redemption.
+- Issue recovery access for an existing user.
+
+Do not show stored plaintext invitation codes again after initial generation.
+
+---
+
+# 11. FIX LIKE, SAVE AND ALL DUPLICATE COUNTS
+
+This is an existing bug that must be fixed completely.
+
+Currently, a user may be able to like, save or increment certain counts multiple times.
+
+This is not acceptable.
+
+### A. Likes
+
+Create or verify this database constraint:
+
+`UNIQUE (user_id, video_id)`
+
+Only one active like per user/video is allowed.
+
+Expected behaviour:
+
+- First Like: count increases by one.
+- Repeated Like request: count does not increase.
+- Unlike: count decreases by one.
+- Repeated Unlike request: count does not decrease again.
+- Refresh: state remains correct.
+
+Use safe database upserts and deletions.
+
+### B. Saves
+
+Create or verify:
+
+`UNIQUE (user_id, video_id)`
+
+Expected behaviour:
+
+- One active saved record per user/video.
+- Repeated save requests do not create duplicate records.
+- Repeated save requests do not increase counters.
+- Unsave removes the existing saved record.
+- Refresh shows the correct state.
+
+### C. Qualified Views
+
+Use a unique deduplication rule.
+
+Existing approved rule:
+
+One user can generate at most one qualified view for the same video within 24 hours.
+
+Use a database constraint or transaction-based approach that actually guarantees the rule.
+
+Do not trust only the frontend.
+
+### D. Other Counters
+
+Check every count:
+
+- Likes.
+- Saves.
+- Qualified views.
+- Shared posts.
+- Completed videos.
+- Collections.
+- Notifications where counters exist.
+
+Repeated network requests, double clicks, retries or page refreshes must not incorrectly increment counts.
+
+### E. Frontend
+
+Use proper optimistic updates only when the operation can be safely rolled back.
+
+Prevent repeated button clicks while a request is pending where necessary.
+
+The UI must always reconcile its final count with the server response.
+
+Do not count an action before the database confirms the state change.
+
+---
+
+# 12. REPAIR WATCH ANALYTICS
+
+The existing watch analytics must actually work.
+
+Do not show static or fabricated statistics.
+
+Separate:
+
+1. Playback progress.
+2. Actual verified watch time.
+3. Unique watched timeline coverage.
+4. Qualified views.
+5. Platform active time.
+6. External video opens.
+
+### Qualified View Rule
+
+The existing rule is 15% of actual unique video timeline coverage.
+
+Example:
+
+- 100-second video = 15 seconds.
+- 200-second video = 30 seconds.
+- 600-second video = 90 seconds.
+
+### Fix These Problems
+
+- Seeking does not count as watching.
+- Overlapping watched segments are not counted twice.
+- Paused time does not count.
+- Hidden-tab playback is not accepted as verified active viewing.
+- Duplicate heartbeat requests are idempotent.
+- Duplicate events do not create duplicate qualified views.
+- Unknown duration does not generate a fabricated qualified view.
+- Unsupported external players do not generate fabricated telemetry.
+- Repeat legitimate watching can contribute to session watch time without violating unique-view rules.
+
+### Database Verification
+
+Inspect:
+
+- `watch_sessions`.
+- `watch_segments`.
+- `watch_progress`.
+- `qualified_views`.
+- Daily analytics.
+- Monthly analytics.
+
+Implement missing indexes and constraints.
+
+### Statistics Page
+
+Make actual records appear for:
+
+- Today.
+- Yesterday.
+- Week.
+- Month.
+- Year.
+- All Time.
+
+Fix monthly totals and timezone calculations.
+
+The personal-record congratulations popup must show once per actual new record.
+
+Users must be able to dismiss or disable it.
+
+---
+
+# 13. ADD A REAL PERSONALIZED RECOMMENDATION ALGORITHM
+
+All users should not receive an identical Home experience.
+
+Keep Trending globally based on real platform-wide ranking, but personalize Home and Recommendations according to each user's own activity.
+
+Do not expose one user's private watch history to another user.
+
+### User Interest Signals
+
+Use:
+
+- Watched categories.
+- Qualified video views.
+- Actual completion.
+- Likes.
+- Saved videos.
+- Search interests.
+- Recently opened videos.
+- Explicitly selected categories.
+- Dismissed suggestions.
+
+### Suggested Ranking Logic
+
+Use a transparent configurable ranking system that combines:
+
+- Personal category relevance.
+- New content freshness.
+- Genuine popularity.
+- Completion quality.
+- Saved-video relevance.
+- Content diversity.
+
+### Example Ranking Weights
+
+Starting configuration:
+
+- Personal category relevance: 30%.
+- Recent user interest: 20%.
+- Content freshness: 20%.
+- Qualified popularity: 15%.
+- Completion quality: 10%.
+- Saved-content relevance: 5%.
+
+These are initial tunable values, not permanent truth.
+
+### Diversity Rules
+
+- Avoid showing the same video repeatedly.
+- Avoid showing only one category.
+- Avoid repeatedly recommending completed videos.
+- Mix recent and older videos.
+- Include relevant videos the user has not watched.
+- Respect dismissed recommendations.
+- Allow users to reset recommendations.
+
+### New User Fallback
+
+A new user has insufficient history.
+
+Use:
+
+- Recently added videos.
+- Diverse categories.
+- Relevant platform-wide popularity.
+
+Do not fabricate user interests.
+
+### Algorithm Improvements
+
+Use a rule-based algorithm first.
+
+Do not add unnecessary AI APIs, external recommendation services or complex machine-learning infrastructure.
+
+The system should remain explainable and easy to improve.
+
+---
+
+# 14. IMPROVE SEARCH PROPERLY
+
+The current search experience must be inspected and improved.
+
+Use the existing PostgreSQL database.
+
+### Search Fields
+
+Search across:
+
+- Title.
+- Description.
+- Hashtags.
+- Categories.
+- Subcategories.
+- Supported source names.
+- Relevant video metadata.
+
+### Required Improvements
+
+- Fast search.
+- Case-insensitive matching.
+- Partial-title matching.
+- Accurate exact matches.
+- Hashtag search.
+- Category filtering.
+- Source filtering.
+- Newest.
+- Oldest.
+- Most viewed.
+- Most liked.
+- Most saved.
+- Date range.
+- Duration where available.
+- Search suggestions.
+- Search history.
+- No-results recommendations.
+
+### PostgreSQL Implementation
+
+Use PostgreSQL full-text search with properly maintained search vectors and GIN indexes.
+
+Use `pg_trgm` or similar typo-tolerant indexing only if the extension is available and compatible with the existing PostgreSQL environment.
+
+Do not assume extensions are enabled.
+
+If an extension cannot be enabled, provide a working standard PostgreSQL fallback.
+
+Do not add Elasticsearch unnecessarily.
+
+### Search Interaction
+
+- Debounce approximately 250–350ms.
+- Cancel outdated requests.
+- Prevent duplicate requests.
+- Provide keyboard-friendly suggestions.
+- Highlight relevant matching information safely.
+- Use cursor pagination.
+- Provide clear filters and reset actions.
+
+Search results must never include unauthorized or unpublished videos.
+
+---
+
+# 15. ADD A MOVABLE MINI VIDEO PLAYER
+
+This is a new important feature.
+
+Create one global persistent video player manager.
+
+### In-App Floating Mini Player
+
+When a user navigates away from a video details page, the video can continue in a small floating player within XOAN, where the provider supports continued playback.
+
+The mini player should be:
+
+- Draggable.
+- Movable to different screen corners.
+- Restricted to the visible viewport.
+- Responsive.
+- Resizable within reasonable limits where practical.
+- Smooth.
+- Touch-friendly.
+
+### Controls
+
+- Play/Pause.
+- Close.
+- Restore full player.
+- Current progress.
+- Mute/volume where supported.
+- Mini-player mode.
+- Picture-in-Picture action.
+
+### Route Persistence
+
+Keep the same player instance while the user navigates between XOAN pages.
+
+Do not restart video playback every time the route changes.
+
+Use a shared global player manager or equivalent architecture.
+
+Avoid creating multiple player instances for one video.
+
+### Drag Behaviour
+
+- Use pointer events.
+- Support mouse and touch.
+- Keep the player inside viewport boundaries.
+- Prevent accidental text selection during dragging.
+- Provide keyboard-accessible movement options.
+- Avoid covering critical navigation controls unnecessarily.
+
+On small mobile screens, use an appropriate compact player layout.
+
+### Browser Picture-in-Picture
+
+Support native Picture-in-Picture where compatible.
+
+Feature-detect:
+
+`HTMLVideoElement.requestPictureInPicture()`
+
+Use the browser's actual PiP support for compatible uploaded videos.
+
+Some embedded third-party providers may restrict or implement their own PiP behavior.
+
+Do not claim native PiP works for every iframe provider.
+
+If native PiP is unavailable, keep the internal draggable mini player as the fallback.
+
+The Document Picture-in-Picture API may be used where supported, but must not be the only mini-player implementation.
+
+### Player Cleanup
+
+When closing the mini player:
+
+- Stop playback where appropriate.
+- Save valid progress.
+- Release player resources.
+- Remove event listeners.
+- Prevent duplicate playback sessions.
+
+Do not provide a video-download action.
+
+---
+
+# 16. XOAN LINK SHARING — WHATSAPP, TELEGRAM AND OTHER CHATS
+
+Implement proper social link previews.
+
+When someone shares a XOAN URL in WhatsApp, Telegram or another supported messaging application, the preview should display the XOAN brand image and tagline.
+
+### Required Brand Preview
+
+Use:
+
+**Brand:** XOAN
+
+**Tagline:**
+
+`A private place for videos.`
+
+### Social Preview Image
+
+Create one clean, professional social-sharing image.
+
+Requirements:
+
+- Canvas: 1200 × 630 pixels.
+- Use the exact supplied XOAN logo.
+- Preserve the logo artwork.
+- Use the existing charcoal background.
+- Use the approved warm-orange accent.
+- Include the XOAN name where appropriate.
+- Include the exact tagline.
+- Keep typography clean.
+- Do not add unrelated graphics.
+- Do not create another logo.
+- Ensure text is not clipped.
+
+Save the finished public image at a stable path such as:
+
+`public/og/xoan-share.png`
+
+Do not generate a random image every time a user shares a link.
+
+### Open Graph Metadata
+
+Implement server-rendered or server-generated metadata for shareable URLs.
+
+Include:
+
+```html
+<meta property="og:type" content="website" />
+
+<meta property="og:title"
+      content="XOAN — A private place for videos." />
+
+<meta property="og:description"
+      content="Discover, share and watch interesting videos in your private circle." />
+
+<meta property="og:image"
+      content="https://YOUR-CONFIGURED-DOMAIN/og/xoan-share.png" />
+
+<meta property="og:image:width" content="1200" />
+
+<meta property="og:image:height" content="630" />
+
+<meta property="og:image:type" content="image/png" />
+
+<meta property="og:image:alt"
+      content="XOAN — A private place for videos." />
+
+<meta property="og:url"
+      content="https://YOUR-CONFIGURED-DOMAIN/" />
+```
+
+Also provide suitable:
+
+- Standard page title.
+- Meta description.
+- Canonical URL.
+- Twitter/X summary-large-image metadata.
+- Appropriate social preview tags.
+
+Replace placeholder domains with the real configured production domain.
+
+Never invent a production URL.
+
+### Private Platform Protection
+
+The platform is invitation-only.
+
+Therefore, public social previews must not expose private content.
+
+Use the same generic XOAN branded preview image for private shared links.
+
+Do not expose:
+
+- Private video thumbnails.
+- Private video titles.
+- Private descriptions.
+- Uploader identities.
+- Member details.
+- Watch statistics.
+- Signed media URLs.
+
+The shared URL may be publicly fetchable for generic preview metadata, but opening actual private content must still require valid authentication.
+
+Create a dedicated share-preview response if necessary.
+
+Social crawlers need access to the safe public metadata and generic preview image.
+
+Do not accidentally grant access to private video data to social crawlers.
+
+### Important SPA Requirement
+
+Do not rely only on JavaScript updating `document.title` after page load.
+
+Many social-preview crawlers inspect the initial HTML response.
+
+Ensure the actual HTTP response for shared URLs includes valid Open Graph metadata before client-side JavaScript runs.
+
+Implement the correct server-side HTML metadata response within the existing server architecture.
+
+Do not rebuild the entire application merely for this feature.
+
+### Share Button
+
+Implement:
+
+- Copy Link.
+- Native Share API where supported.
+- WhatsApp sharing shortcut.
+- Telegram sharing shortcut.
+
+Use the actual XOAN application URL.
+
+Never share the original Cloudflare media URL.
+
+For WhatsApp and Telegram:
+
+- Open the relevant sharing composer.
+- Pre-fill the XOAN link and short tagline.
+- Let the user select the recipient and confirm sending.
+- Never automatically send messages.
+
+If a native or application-specific sharing action is unavailable, offer Copy Link.
+
+Use safe URL encoding.
+
+### Cache Consideration
+
+Social platforms cache link previews.
+
+Provide instructions for checking a preview after metadata changes.
+
+Do not promise that an old cached preview will update instantly.
+
+---
+
+# 17. FIX THUMBNAIL AND CARD IMAGE QUALITY
+
+This is mandatory.
+
+Currently, some card images may appear blurred, cropped or inconsistent.
+
+Fix the actual source and rendering problem.
+
+### Requirements
+
+- Preserve original image quality.
+- Preserve aspect ratios.
+- No artificial blur.
+- No forced image stretching.
+- No unnecessary cropping.
+- No artificial upscaling.
+- No broken thumbnail icons.
+- No distorted portrait videos.
+- No incorrect aspect-ratio calculations.
+
+### Landscape Cards
+
+Use a consistent 16:9 presentation frame.
+
+Use `object-fit: contain` where the complete image must remain visible.
+
+### Portrait Cards
+
+Preserve original portrait proportions.
+
+Do not crop portrait videos into landscape thumbnails.
+
+### Loading
+
+Use a clean dark neutral skeleton.
+
+Do not use a blurred version of the thumbnail as a loading background.
+
+### Dimensions
+
+Display appropriate responsive image variants.
+
+Preserve original source files.
+
+Use optimized versions without destroying image details.
+
+Handle missing thumbnail URLs gracefully.
+
+---
+
+# 18. IMPROVE ALL COUNTERS AND INTERACTIONS
+
+Review every interactive metric:
+
+- Likes.
+- Saves.
+- Qualified views.
+- Watch progress.
+- Post counts.
+- Completed videos.
+- Collections.
+- Notifications.
+
+The server and database must remain authoritative.
+
+Prevent duplicate counts.
+
+Handle repeated clicks and network retries safely.
+
+Do not allow the frontend to independently invent count increments.
+
+Show actual persisted values.
+
+---
+
+# 19. PERSONALIZED MENU AND NAVIGATION
+
+Review the second attached menu reference image.
+
+Update the current XOAN menu only where necessary.
+
+### Navigation
+
+Keep the established application pages:
+
+- Home.
+- Explore.
+- Trending.
+- Search.
+- Add Video.
+- Saved.
+- Continue Watching.
+- Watch History.
+- Collections.
+- Statistics.
+- Profile.
+- Settings.
+
+Administrator-specific options must only appear for authorized administrators.
+
+### User-Specific Experience
+
+Do not show every navigation feature, recommendation or empty section to every user unnecessarily.
+
+Display relevant items according to actual permissions and usage.
+
+However, do not hide important account settings or privacy controls.
+
+### Mobile Menu
+
+Ensure:
+
+- No overflowing menu.
+- Proper icon sizes.
+- Proper labels.
+- Active state.
+- Smooth transition.
+- Accessible interactions.
+- No accidental overlay blocking.
+
+---
+
+# 20. USER SAFETY AND CONTENT MANAGEMENT
+
+XOAN is a private platform.
+
+Only invited members may access the application.
+
+Add or verify reasonable safeguards:
+
+- No anonymous video uploads.
+- No anonymous publishing.
+- User ownership recorded internally.
+- File-type validation.
+- URL validation.
+- Upload limits.
+- Video-content reporting.
+- Administrator moderation.
+- Suspicious activity detection.
+- Rate limiting.
+- Account suspension.
+- Unauthorized content removal.
+
+### Acceptable Use
+
+Do not allow:
+
+- Illegal content.
+- Unauthorized copyrighted uploads.
+- Harassment.
+- Impersonation.
+- Malware.
+- Malicious links.
+- Privacy violations.
+- Unauthorized media extraction.
+- Abuse of upload infrastructure.
+- Artificial view manipulation.
+
+Provide a suitable report action for inappropriate or broken content.
+
+Do not introduce comments or direct messages.
+
+---
+
+# 21. IMPROVE LOADING, EMPTY STATES AND ERROR HANDLING
+
+Every data-driven component must distinguish between:
+
+1. Initial loading.
+2. Successfully loaded content.
+3. Successfully loaded but empty.
+4. Loading failed.
+5. Access denied.
+6. Content unavailable.
+7. Processing.
+8. Upload failed.
+
+### Initial Loading
+
+Display skeletons matching the actual final card and page dimensions.
+
+Avoid unnecessary layout shifts.
+
+### No Data
+
+Show a clear empty state and an appropriate action.
+
+Examples:
+
+- No videos found.
+- No saved videos.
+- No history available.
+- No collections created.
+- No recommendations yet.
+
+### Network Failure
+
+Show:
+
+- Network issue.
+- Retry action.
+- Clear explanation.
+
+### Slow Request
+
+Use appropriate timeouts, cancellation and retry controls.
+
+Never leave an infinite spinner.
+
+### Request Rules
+
+- Abort obsolete search requests.
+- Prevent duplicate API submissions.
+- Handle 401.
+- Handle 403.
+- Handle 404.
+- Handle 429.
+- Handle 500.
+- Handle 503.
+
+Never silently swallow errors.
+
+---
+
+# 22. PERFORMANCE AND USER-SCALE IMPROVEMENTS
+
+Keep XOAN lightweight and responsive.
+
+Do not load every video or user record at once.
+
+### Database
+
+- Proper indexes.
+- Efficient pagination.
+- Connection pooling.
+- Transactions.
+- Query optimization.
+- Unique constraints.
+- Idempotency.
+- Aggregated analytics.
+
+### Frontend
+
+- Lazy-load images.
+- Lazy-load embedded players.
+- Avoid unnecessary React renders.
+- Split large code where useful.
+- Reuse components.
+- Cache appropriate API results.
+- Cancel unnecessary requests.
+- Avoid loading hidden player instances.
+
+### Search
+
+Debounce and paginate.
+
+### Feed
+
+Use cursor-based pagination.
+
+### Media
+
+Use direct uploads and provider processing.
+
+### User Scalability
+
+Design for growth without introducing unnecessary distributed infrastructure.
+
+Test realistic concurrency.
+
+Do not make claims such as unlimited users without actual load testing.
+
+### Browser Cleanup
+
+- Remove unnecessary console errors.
+- Remove unused event listeners.
+- Clean up timers.
+- Clean up player instances.
+- Prevent duplicate event subscriptions.
+- Avoid memory leaks.
+- Handle unmounted components correctly.
+
+---
+
+# 23. ADD USEFUL IMPROVEMENTS
+
+Only add improvements that directly help this video-focused private platform.
+
+Recommended:
+
+### A. Recently Discovered
+
+Allow users to discover older videos they have not watched.
+
+### B. Better Continue Watching
+
+Restore the last valid playback position.
+
+### C. Duplicate Video Warning
+
+Detect duplicate source URLs and warn users.
+
+### D. Broken Source Detection
+
+Clearly show unavailable external videos.
+
+### E. Search Suggestions
+
+Show relevant titles and hashtags while typing.
+
+### F. Smarter Categories
+
+Personalize category ordering based on actual activity.
+
+### G. Upload Queue
+
+Allow users to monitor pending video uploads.
+
+### H. Upload Retry
+
+Recover failed uploads where possible.
+
+### I. Recently Watched
+
+Provide quick access to recent media.
+
+### J. Better Video Information
+
+Display source information and available playback capabilities clearly.
+
+### K. Recommendation Reset
+
+Allow users to reset their personalized recommendations.
+
+### L. Data Consistency
+
+After editing or deleting a video, update all affected feeds and collections correctly.
+
+Do not add unrelated social networking features.
+
+---
+
+# 24. DATABASE AND API CHANGES
+
+Use the existing PostgreSQL database.
+
+Before adding tables, inspect existing schemas.
+
+Create safe migrations for missing functionality.
+
+Recommended tables or equivalent existing structures:
+
+- `video_likes`
+- `saved_videos`
+- `watch_sessions`
+- `watch_segments`
+- `watch_progress`
+- `qualified_views`
+- `media_assets`
+- `media_processing_events`
+- `provider_webhook_events`
+- `invitation_codes`
+- `personal_recommendation_events`
+- `search_history`
+- `user_daily_stats`
+- `user_monthly_stats`
+
+Required constraints:
+
+- Unique user/video likes.
+- Unique user/video saves.
+- Unique qualified-view deduplication records.
+- Unique invitation digests.
+- Valid media ownership.
+- Idempotent webhook events.
+- Appropriate video publication states.
+
+Use actual SQL migrations.
+
+Update backend APIs and frontend integration together.
+
+Do not create database tables that are not connected to real application functionality.
+
+---
+
+# 25. TESTING AFTER EVERY FIX
+
+After each group of changes:
+
+1. Run the project.
+2. Check backend startup.
+3. Check frontend startup.
+4. Check browser console.
+5. Check server logs.
+6. Test the affected page.
+7. Test its API.
+8. Test database persistence.
+9. Test mobile behavior.
+10. Run regression tests.
+
+### Mandatory Test Cases
+
+**Server**
+
+- Server starts without unnecessary restart loops.
+- Vite HMR works.
+- WebSocket remains connected.
+- Vite configuration warnings are resolved appropriately.
+
+**Firebase**
+
+- Authentication initialization succeeds.
+- Cross-tab behaviour works.
+- Session refresh works.
+- No repeated DB_TIMEOUT.
+- Authentication errors are handled.
+
+**Database**
+
+- Likes count once.
+- Saves count once.
+- Invitations expire.
+- Invitations cannot be reused.
+- View deduplication works.
+- Data remains correct after reload.
+
+**Video**
+
+- External metadata retrieval.
+- Uploaded video transfer.
+- TUS resumable upload where required.
+- Processing webhook.
+- Processing failure.
+- Ready-state publishing.
+- Player resume.
+- Mini player.
+- Picture-in-Picture where supported.
+
+**Sharing**
+
+- Open Graph HTML response.
+- XOAN social image URL.
+- Tagline.
+- WhatsApp preview testing.
+- Telegram preview testing.
+- Private content protection.
+
+**Search and Recommendations**
+
+- Search correctness.
+- Search filters.
+- Pagination.
+- User-specific ranking.
+- Duplicate recommendation prevention.
+
+**UI**
+
+- Loading states.
+- Empty states.
+- Error states.
+- Popups.
+- Menus.
+- Mobile navigation.
+- Responsive cards.
+- Image quality.
+
+Do not declare a fix complete without testing it.
+
+---
+
+# 26. IMPLEMENTATION STRATEGY
+
+Do not change everything randomly.
+
+Follow this order:
+
+### Phase 1 — Existing Project Audit
+
+Read all files and inspect the current application.
+
+Create an issue list.
+
+### Phase 2 — Startup and Runtime Fixes
+
+Fix:
+
+- Vite config warning.
+- HMR WebSocket.
+- Restart loops.
+- Firebase Auth DB_TIMEOUT.
+- Browser runtime issues.
+
+### Phase 3 — Core Data Fixes
+
+Fix:
+
+- Duplicate likes.
+- Duplicate saves.
+- Duplicate counts.
+- View deduplication.
+- Database constraints.
+- Watch analytics.
+
+### Phase 4 — Media Ingestion
+
+Fix:
+
+- External URL metadata.
+- Direct video uploads.
+- TUS.
+- Cloudflare processing.
+- PostgreSQL processing states.
+- Webhook verification.
+
+### Phase 5 — User Experience
+
+Implement:
+
+- Improved menus.
+- Global loading system.
+- Error pages.
+- Popups.
+- Cleaner browser styling.
+- Responsive behaviour.
+
+### Phase 6 — Advanced Features
+
+Implement:
+
+- Personalized recommendations.
+- Improved search.
+- Draggable mini player.
+- Native PiP where supported.
+- XOAN social-sharing previews.
+
+### Phase 7 — Final Verification
+
+Run all relevant tests.
+
+Fix regression errors.
+
+Prepare the final report.
+
+Do not start Phase 7 before earlier critical errors are addressed.
+
+---
+
+# 27. REQUIRED FINAL REPORT
+
+Create:
+
+`docs/XOAN_REPAIR_AND_ENHANCEMENT_REPORT.md`
+
+Include:
+
+1. Existing project audit.
+2. Actual root causes of Vite issues.
+3. WebSocket fix details.
+4. Firebase Auth DB_TIMEOUT diagnosis.
+5. Authentication verification.
+6. PostgreSQL duplicate-count fixes.
+7. Cloudflare Stream integration status.
+8. Video processing status.
+9. Invitation schema and verification status.
+10. Search improvements.
+11. Recommendation algorithm.
+12. Mini-player status.
+13. Native PiP compatibility.
+14. Open Graph implementation.
+15. WhatsApp preview verification.
+16. Telegram preview verification.
+17. Menu and reference-image comparison.
+18. Loading and error-state implementation.
+19. Performance measurements.
+20. Browser console results.
+21. Remaining issues.
+22. External-service requirements.
+
+Use these statuses:
+
+- Fixed and verified.
+- Implemented, awaiting credentials.
+- Implemented, awaiting external-service verification.
+- Partially fixed.
+- Not fixed.
+- Blocked by platform limitation.
+
+Do not claim WhatsApp or Telegram preview success without testing actual shared URLs.
+
+---
+
+# 28. STRICT RULES
+
+- Do not rebuild XOAN from scratch.
+- Do not change existing logo.
+- Do not change colours.
+- Do not change fonts.
+- Do not replace Lucide.
+- Do not break the existing navigation.
+- Do not remove working user features.
+- Do not create fake APIs.
+- Do not create fake statistics.
+- Do not fabricate upload progress.
+- Do not fake video processing.
+- Do not duplicate likes or saves.
+- Do not expose private data.
+- Do not introduce public registration.
+- Do not add comments or direct messaging.
+- Do not add advertisements.
+- Do not expose Cloudflare tokens.
+- Do not create unsafe public video URLs.
+- Do not ignore Firebase authentication errors.
+- Do not suppress Vite warnings instead of fixing their cause.
+- Do not disable HMR just to hide a WebSocket problem.
+- Do not create fake social preview success.
+- Do not load every video at once.
+- Do not create unlimited popup notifications.
+- Do not introduce unnecessary external services.
+- Do not create duplicate databases.
+- Do not modify existing data carelessly.
+
+If a change requires a new environment variable, migration or external provider credential, document it explicitly.
+
+If the reference image is missing, report it rather than inventing its contents.
+
+---
+
+# 29. FINAL OBJECTIVE
+
+XOAN already exists.
+
+Your job is to repair and improve it, not replace it.
+
+Fix the provided startup and authentication problems.
+
+Make all core interactions work reliably.
+
+Make PostgreSQL counts accurate.
+
+Make video ingestion and processing correct.
+
+Improve search and user-specific recommendations.
+
+Add an in-app movable mini player and supported native Picture-in-Picture.
+
+Add professional Open Graph previews for XOAN URLs shared in messaging applications.
+
+Improve the menus using the supplied second reference image.
+
+Fix loading, empty, error and popup states.
+
+Keep the application fast, stable, smooth, responsive and safe.
+
+Preserve the private invitation-only experience.
+
+**MOST IMPORTANT: Read the existing code, understand the actual errors, make targeted fixes, test them and provide evidence. Do not regenerate the whole application or pretend that unfinished work is complete.**

@@ -1,0 +1,1447 @@
+# PROMPT 3 — COMPLETE UI/UX DESIGN SYSTEM, VISUAL ARCHITECTURE & FRONTEND DESIGN
+
+## 1. Your Role
+
+Act as a senior UI/UX designer, design-system architect, creative director and frontend design engineer.
+
+Your responsibility is to create a complete, production-quality visual design system and apply it consistently throughout the entire Video Discovery Platform.
+
+You must translate the approved product and page specifications into an exceptionally clean, polished, professional and consistent user interface.
+
+Do not produce a generic AI-generated dashboard design.
+
+Do not create disconnected pages with inconsistent styles.
+
+Every page must look like part of one carefully designed application.
+
+The result should feel like a real, professionally engineered product.
+
+---
+
+# 2. ABSOLUTELY LOCKED BRAND IDENTITY
+
+This section contains approved decisions.
+
+You MUST follow them exactly.
+
+Do not change, replace, reinterpret or redesign these decisions.
+
+## 2.1 Existing Logo
+
+I will provide my own completed logo asset.
+
+Use the exact logo I provide.
+
+Mandatory rules:
+
+- Do not create another logo.
+- Do not generate a replacement symbol.
+- Do not modify the original shape.
+- Do not change its proportions.
+- Do not distort or stretch the logo.
+- Do not apply unwanted shadows, gradients or filters.
+- Do not add decorative elements to the logo.
+- Preserve the original logo artwork.
+- Maintain its aspect ratio everywhere.
+- Use suitable image sizing without compromising its appearance.
+
+Use the supplied asset in:
+
+1. Application header.
+2. Desktop sidebar.
+3. Invitation entry screen.
+4. Admin login screen.
+5. Suitable empty or welcome states.
+6. Browser favicon, where a suitable icon asset is supplied.
+7. Other appropriate brand locations.
+
+The logo should remain visually consistent throughout the application.
+
+If a different logo asset or transparent version is needed, use the supplied artwork and its available variations. Do not invent a replacement.
+
+## 2.2 LOCKED COLOUR PALETTE
+
+The existing charcoal and warm-orange palette is final.
+
+Do not introduce a new primary colour palette.
+
+Do not replace the orange with purple, blue or another accent.
+
+Do not randomly change colour values.
+
+### Primary Colours
+
+| Name | HEX | Purpose |
+|---|---|---|
+| Main Background | #0D0F12 | Application background |
+| Card Background | #15191F | Cards and primary surfaces |
+| Elevated Surface | #1D232B | Elevated panels and controls |
+| Border | #2B323C | Borders and separators |
+| Primary Text | #F5F5F2 | Main readable text |
+| Secondary Text | #A0A7B1 | Secondary information |
+| Primary Accent | #F07845 | Main orange accent |
+| Accent Hover | #DC6336 | Hover and active orange |
+| Success | #55B88A | Successful states |
+| Warning | #E8B65A | Warning states |
+| Error | #E16A6A | Error states |
+
+### Colour Usage Rules
+
+- Main background must use the established dark background.
+- Cards should use the approved card surface.
+- Elevated panels should use the approved elevated surface.
+- Borders should remain subtle.
+- Primary text must remain readable.
+- Secondary text must not become excessively dim.
+- Orange should be used for meaningful emphasis and interaction.
+- Success, warning and error colours should only indicate relevant states.
+
+Avoid:
+
+- Random accent colours.
+- Neon colour combinations.
+- Rainbow gradients.
+- Excessive orange backgrounds.
+- Bright glowing outlines.
+- Unnecessary colour effects.
+- Inconsistent colours between pages.
+
+Orange should be noticeable but controlled.
+
+## 2.3 LOCKED TYPOGRAPHY
+
+The approved primary font is:
+
+**Geist Sans**
+
+Use Geist Sans consistently across:
+
+- Headings.
+- Navigation.
+- Buttons.
+- Forms.
+- Cards.
+- Descriptions.
+- Statistics.
+- Tables.
+- Dialogs.
+- Admin interfaces.
+
+Do not introduce decorative font families.
+
+Use the existing approved alternative only as a fallback where necessary. Do not create a mixed-font design system.
+
+### Typography Scale
+
+Use the following starting scale:
+
+| Element | Size | Weight |
+|---|---:|---|
+| Main page heading | 28–32px | 600 |
+| Section heading | 20–24px | 600 |
+| Card title | 15–17px | 550–600 |
+| Body text | 14–15px | 400 |
+| Secondary text | 12–13px | 400 |
+| Navigation | 13–14px | 500 |
+| Button | 13–14px | 500–600 |
+| Small metadata | 11–12px | 400 |
+| Large statistics | 28–40px | 600 |
+
+Typography must be readable and consistent.
+
+Do not make every heading excessively large.
+
+Avoid unnecessary uppercase text.
+
+Use tabular numbers for analytics, counts and timers wherever appropriate.
+
+## 2.4 LOCKED ICON SYSTEM
+
+Use:
+
+**Lucide Icons**
+
+Do not mix multiple unrelated icon libraries.
+
+### Icon Rules
+
+- Use consistent icon sizing.
+- Use consistent stroke width.
+- Keep icon shapes clean.
+- Use familiar symbols.
+- Use the same icon for the same action throughout the application.
+- Avoid decorative icons that do not communicate anything.
+- Avoid emoji as primary interface icons.
+
+Suggested sizes:
+
+| Usage | Size |
+|---|---:|
+| Small metadata | 14px |
+| Compact actions | 16px |
+| Standard buttons | 18px |
+| Navigation | 19–20px |
+| Larger visual indicators | 22–24px |
+
+### Standard Icon Mapping
+
+| Action | Icon |
+|---|---|
+| Home | house |
+| Explore | compass |
+| Trending | trending-up |
+| Search | search |
+| Add Video | plus |
+| Upload | upload |
+| Play | play |
+| Pause | pause |
+| Like | heart |
+| Save | bookmark |
+| Collections | folders |
+| History | history |
+| Continue Watching | clock |
+| Profile | user-round |
+| Statistics | chart-no-axes-combined |
+| Settings | settings |
+| Notifications | bell |
+| Share | share-2 |
+| More | ellipsis |
+| Edit | pencil |
+| Delete | trash-2 |
+| External Link | external-link |
+| Fullscreen | maximize |
+| Volume | volume-2 |
+| Mute | volume-x |
+| Download Status | download-cloud |
+| Success | check-circle |
+| Warning | alert-triangle |
+| Error | alert-circle |
+| Close | x |
+| Filter | list-filter |
+| Sort | arrow-up-down |
+
+Use appropriate Lucide icons when implementing additional actions.
+
+Do not invent inconsistent icon styles.
+
+## 2.5 LOCKED ANIMATION DIRECTION
+
+The application should feel smooth, responsive and polished.
+
+Use subtle, purposeful animations.
+
+Do not redesign the application's animation style on individual pages.
+
+### Approved Animation Behaviour
+
+| Interaction | Initial Duration |
+|---|---:|
+| Button hover | 120–160ms |
+| Button press | 100–140ms |
+| Card hover | 150–200ms |
+| Tooltip | 120–160ms |
+| Dropdown | 150–180ms |
+| Modal entry | 180–220ms |
+| Modal exit | 120–160ms |
+| Sidebar transition | 180–220ms |
+| Tab transition | 150–180ms |
+| Page transition | 160–220ms |
+
+Use restrained easing curves.
+
+### Approved Effects
+
+- Small button feedback.
+- Subtle card elevation.
+- Smooth tab switching.
+- Clean modal entrance and exit.
+- Lightweight loading transitions.
+- Smooth progress-bar updates.
+- Subtle navigation state changes.
+- Smooth expand/collapse interactions.
+
+### Avoid
+
+- Excessive bounce.
+- Continuous background motion.
+- Large parallax effects.
+- Unnecessary spinning decorations.
+- Heavy particle effects.
+- Excessive scaling.
+- Flashy transitions.
+- Animated gradients everywhere.
+- Distracting glowing effects.
+- Animations that slow down navigation.
+
+Respect the browser's `prefers-reduced-motion` setting.
+
+Never autoplay video or automatically start video audio.
+
+---
+
+# 3. COMPLETE DESIGN SYSTEM
+
+Create a centralized design system.
+
+All pages must use common design tokens instead of independent, hardcoded styles.
+
+## 3.1 Spacing System
+
+Use an 8px-based spacing system.
+
+Suggested spacing values:
+
+| Token | Value |
+|---|---:|
+| 1 | 4px |
+| 2 | 8px |
+| 3 | 12px |
+| 4 | 16px |
+| 5 | 20px |
+| 6 | 24px |
+| 8 | 32px |
+| 10 | 40px |
+| 12 | 48px |
+| 16 | 64px |
+| 20 | 80px |
+
+Use spacing consistently.
+
+Do not randomly mix different padding values for identical component types.
+
+## 3.2 Radius System
+
+| Element | Radius |
+|---|---:|
+| Small badges | 6px |
+| Inputs | 9–10px |
+| Buttons | 9–11px |
+| Video cards | 12–16px |
+| Larger panels | 14–18px |
+| Modal containers | 16–20px |
+| Avatars | Full circle |
+
+Keep the design balanced.
+
+Avoid making every element excessively rounded.
+
+## 3.3 Border and Shadow System
+
+- Use subtle borders.
+- Avoid thick outlines.
+- Keep shadows restrained.
+- Use deeper shadows only for elevated dialogs and overlays.
+- Maintain clear separation between surfaces.
+- Never create a glowing outline around every card.
+
+## 3.4 Standard Layout Dimensions
+
+Use these as starting design measurements:
+
+| Element | Dimension |
+|---|---:|
+| Desktop sidebar | 240px |
+| Compact sidebar | 76px |
+| Top header | 68px |
+| Main content maximum width | 1440px |
+| Main content horizontal padding | 28–32px |
+| Standard page spacing | 24px |
+| Standard card internal spacing | 14–16px |
+| Default button height | 42px |
+| Large button height | 46px |
+| Compact button height | 34px |
+
+Adapt dimensions responsibly for different screen sizes.
+
+Do not make content unnecessarily wide on large screens.
+
+---
+
+# 4. GLOBAL APPLICATION LAYOUT
+
+Create three carefully designed responsive layouts.
+
+## 4.1 Desktop Application Shell
+
+### Left Sidebar
+
+The sidebar should contain:
+
+- Supplied logo.
+- Primary navigation.
+- Discovery navigation.
+- Personal library navigation.
+- Create Video action.
+- User profile shortcut.
+- Settings access.
+
+Sidebar should remain visually stable while the main content scrolls.
+
+The active navigation item should use the approved orange accent subtly.
+
+Do not give every navigation item a bright background.
+
+### Top Header
+
+Include:
+
+- Search bar.
+- Notifications where applicable.
+- User avatar.
+- Account menu.
+
+Keep the header compact, clean and aligned.
+
+### Main Content
+
+Use:
+
+- Proper max-width.
+- Consistent page gutters.
+- Reusable page headers.
+- Responsive grid layouts.
+- Comfortable vertical spacing.
+
+The content must never hide beneath fixed navigation elements.
+
+## 4.2 Tablet Layout
+
+On tablet:
+
+- Collapse or adapt the sidebar.
+- Maintain readable navigation labels.
+- Reduce grid columns where necessary.
+- Keep buttons comfortably touchable.
+- Adjust search layout.
+- Maintain appropriate card dimensions.
+- Avoid cramped two-column forms.
+
+Do not simply scale down the desktop interface.
+
+## 4.3 Mobile Layout
+
+On mobile:
+
+- Use a compact header.
+- Use bottom navigation.
+- Make video cards easy to interact with.
+- Keep player controls touch-friendly.
+- Avoid overflowing tables.
+- Use suitable single-column layouts.
+- Allow full-screen dialogs where helpful.
+- Preserve readable typography.
+
+The mobile application should feel specifically designed for mobile screens.
+
+---
+
+# 5. PAGE-BY-PAGE VISUAL DESIGN
+
+Create a complete visual specification for every application page.
+
+All previously approved page features must remain intact.
+
+## 5.1 Invitation Screen
+
+Design a minimal, premium entry experience.
+
+Elements:
+
+- Exact supplied logo.
+- Welcome heading.
+- Short explanation.
+- Seven-digit code input.
+- Continue button.
+- Error feedback.
+- Loading state.
+
+Visual direction:
+
+- Calm dark background.
+- Centered content.
+- Controlled orange accent.
+- Comfortable whitespace.
+- Clear visual hierarchy.
+
+Do not add unnecessary decoration.
+
+## 5.2 Profile Setup
+
+Create a compact onboarding interface.
+
+Include:
+
+- Profile image upload.
+- Display name input.
+- Username input.
+- Optional bio.
+- Save and continue button.
+
+Place labels above fields.
+
+Show validation messages clearly.
+
+Do not crowd the form.
+
+## 5.3 Home Page
+
+Create a polished video discovery dashboard.
+
+### Main Layout
+
+Page heading and helpful welcome text.
+
+Then:
+
+1. Recommended For You.
+2. Continue Watching.
+3. Recently Added.
+4. Popular Today.
+5. Your Interests.
+6. More To Explore.
+
+### Visual Requirements
+
+- Consistent section headers.
+- Clear separation between sections.
+- Responsive video grids.
+- Uniform card structure.
+- Appropriate thumbnail spacing.
+- Optional horizontal carousels only where useful.
+- Clear empty and loading states.
+
+Avoid excessive cards, oversized headings or too many decorative elements.
+
+## 5.4 Explore Page
+
+Design an organized discovery experience.
+
+### Layout
+
+- Page heading.
+- Category navigation.
+- Search or filter access.
+- Sort selector.
+- Filter controls.
+- Video grid.
+
+Filters may open in a clean popover or side panel depending on screen size.
+
+Use clearly selected filter states.
+
+Provide a visible reset option.
+
+## 5.5 Trending Page
+
+Create a distinct but visually consistent discovery layout.
+
+Include:
+
+- Time-period tabs.
+- Trending section heading.
+- Sorting controls.
+- Video cards.
+- Optional small ranking indicators where relevant.
+
+Do not exaggerate rankings with unnecessary bright colours.
+
+Trending Today, Week and Month must be easy to switch.
+
+## 5.6 Search Page
+
+Design a focused search experience.
+
+### Search Input
+
+- Prominent search field.
+- Search icon.
+- Clear action.
+- Autocomplete suggestions.
+- Search history.
+
+### Results
+
+- Compact filters.
+- Result count.
+- Sorting.
+- Consistent video cards.
+
+Search results should be easy to scan.
+
+Show helpful empty states when there are no results.
+
+## 5.7 Video Details and Player
+
+This is one of the most important visual experiences.
+
+### Player Layout
+
+Use a large, responsive 16:9 player container for landscape content.
+
+Maintain the original aspect ratio.
+
+Do not stretch, crop or blur the video.
+
+For portrait content, preserve its original proportions.
+
+### Player Controls
+
+Where the provider supports them:
+
+- Play/Pause.
+- Timeline.
+- Current time.
+- Duration.
+- Volume.
+- Mute.
+- Fullscreen.
+- Speed selector.
+- Quality selector.
+- Captions.
+- Picture-in-Picture.
+- Resume indicator.
+
+### Visual Rules
+
+- Controls should be easy to discover.
+- Avoid covering important video content unnecessarily.
+- Controls may auto-hide during playback when technically appropriate.
+- Keep controls accessible through keyboard and touch.
+- Do not provide a download button.
+- Respect the source's native limitations.
+
+### Supporting Information
+
+Below the player:
+
+- Video title.
+- Description.
+- Category.
+- Tags.
+- Source information.
+- Published date.
+- Like.
+- Save.
+- Share.
+- More options.
+
+Use clean separation between information and action controls.
+
+## 5.8 Create Video Page
+
+This page must make both sharing methods equally clear.
+
+### Creation Selection
+
+Display two distinct options:
+
+1. Add Through URL.
+2. Upload From Device.
+
+Do not make either method confusing.
+
+### URL Submission Interface
+
+- URL field.
+- Paste action.
+- Validation indicator.
+- Metadata preview.
+- Editable details.
+- Preview card.
+- Publish action.
+
+### Device Upload Interface
+
+Create a premium upload panel with:
+
+- Upload icon.
+- Select file button.
+- Drag-and-drop area where supported.
+- File requirements.
+- Upload progress.
+- Cancel and retry actions.
+- Processing status.
+- Thumbnail preview.
+
+### Details Form
+
+Provide:
+
+- Title.
+- Description.
+- Category.
+- Subcategory.
+- Hashtags.
+- Custom tags.
+- Thumbnail selection.
+- Visibility.
+
+Use a sensible form layout rather than placing every field into one cramped area.
+
+### Preview
+
+Before publishing, show a realistic preview of the actual post card.
+
+The preview must reflect the selected thumbnail, title, category and metadata.
+
+### Processing Feedback
+
+Display clear stages:
+
+- Uploading.
+- Uploaded.
+- Processing.
+- Ready.
+- Failed.
+
+Do not display a false success state.
+
+## 5.9 Video Cards
+
+Create reusable video-card variants.
+
+### Standard Card
+
+Elements:
+
+- Thumbnail.
+- Play indicator.
+- Duration.
+- Title.
+- Category.
+- Metadata.
+- Qualified views where available.
+- Like.
+- Save.
+- More menu.
+
+### Continue Watching Card
+
+Additional elements:
+
+- Playback progress.
+- Resume indicator.
+- Remaining time where reliable.
+
+### Saved Card
+
+Show the saved state.
+
+### History Card
+
+Show last watched date and progress where available.
+
+### Admin Card
+
+Show moderation and source-status information only in the admin interface.
+
+### Thumbnail Quality Rules
+
+These rules are mandatory:
+
+- Standard landscape frame: 16:9.
+- Preserve original image aspect ratio.
+- Never stretch images.
+- Never crop important image content.
+- Never use artificial blur.
+- Never artificially upscale low-resolution thumbnails.
+- Never distort portrait thumbnails.
+- Use a neutral dark surface where unused space remains.
+- Keep card dimensions consistent within each grid.
+- Preserve clear image presentation on all screen sizes.
+
+Use `object-fit: contain` where complete image visibility is required.
+
+Do not automatically use `object-fit: cover` for images that must remain fully visible.
+
+Different source aspect ratios must be handled carefully.
+
+A 16:9 thumbnail frame does not mean every original image must be cropped to 16:9.
+
+## 5.10 Saved Page
+
+Design a clean personal media library.
+
+Include:
+
+- Page heading.
+- Saved count.
+- Watch Later section.
+- Filters.
+- Sorting.
+- Video grid.
+
+Empty state should explain how to save a video.
+
+## 5.11 Continue Watching Page
+
+Use cards with visible progress indicators.
+
+Make resume actions obvious.
+
+Keep progress indicators subtle and orange.
+
+Do not place progress bars over important thumbnail content.
+
+## 5.12 Watch History Page
+
+Use a comfortable list or grid layout.
+
+Display:
+
+- Thumbnail.
+- Title.
+- Last watched date.
+- Verified progress.
+- Resume action.
+- More options.
+
+Provide clean history filters.
+
+## 5.13 Collections Page
+
+Use organized collection cards.
+
+Each card may show:
+
+- Collection cover.
+- Collection name.
+- Number of videos.
+- Last updated date.
+- More options.
+
+Create/edit collection forms should remain simple.
+
+## 5.14 Profile Page
+
+Design a clean personal profile.
+
+Include:
+
+- Avatar.
+- Display name.
+- Username.
+- Bio.
+- Joined date.
+- Own posts.
+- Pinned content.
+- Statistics shortcut.
+- Edit profile action.
+
+Do not overcrowd the profile with unnecessary metrics.
+
+## 5.15 Statistics Dashboard
+
+Create a professional analytics interface.
+
+### Summary Cards
+
+- Active platform time.
+- Verified watch time.
+- Videos watched.
+- Videos shared.
+- Qualified views.
+
+### Charts
+
+- Daily activity.
+- Weekly activity.
+- Monthly activity.
+- Yearly activity.
+- Category distribution.
+
+### Design Rules
+
+- Use consistent chart typography.
+- Use the established colour palette.
+- Use subtle grid lines.
+- Show readable tooltips.
+- Include clear legends.
+- Use tabular numbers.
+- Avoid decorative chart animations.
+- Do not invent data when no records exist.
+
+### Personal Record Card
+
+Show:
+
+- New record.
+- Previous record.
+- Current month.
+- Active time.
+- Subtle celebration effect.
+
+The celebration must be elegant and dismissible.
+
+## 5.16 Settings Page
+
+Use a structured settings layout.
+
+On desktop, consider a compact left settings navigation and main content area.
+
+On mobile, use stacked setting sections.
+
+Provide clear controls for:
+
+- Account.
+- Privacy.
+- Appearance.
+- Watching preferences.
+- Activity.
+- Notifications.
+- Accessibility.
+- Account deletion.
+
+Do not use crowded settings forms.
+
+## 5.17 Admin Login
+
+Use the established visual identity.
+
+Create a secure, minimal login interface.
+
+Include:
+
+- Exact supplied logo.
+- Email.
+- Password.
+- Password visibility toggle.
+- Login button.
+- Error and loading states.
+
+Do not show normal user registration.
+
+## 5.18 Admin Dashboard
+
+Use a professional administrative layout consistent with the user-facing interface.
+
+Provide:
+
+- Admin sidebar.
+- Overview metric cards.
+- Charts.
+- Recent activity.
+- Recent invitations.
+- Recent uploads.
+- Moderation alerts.
+- System health indicators.
+
+Do not make the admin panel visually unrelated to the main application.
+
+## 5.19 Admin Management Pages
+
+Maintain consistent table and list components for:
+
+- Invitations.
+- Users.
+- Videos.
+- Categories.
+- Reports.
+- Audit Logs.
+- System Health.
+
+Tables should support:
+
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Clear actions.
+- Responsive overflow handling.
+
+Use confirmation dialogs for destructive operations.
+
+---
+
+# 6. CARD DESIGN SYSTEM
+
+Create a central reusable card component system.
+
+Card variants should include:
+
+1. Standard Video Card.
+2. Compact Video Card.
+3. Continue Watching Card.
+4. Saved Video Card.
+5. History Card.
+6. Collection Card.
+7. Category Card.
+8. User Profile Card.
+9. Statistics Card.
+10. Admin Management Card.
+
+### Consistency Rules
+
+Cards of the same type must have:
+
+- Consistent padding.
+- Consistent border treatment.
+- Consistent radius.
+- Consistent title hierarchy.
+- Consistent metadata alignment.
+- Consistent action placement.
+- Consistent hover behaviour.
+- Consistent loading states.
+
+Do not independently redesign the same card on different pages.
+
+Use variants only when the page genuinely requires different functionality.
+
+---
+
+# 7. BUTTON AND FORM DESIGN
+
+## Buttons
+
+Create reusable variants:
+
+- Primary.
+- Secondary.
+- Outline.
+- Ghost.
+- Destructive.
+- Icon-only.
+- Loading.
+- Disabled.
+
+Use the approved orange accent for primary actions.
+
+Do not use orange for every button.
+
+Primary actions should be visually obvious.
+
+Secondary actions should remain quieter.
+
+## Inputs
+
+Use consistent:
+
+- Input height.
+- Border.
+- Radius.
+- Padding.
+- Placeholder style.
+- Focus state.
+- Disabled state.
+- Error state.
+- Validation message.
+
+Labels should remain visible and should not rely only on placeholder text.
+
+## Dropdowns and Selectors
+
+Provide:
+
+- Clear selected value.
+- Keyboard accessibility.
+- Search where necessary.
+- Proper focus states.
+- Clear empty states.
+
+## Dialogs and Modals
+
+Use modals for:
+
+- Delete confirmation.
+- External source confirmation.
+- Upload warnings.
+- Invitation actions.
+- Personal record celebration.
+- Important account actions.
+
+Modals should have:
+
+- Clear title.
+- Helpful description.
+- Relevant action buttons.
+- Close control.
+- Correct keyboard behaviour.
+
+Do not use modal dialogs for every minor interaction.
+
+---
+
+# 8. UPLOAD INTERFACE DESIGN
+
+Upload functionality must feel reliable and easy to understand.
+
+### File Selection
+
+Provide:
+
+- Select File.
+- Drag and Drop where supported.
+- Supported format information.
+- Maximum configured file size.
+- Selected file name.
+- File size.
+- Cancel option.
+
+### Upload Progress
+
+Show:
+
+- Upload percentage.
+- Transfer status.
+- Progress bar.
+- Retry after recoverable failure.
+- Cancel action.
+
+### Processing
+
+After upload:
+
+- Show Processing.
+- Show thumbnail generation status.
+- Show source resolution where available.
+- Show video duration.
+- Show Ready or Failed.
+
+### Image Preview
+
+Always preserve the original image proportions.
+
+Do not blur or automatically crop a custom thumbnail.
+
+### Responsive Upload
+
+The file picker must work on desktop and supported mobile browsers.
+
+Touch targets must be comfortable.
+
+---
+
+# 9. LOADING, EMPTY AND ERROR DESIGN
+
+A polished product must have properly designed states.
+
+### Loading
+
+Use:
+
+- Skeleton cards.
+- Skeleton text.
+- Progress indicators.
+- Button loading states.
+- Player loading indicators.
+
+Skeletons should closely match the final component dimensions.
+
+### Empty States
+
+Provide meaningful empty states for:
+
+- No videos.
+- No saved videos.
+- No watch history.
+- No collections.
+- No search results.
+- No notifications.
+- No activity data.
+
+Include a helpful next action where relevant.
+
+### Error States
+
+Provide clear messages for:
+
+- Network problems.
+- Permission denied.
+- Upload failure.
+- Processing failure.
+- Invalid input.
+- Unavailable video.
+- Expired session.
+- Server error.
+
+Avoid displaying technical stack traces to users.
+
+Provide Retry only where retry is actually possible.
+
+---
+
+# 10. RESPONSIVE DESIGN SYSTEM
+
+Design independently for all major screen sizes.
+
+Suggested starting breakpoints:
+
+| Screen | Width |
+|---|---|
+| Small Mobile | Below 480px |
+| Large Mobile | 480–767px |
+| Tablet | 768–1023px |
+| Small Desktop | 1024–1279px |
+| Standard Desktop | 1280–1535px |
+| Large Desktop | 1536px and above |
+
+Do not treat these values as rigid limits if actual content requires a better breakpoint.
+
+### Mobile
+
+- Compact header.
+- Bottom navigation.
+- One-column standard video feed.
+- Responsive forms.
+- Touch-friendly player.
+- No horizontal page overflow.
+
+### Tablet
+
+- Adaptive sidebar.
+- Two-column video grids when appropriate.
+- Properly balanced spacing.
+- Comfortable controls.
+
+### Desktop
+
+- Full sidebar.
+- Search header.
+- Three or four columns depending on content width.
+- Large player layout.
+- Proper maximum content width.
+
+### Large Screens
+
+Do not stretch cards excessively.
+
+Maintain comfortable text line lengths and content boundaries.
+
+Every page must be manually reviewed at representative mobile, tablet and desktop resolutions.
+
+---
+
+# 11. ACCESSIBILITY REQUIREMENTS
+
+The visual system must also be accessible.
+
+Mandatory:
+
+- Clear colour contrast.
+- Visible keyboard focus.
+- Accessible labels.
+- Appropriate semantic elements.
+- Keyboard-operable dialogs.
+- Keyboard-friendly forms.
+- Screen-reader labels for icon buttons.
+- Accessible player controls where supported.
+- Reduced-motion support.
+- Proper form error announcements.
+- Suitable touch target sizes.
+
+Do not rely only on colour to communicate success, warnings or errors.
+
+---
+
+# 12. FRONTEND DESIGN ARCHITECTURE
+
+Build a reusable design-system structure.
+
+Suggested organization:
+
+```text
+apps/web/src/
+│
+├── components/
+│   ├── layout/
+│   │   ├── app-shell/
+│   │   ├── sidebar/
+│   │   ├── header/
+│   │   └── bottom-navigation/
+│   │
+│   ├── cards/
+│   │   ├── video-card/
+│   │   ├── collection-card/
+│   │   ├── category-card/
+│   │   ├── statistics-card/
+│   │   └── profile-card/
+│   │
+│   ├── forms/
+│   ├── dialogs/
+│   ├── navigation/
+│   ├── feedback/
+│   ├── media/
+│   └── typography/
+│
+├── features/
+│   ├── home/
+│   ├── explore/
+│   ├── trending/
+│   ├── search/
+│   ├── video-player/
+│   ├── video-upload/
+│   ├── watch-history/
+│   ├── statistics/
+│   ├── profile/
+│   └── admin/
+│
+├── styles/
+│   ├── tokens.css
+│   ├── globals.css
+│   ├── themes.css
+│   └── animations.css
+│
+└── lib/
+    ├── utils/
+    └── accessibility/
+```
+
+The structure can be adapted to the final monorepo, but reusable visual components must remain centralized.
+
+## Design System Rules
+
+- One shared spacing system.
+- One typography system.
+- One approved colour palette.
+- One icon library.
+- One animation direction.
+- Consistent card components.
+- Consistent controls.
+- Consistent responsive behavior.
+- Reusable layout primitives.
+
+Do not duplicate styling logic unnecessarily.
+
+---
+
+# 13. VISUAL QUALITY AND IMPLEMENTATION RULES
+
+The final application must not look like a generic AI-generated template.
+
+Avoid:
+
+- Generic dashboard layouts.
+- Random gradients.
+- Unnecessary glassmorphism.
+- Excessive blurred backgrounds.
+- Excessive glow effects.
+- Randomly oversized headings.
+- Inconsistent cards.
+- Unnecessary empty space.
+- Overloaded sidebars.
+- Oversized buttons.
+- Mixed icon libraries.
+- Decorative fonts.
+- Unnecessary animation.
+- Fake charts.
+- Dummy thumbnails.
+- Inconsistent page spacing.
+
+Pay particular attention to:
+
+- Alignment.
+- Typography.
+- Content density.
+- Card proportions.
+- Image quality.
+- Button placement.
+- Navigation consistency.
+- Empty-state presentation.
+- Visual balance.
+
+Do not sacrifice usability to make the interface look decorative.
+
+---
+
+# 14. EXPECTED DESIGN DELIVERABLES
+
+Create a comprehensive document titled:
+
+`COMPLETE_UI_UX_DESIGN_SYSTEM.md`
+
+It must contain:
+
+1. Locked brand identity.
+2. Exact colour palette.
+3. Typography rules.
+4. Icon system.
+5. Animation system.
+6. Spacing tokens.
+7. Radius and border rules.
+8. Shadow rules.
+9. Global desktop layout.
+10. Tablet layout.
+11. Mobile layout.
+12. Every page's visual structure.
+13. Video card design specifications.
+14. Player visual specifications.
+15. Upload interface design.
+16. Buttons and forms.
+17. Dialogs and popups.
+18. Loading and empty states.
+19. Error states.
+20. Statistics chart design.
+21. Admin interface design.
+22. Accessibility rules.
+23. Responsive breakpoints.
+24. Reusable components.
+25. CSS design tokens.
+26. Implementation guidelines.
+
+If useful, provide page-layout wireframes and reusable component previews as additional design references.
+
+Do not invent new brand assets.
+
+Do not replace my supplied logo.
+
+Do not change the established colours, fonts, icon library or approved animation direction.
+
+---
+
+# 15. DESIGN IMPLEMENTATION REQUIREMENTS
+
+After the design specification is established, implement the approved design in the frontend when instructed to proceed with implementation.
+
+All visual elements must use real reusable components.
+
+Every button, tab, dialog, selector, dropdown, modal and navigation link must have its intended behaviour.
+
+Do not create purely decorative controls that look functional but do nothing.
+
+Connect the frontend to the actual backend APIs when the implementation phase reaches integration.
+
+Use real database-driven content instead of hardcoded demonstration statistics in production.
+
+Temporary sample content is acceptable only during explicitly identified design development, and it must be replaced by real application data.
+
+Verify visual consistency across every route.
+
+Do not finish after implementing only Home and the dashboard.
+
+---
+
+# 16. FINAL ACCEPTANCE CRITERIA
+
+The design specification and resulting interface will be considered complete only when:
+
+- The exact supplied logo is used.
+- The approved colour palette remains unchanged.
+- Geist Sans remains the approved primary font.
+- Lucide remains the sole icon family.
+- The approved animation direction is consistent.
+- All 25 previously specified pages have documented visual structures.
+- Desktop, tablet and mobile are addressed.
+- Video cards have consistent dimensions.
+- Images are not unnecessarily cropped.
+- Video aspect ratios are preserved.
+- No artificial thumbnail blur is introduced.
+- Upload and processing states are properly designed.
+- The video player controls are consistent.
+- Statistics are readable.
+- Admin pages match the same design system.
+- Empty and error states are included.
+- Navigation remains consistent.
+- Accessibility requirements are considered.
+- There are no visually misleading or nonfunctional controls.
+
+**FINAL OBJECTIVE**
+
+Create an exceptional, cohesive and production-quality UI/UX system for the private Video Discovery Platform.
+
+The application must feel clean, premium, modern, smooth, fast and professionally designed.
+
+Maintain the exact existing brand identity, logo, colours, fonts, icons and animation direction.
+
+Do not introduce unnecessary visual experimentation.
+
+Every page, component, card, interaction and responsive layout must belong to the same carefully designed product.

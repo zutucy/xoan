@@ -1,0 +1,1159 @@
+# PROMPT 9 — XOAN FINAL UI REFINEMENT, VIDEO CARD REDESIGN, SESSION MANAGEMENT, INTERACTION FIXES & PRODUCTION DEPLOYMENT
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack engineer, UI/UX designer, frontend optimization specialist, backend engineer, authentication specialist and production deployment engineer.
+
+You are working on the EXISTING XOAN project.
+
+Your responsibility is to improve the current application, fix remaining errors, redesign weak interface elements and make all existing features work correctly.
+
+This is a targeted refinement and completion task.
+
+**DO NOT rebuild XOAN from scratch.**
+
+**DO NOT replace the existing working application.**
+
+**DO NOT remove existing features.**
+
+Read and inspect the current source code before modifying it.
+
+Use the previously supplied prompts, original project requirements and actual existing implementation as the source of truth.
+
+I have also attached a screenshot of the current XOAN video card.
+
+Inspect that exact screenshot before redesigning the component.
+
+The screenshot represents the CURRENT PROBLEM, not the desired final design.
+
+---
+
+# 2. STRICT BRAND IDENTITY — NO CHANGES
+
+Preserve all approved brand elements.
+
+### Exact Logo
+
+Use my original supplied XOAN logo.
+
+- No redesign.
+- No replacement.
+- No distortion.
+- No stretching.
+- No unnecessary effects.
+
+### Locked Colours
+
+| Purpose | HEX |
+|---|---|
+| Main Background | #0D0F12 |
+| Card Background | #15191F |
+| Elevated Surface | #1D232B |
+| Border | #2B323C |
+| Primary Text | #F5F5F2 |
+| Secondary Text | #A0A7B1 |
+| Accent | #F07845 |
+| Accent Hover | #DC6336 |
+| Success | #55B88A |
+| Warning | #E8B65A |
+| Error | #E16A6A |
+
+### Locked Typography
+
+- Geist Sans.
+- Lucide icons.
+- Existing approved spacing.
+- Existing animation direction.
+- Existing overall design identity.
+
+Do not introduce new fonts, icons, colours or a different visual identity.
+
+---
+
+# 3. COMPLETE REDESIGN OF THE CURRENT VIDEO CARD
+
+The attached screenshot shows the existing video card.
+
+The present card looks too small, compressed, crowded and visually unbalanced.
+
+The title is awkwardly truncated, the thumbnail does not receive enough visual attention, metadata is cramped and engagement information is not clearly organized.
+
+Redesign this card properly.
+
+Do not simply increase the padding slightly.
+
+Create a genuinely improved, premium, clean and professionally structured video card.
+
+## 3.1 New Card Layout
+
+Use the following structure:
+
+### A. Thumbnail Area
+
+The thumbnail should be the primary visual element.
+
+Requirements:
+
+- Full-width thumbnail inside the card.
+- Consistent 16:9 frame for standard landscape videos.
+- Comfortable visual size.
+- Clearly visible content.
+- No artificial blur.
+- No stretching.
+- No unnecessary cropping.
+- No distorted images.
+- No excessively small thumbnail.
+- Preserve the original aspect ratio.
+
+Display video duration at the appropriate corner when available.
+
+Display a subtle source badge only when useful.
+
+Do not overcrowd the thumbnail with labels and icons.
+
+### B. Title Area
+
+The video title should receive proper visual priority.
+
+Requirements:
+
+- Use readable typography.
+- Use appropriate font weight.
+- Provide enough vertical space.
+- Allow up to two lines in standard cards.
+- Use elegant line clamping only when necessary.
+- Preserve the complete title in the video details page.
+- Do not cut words awkwardly.
+- Do not make titles excessively small.
+
+Long titles should remain readable.
+
+Where helpful, provide the full title in an accessible tooltip on desktop.
+
+### C. Metadata
+
+Display relevant information in a separate, clean row.
+
+Possible metadata:
+
+- Category.
+- Video source.
+- Publication date.
+- Duration, if not already displayed.
+
+For example:
+
+`Film & Cinema · YouTube · 10m ago`
+
+Do not show too much information in one line.
+
+Avoid unnecessary metadata repetition.
+
+### D. Engagement Information
+
+Clearly separate:
+
+- Likes.
+- Qualified views.
+- Saves, where useful.
+
+Use the correct icons.
+
+The like icon must not be confused with the views icon.
+
+Use a consistent layout such as:
+
+`♥ 12 Likes     ◉ 128 Views`
+
+Counts must come from actual backend records.
+
+Never show fake counters.
+
+### E. Card Actions
+
+Provide an appropriately organized action area:
+
+- Like.
+- Save.
+- Share.
+- More options.
+
+Do not make every action oversized.
+
+Use clean icon buttons with suitable tooltips.
+
+The More menu should be easy to access without covering the video title.
+
+### F. Card Size and Responsiveness
+
+Use adaptive sizing instead of forcing every card into one narrow width.
+
+Initial recommended desktop card width:
+
+Approximately 280–340px depending on available layout space.
+
+Grid recommendations:
+
+- Large desktop: 3–4 cards depending on content width.
+- Standard desktop: 3 cards.
+- Tablet: 2 cards.
+- Mobile: 1 card per row, with appropriate full-width presentation.
+
+The card must not become excessively small merely because more columns can technically fit.
+
+Maintain balanced grid spacing.
+
+Do not force every card to have a fixed height if the content would be cut.
+
+Maintain a consistent thumbnail frame and content structure.
+
+## 3.2 Card Variants
+
+Implement a shared reusable component with these variants:
+
+1. Standard Video Card.
+2. Compact Video Card.
+3. Continue Watching Card.
+4. Saved Video Card.
+5. Watch History Card.
+6. Recommended Video Card.
+7. Trending Video Card.
+8. Admin Video Card.
+
+All variants must share the same visual foundation.
+
+Only show actions and information relevant to that context.
+
+Do not create eight unrelated card implementations.
+
+## 3.3 Card Interactions
+
+Test:
+
+- Open video.
+- Like/unlike.
+- Save/unsave.
+- Share.
+- Pin where authorized.
+- Report.
+- Edit own video.
+- Delete own video.
+
+All actions must work through actual backend APIs.
+
+Never create a visual button without an implemented action.
+
+---
+
+# 4. FIX ALL VIDEO CARD IMAGE QUALITY ISSUES
+
+The current image presentation must be checked carefully.
+
+Mandatory rules:
+
+- Do not blur thumbnails.
+- Do not apply unnecessary image filters.
+- Do not artificially increase image resolution.
+- Do not stretch thumbnails.
+- Do not crop important subject matter.
+- Do not use a random blurred background.
+- Do not force portrait images into landscape cropping.
+- Do not use a broken image icon as the default.
+- Do not enlarge low-quality images beyond their actual capability.
+
+Use the entire available thumbnail where necessary.
+
+If the original image does not match the 16:9 display area, preserve its full content using appropriate containment and a dark neutral background.
+
+Create optimized image variants without destroying original quality.
+
+Preserve original assets.
+
+Handle unavailable thumbnail URLs with a clean XOAN-branded fallback.
+
+---
+
+# 5. MORE OPTIONS MENU — CONSISTENT DESIGN
+
+Create one reusable More Options menu.
+
+It should look clean and consistent throughout the application.
+
+Menu actions must depend on the authenticated user's permissions.
+
+### Normal Viewer
+
+- Open Video.
+- Save / Remove Saved.
+- Share.
+- Report.
+
+### Video Owner
+
+- Edit Post.
+- Delete Post.
+- Pin / Unpin.
+- Save / Remove Saved.
+- Share.
+
+### Authorized Administrator
+
+- Review Content.
+- Moderate.
+- Remove Content.
+- Open Administrative Details.
+
+Do not show Edit or Delete actions to users who do not own the post.
+
+Do not show administrative actions to ordinary members.
+
+### Menu Behaviour
+
+- Opens on click.
+- Closes on outside click.
+- Closes on Escape.
+- Works with keyboard.
+- Works with touch.
+- Does not overflow the screen.
+- Uses correct z-index.
+- Does not cover essential content.
+- Shows appropriate confirmation dialogs for destructive actions.
+
+On mobile, use a properly sized bottom sheet or popup where appropriate.
+
+---
+
+# 6. ADMIN LOGOUT AND NORMAL USER SESSION RULES
+
+This requirement is important.
+
+There must be different session experiences for administrators and ordinary members.
+
+## 6.1 Administrator Logout
+
+Administrators have an explicit Logout button.
+
+When an administrator clicks Logout:
+
+Display a confirmation dialog:
+
+**Sign out of XOAN?**
+
+"Are you sure you want to sign out of your administrator account?"
+
+Actions:
+
+- Cancel.
+- Sign Out.
+
+If Cancel is selected:
+
+- Keep the administrator logged in.
+- Close the confirmation dialog.
+
+If Sign Out is selected:
+
+1. Revoke or terminate the current administrator session.
+2. Clear the appropriate session cookies.
+3. Clear authenticated application state.
+4. Redirect to Admin Login.
+5. Display a successful signed-out message.
+
+Only execute logout after confirmation.
+
+Do not log out before the user confirms.
+
+## 6.2 Normal Member Logout
+
+Normal users join through administrator-generated invitation codes.
+
+For the intended private platform experience:
+
+- Do not show a normal manual Logout button in the regular member interface.
+- Maintain a secure persistent authenticated session.
+- Remember the member across normal page refreshes.
+- Preserve the account across browser navigation.
+- Avoid unexpected logouts.
+- Keep the account associated with the original Firebase/PostgreSQL user identity.
+
+Normal users must not repeatedly enter their invitation code during ordinary use.
+
+Do not expire sessions unnecessarily.
+
+Use sensible security-based session expiration and server-side revocation controls.
+
+## 6.3 Existing Member Recovery
+
+A normal member may lose their session because of:
+
+- Browser data clearing.
+- Device changes.
+- Session expiration.
+- Account recovery.
+- Administrative revocation.
+
+Provide an existing-member recovery route.
+
+The recovery process must restore the SAME existing account.
+
+It must not create another profile.
+
+Important invitation rule:
+
+The original seven-digit invitation remains seven-minute and one-time-use.
+
+Do not reactivate or reuse an already redeemed invitation.
+
+Instead, provide a separate administrator-generated recovery code linked to the existing user ID.
+
+Recovery must:
+
+1. Verify the recovery code.
+2. Identify the original member.
+3. Validate the recovery code's expiry.
+4. Verify that it has not been used.
+5. Establish a new secure session.
+6. Restore access to the existing account.
+7. Preserve existing posts, history, saves and statistics.
+8. Invalidate the recovery code after successful use.
+
+Never create a duplicate account during recovery.
+
+## 6.4 Administrative Session Management
+
+Provide the Owner Administrator with the ability to:
+
+- View active members where permitted.
+- Revoke a member's session.
+- Suspend an account.
+- Restore an account.
+- Issue account recovery access.
+
+Log administrative session actions.
+
+The system must always respect server-side authorization.
+
+---
+
+# 7. FIX LIKE, SAVE AND ALL COUNTING BUGS
+
+This issue must be fixed at the database and backend levels.
+
+### Like
+
+Each authenticated user can have only one active like per video.
+
+Required:
+
+- First Like creates one record.
+- Repeated Like does not create another record.
+- Unlike removes the record.
+- Repeated Unlike does not decrease the count again.
+- Refresh does not change the count.
+- Multiple simultaneous requests do not create duplicates.
+
+### Save
+
+Each user can save a video only once as an active saved record.
+
+Required:
+
+- Duplicate saves are prevented.
+- Repeated save requests do not increment counters.
+- Unsave removes the correct record.
+- Saved state survives refresh.
+- Count is calculated from actual stored records.
+
+### Qualified Views
+
+Respect the existing 15% actual unique playback coverage rule.
+
+Respect the 24-hour per-user/per-video qualified-view deduplication.
+
+Repeated heartbeats must not increase view counts.
+
+Seeking does not qualify a view.
+
+### Other Counters
+
+Review:
+
+- Videos shared.
+- Completed videos.
+- Saved counts.
+- Like counts.
+- Qualified views.
+- Collections.
+- Other activity counters.
+
+Use actual database constraints, transactions and idempotent operations.
+
+The server is the source of truth.
+
+Do not use frontend-only duplicate prevention.
+
+---
+
+# 8. FIX WATCH ANALYTICS COMPLETELY
+
+Inspect the current watch-analytics implementation.
+
+Identify why data is missing, incorrect or not updating.
+
+Review:
+
+- Playback sessions.
+- Watch segments.
+- Watch progress.
+- Qualified views.
+- Daily statistics.
+- Monthly statistics.
+- Yearly statistics.
+- Personal records.
+
+Fix the entire data flow:
+
+`Player → Playback Events → Backend → Database → Analytics Aggregation → Statistics UI`
+
+Requirements:
+
+- Real player events.
+- Valid playback session.
+- Actual watched timeline.
+- Duplicate-event prevention.
+- Pause handling.
+- Resume handling.
+- Seek detection.
+- Background-tab handling.
+- User ownership.
+- Correct duration calculations.
+- Consistent date handling.
+
+### Statistics Page
+
+Make these sections functional:
+
+- Today.
+- Yesterday.
+- Week.
+- Month.
+- Year.
+- All Time.
+- Most Watched Categories.
+- Most Watched Videos.
+- Total Platform Activity.
+- Verified Watch Time.
+- Qualified Views.
+- Videos Completed.
+
+Do not display invented statistics when records are missing.
+
+Show a helpful empty state.
+
+### Personal Record
+
+Fix the monthly personal-record calculation.
+
+- Compare actual completed monthly records.
+- Identify genuine new records.
+- Store the new event once.
+- Display celebration once.
+- Allow dismissal.
+- Allow celebration settings to be disabled.
+
+---
+
+# 9. ADD THE PERSONALIZED RECOMMENDATION ENGINE
+
+The application must not show every member exactly the same Home recommendations.
+
+Build a genuine user-specific ranking system.
+
+### Inputs
+
+- Watched categories.
+- Qualified views.
+- Completion percentage.
+- Likes.
+- Saves.
+- Search interests.
+- Recently opened videos.
+- Selected interests.
+- Dismissed recommendations.
+
+### Ranking
+
+Use a configurable rule-based ranking system.
+
+Suggested initial weights:
+
+| Signal | Weight |
+|---|---:|
+| Personal category relevance | 30% |
+| Recent interest | 20% |
+| Content freshness | 20% |
+| Qualified popularity | 15% |
+| Completion quality | 10% |
+| Saved-content relevance | 5% |
+
+The weights must be configurable.
+
+### Recommendation Rules
+
+- Exclude deleted videos.
+- Exclude private or unavailable content.
+- Avoid repeatedly displaying the same videos.
+- Avoid excessive category repetition.
+- Include recently added content.
+- Allow older content to be rediscovered.
+- Respect dismissed recommendations.
+- Provide a reset-interests option.
+
+New users should receive a diverse fallback feed based on available platform-wide content.
+
+Do not create fake personalization data.
+
+Do not introduce an external AI API without an approved requirement.
+
+---
+
+# 10. IMPROVE GLOBAL SEARCH
+
+Inspect the existing search system and repair its actual weaknesses.
+
+### Supported Searches
+
+- Exact title.
+- Partial title.
+- Description.
+- Hashtag.
+- Category.
+- Subcategory.
+- Source.
+- Relevant metadata.
+
+### Filters
+
+- Newest.
+- Oldest.
+- Most Viewed.
+- Most Liked.
+- Most Saved.
+- Category.
+- Source.
+- Date Range.
+- Duration where available.
+
+### Improvements
+
+- Fast autocomplete.
+- Search suggestions.
+- Recent searches.
+- Clear search history.
+- Debounced input.
+- Request cancellation.
+- Keyboard navigation.
+- Correct pagination.
+- Relevant result ranking.
+- No-result suggestions.
+- Search reset.
+
+Use PostgreSQL full-text search and proper indexes.
+
+Verify that each filter returns correct real data.
+
+Do not load all videos into the browser to perform search.
+
+Do not introduce a separate paid search infrastructure unnecessarily.
+
+---
+
+# 11. MOVABLE MINI PLAYER AND PICTURE-IN-PICTURE
+
+Add a global mini-player system.
+
+When a member opens a video and navigates to another XOAN page, the player should be able to continue playing when the source allows it.
+
+### Floating Mini Player
+
+The mini player must be:
+
+- Draggable.
+- Movable around the visible screen.
+- Responsive.
+- Restricted to viewport boundaries.
+- Touch-friendly.
+- Smooth.
+- Resizable within reasonable limits where appropriate.
+
+### Controls
+
+- Play/Pause.
+- Mute.
+- Close.
+- Restore full player.
+- Playback progress.
+- Fullscreen where appropriate.
+- Picture-in-Picture action.
+
+### Navigation Persistence
+
+Use a shared player manager.
+
+Do not recreate the video player on every route transition.
+
+Preserve playback progress.
+
+Prevent multiple duplicate players from playing the same video.
+
+### Browser Picture-in-Picture
+
+Implement native Picture-in-Picture for compatible uploaded video elements.
+
+Feature-detect browser support.
+
+Use the browser's actual PiP API.
+
+For external iframe providers, check the provider's supported PiP behaviour.
+
+Do not promise PiP on every source.
+
+Use the in-app draggable mini player as a fallback.
+
+### Cleanup
+
+- Remove unused player instances.
+- Remove event listeners.
+- Save valid playback progress.
+- Release media resources.
+- Avoid memory leaks.
+- Prevent duplicate playback events.
+
+Never add a video-download button.
+
+---
+
+# 12. XOAN SHARING PREVIEW — WHATSAPP AND TELEGRAM
+
+Fix and verify social link previews.
+
+### Official Brand Details
+
+Name:
+
+`XOAN`
+
+Tagline:
+
+`A private place for videos.`
+
+Description:
+
+`Discover, share and watch interesting videos in your private circle.`
+
+### Required Social Image
+
+Use my existing supplied logo.
+
+Create or use one fixed branded Open Graph image.
+
+Requirements:
+
+- 1200 × 630 pixels.
+- Existing charcoal background.
+- Existing orange accent.
+- Exact supplied logo.
+- Clean typography.
+- Clear tagline.
+- No additional logo redesign.
+- No unrelated decoration.
+- No text clipping.
+
+Suggested file:
+
+`public/og/xoan-share.png`
+
+### Open Graph Tags
+
+Implement server-rendered metadata:
+
+- `og:title`
+- `og:description`
+- `og:type`
+- `og:url`
+- `og:image`
+- `og:image:width`
+- `og:image:height`
+- `og:image:alt`
+
+Add appropriate Twitter/X summary metadata.
+
+### Private Content Security
+
+Generic XOAN branded previews may be publicly accessible.
+
+Actual private video content must remain protected.
+
+Do not expose:
+
+- Private video thumbnails.
+- Private titles.
+- Member names.
+- User information.
+- Watch history.
+- Analytics.
+- Storage credentials.
+- Signed playback URLs.
+
+### Share Options
+
+Implement:
+
+- Copy Link.
+- Native Share.
+- WhatsApp Share.
+- Telegram Share.
+
+Use the actual configured domain.
+
+Never invent a production URL.
+
+Do not automatically send a message.
+
+Allow the user to review and confirm sharing.
+
+### Verification
+
+Test the original HTTP HTML response, not only client-side title changes.
+
+Inspect the generated Open Graph tags.
+
+Use social-preview debugging tools when available.
+
+Remember that messaging applications may cache previews.
+
+Do not falsely claim that every cached preview updates instantly.
+
+---
+
+# 13. IMPROVE MENU AND NAVIGATION
+
+Inspect all existing menu components.
+
+Consolidate duplicate or inconsistent menu logic.
+
+### Main Navigation
+
+- Home.
+- Explore.
+- Trending.
+- Search.
+- Add Video.
+- Saved.
+- Continue Watching.
+- Watch History.
+- Collections.
+- Statistics.
+- Profile.
+- Settings.
+
+### Admin Navigation
+
+Display administrator-specific navigation only for authorized administrators.
+
+### Requirements
+
+- Proper grouping.
+- Correct icons.
+- Consistent spacing.
+- Active route state.
+- Accessible dropdowns.
+- Correct submenu behaviour.
+- Responsive design.
+- No overflowing menus.
+- No hidden essential actions.
+
+Do not expose administrative controls to ordinary users.
+
+---
+
+# 14. GLOBAL LOADING, EMPTY AND ERROR STATES
+
+Repair loading and error handling everywhere.
+
+### Loading
+
+- Real skeletons.
+- Correct skeleton dimensions.
+- No infinite spinners.
+- No blurred thumbnails.
+- No unnecessary page reloads.
+
+### Empty
+
+- No videos.
+- No saved videos.
+- No history.
+- No recommendations.
+- No search results.
+- No collections.
+
+Display clear contextual messages and next actions.
+
+### Errors
+
+Handle:
+
+- Network failure.
+- Authentication failure.
+- Permission denial.
+- Not found.
+- Rate limiting.
+- Server failure.
+- External provider failure.
+- Upload failure.
+- Media processing failure.
+
+Create consistent reusable error components.
+
+Do not display technical stack traces to normal users.
+
+---
+
+# 15. PERFORMANCE AND REAL-TIME IMPROVEMENTS
+
+The application must feel fast, but actual performance must be measured.
+
+### Frontend
+
+- Lazy-load thumbnails.
+- Lazy-load video players.
+- Use responsive images.
+- Cancel outdated search requests.
+- Prevent duplicate API requests.
+- Avoid unnecessary React renders.
+- Use route-level loading states.
+- Preserve layout stability.
+- Avoid full-page reloads.
+
+### Backend
+
+- Optimize database queries.
+- Use indexed search.
+- Use cursor pagination.
+- Use transactions.
+- Use idempotency.
+- Limit response sizes.
+- Avoid unnecessary repeated calculations.
+
+### Real-Time
+
+Use genuine events where supported.
+
+- Playback progress updates.
+- Upload progress.
+- Media processing completion.
+- Appropriate counter updates.
+
+Use Server-Sent Events or bounded polling where suitable.
+
+Do not introduce unnecessary WebSockets.
+
+Never fake real-time updates.
+
+### Browser Performance
+
+Fix:
+
+- Memory leaks.
+- Unused event listeners.
+- Duplicate timers.
+- Repeated component initialization.
+- Excessive background requests.
+- Unnecessary media loading.
+
+---
+
+# 16. FINAL ERROR AND BUG AUDIT
+
+Inspect the whole project again after implementation.
+
+Check:
+
+- Browser console.
+- Backend logs.
+- API errors.
+- Vite warnings.
+- WebSocket stability.
+- Firebase errors.
+- PostgreSQL errors.
+- Media provider errors.
+- Broken images.
+- Broken links.
+- Invalid navigation.
+- TypeScript errors.
+- Build errors.
+- Unhandled promise rejections.
+
+Fix genuine issues.
+
+Do not suppress errors just to make the console appear clean.
+
+Do not disable useful development diagnostics.
+
+If an error is caused by a platform limitation, document the root cause and the supported fallback.
+
+---
+
+# 17. PRODUCTION AND DEPLOYMENT READINESS
+
+This is an existing XOAN application.
+
+Do not stop after completing a development preview.
+
+Prepare the existing project for deployment.
+
+### Required Checks
+
+1. Production build succeeds.
+2. Correct environment variables exist.
+3. Database connection works.
+4. Migrations are applied safely.
+5. Admin authentication works.
+6. Invitations work.
+7. Upload integration works.
+8. Playback works where supported.
+9. Watch analytics work.
+10. All essential pages load.
+11. Error pages work.
+12. Social preview metadata is served correctly.
+13. Security checks pass.
+14. Browser console is reviewed.
+15. Backend logs are reviewed.
+
+Prepare:
+
+- Production environment configuration.
+- Health checks.
+- Error monitoring.
+- Database backup verification.
+- Deployment instructions.
+- Rollback/recovery instructions.
+
+Do not invent production credentials or domains.
+
+Do not mark deployment successful without actual deployment verification.
+
+---
+
+# 18. REQUIRED FINAL TEST REPORT
+
+Create:
+
+`docs/XOAN_FINAL_REFINEMENT_REPORT.md`
+
+Include:
+
+1. Screenshot review and card problems identified.
+2. Card redesign changes.
+3. Thumbnail quality verification.
+4. More menu improvements.
+5. Admin logout confirmation.
+6. Normal user persistent-session implementation.
+7. Existing-account recovery verification.
+8. Like/save duplicate-count fixes.
+9. Qualified-view fixes.
+10. Analytics verification.
+11. Recommendation algorithm.
+12. Search improvements.
+13. Floating mini player.
+14. Native Picture-in-Picture status.
+15. WhatsApp preview status.
+16. Telegram preview status.
+17. Navigation improvements.
+18. Loading and error-state improvements.
+19. Console and backend errors fixed.
+20. Performance measurements.
+21. Production build status.
+22. Deployment readiness.
+23. Remaining limitations.
+
+Use accurate implementation statuses:
+
+- Implemented and tested.
+- Implemented but awaiting credentials.
+- Implemented but provider-limited.
+- Partially implemented.
+- Not implemented.
+- Blocked.
+
+Do not claim external sharing previews or native Picture-in-Picture are verified without testing them.
+
+---
+
+# 19. STRICT FINAL RULES
+
+- Do not rebuild XOAN from scratch.
+- Do not remove existing working features.
+- Do not change the logo.
+- Do not change the colour palette.
+- Do not change the approved typography.
+- Do not replace the icon library.
+- Do not create a new design identity.
+- Do not display compressed, badly cropped cards.
+- Do not blur thumbnails.
+- Do not distort media.
+- Do not expose user identity publicly by default.
+- Do not expose private statistics.
+- Do not expose admin controls to normal users.
+- Do not reuse consumed invitation codes.
+- Do not create duplicate user profiles.
+- Do not count likes repeatedly.
+- Do not count saves repeatedly.
+- Do not count duplicate qualified views.
+- Do not fabricate watch analytics.
+- Do not add unnecessary social networking features.
+- Do not add advertisements.
+- Do not implement unauthorized video downloading.
+- Do not create fake loading progress.
+- Do not create fake successful API responses.
+- Do not leave dead buttons.
+- Do not ignore application errors.
+- Do not claim deployment is ready without testing.
+- Do not silently change existing product requirements.
+
+Preserve data.
+
+Use safe database migrations.
+
+Verify every important fix.
+
+---
+
+# 20. FINAL OBJECTIVE
+
+Make XOAN feel and function like a polished, professionally developed private video platform.
+
+The current video card must become clean, readable, properly sized and visually balanced.
+
+The menu must remain consistent.
+
+Administrative logout must require confirmation.
+
+Normal member sessions must persist reliably, with secure existing-account recovery.
+
+Likes, saves and views must count correctly.
+
+Watch analytics must work using genuine playback information.
+
+Search and recommendations must become more relevant.
+
+The floating mini player and supported Picture-in-Picture must work.
+
+WhatsApp and Telegram previews must use the XOAN logo and tagline without exposing private content.
+
+All errors must be diagnosed and fixed where possible.
+
+The application must remain fast, responsive, stable and deployment-ready.
+
+**MOST IMPORTANT: Inspect the existing code, fix the actual problems, preserve all working functionality, run tests and provide an honest final report. Do not replace a working product with a new unfinished demo.**

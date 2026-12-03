@@ -1,0 +1,194 @@
+/*
+ * Copyright © 2026. All rights reserved.
+ * Private and proprietary project. Unauthorized copying, distribution,
+ * reproduction, or public redistribution is prohibited.
+ */
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --xoan-bg-main: #0D0F12;
+    --xoan-bg-card: #15191F;
+    --xoan-bg-elevated: #1D232B;
+    --xoan-border: #2B323C;
+    --xoan-text-primary: #F5F5F2;
+    --xoan-text-secondary: #A0A7B1;
+    --xoan-accent: #F07845;
+    --xoan-accent-hover: #DC6336;
+    --xoan-success: #55B88A;
+    --xoan-warning: #E8B65A;
+    --xoan-error: #E16A6A;
+  }
+
+  html {
+    color-scheme: dark;
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #0D0F12;
+    color: #F5F5F2;
+  }
+
+  body {
+    background-color: #0D0F12;
+    color: #F5F5F2;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  code, pre, .font-mono {
+    font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  select, option, optgroup {
+    background-color: #1D232B;
+    color: #F5F5F2;
+    color-scheme: dark;
+  }
+
+  select:focus-visible,
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(240, 120, 69, 0.85);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2B323C;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A4350;
+}
+
+/* Ultra-thin quiet scrollbar for sidebar & dropdown menus */
+.xoan-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(160, 167, 177, 0.22) transparent;
+}
+
+.xoan-sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.xoan-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.xoan-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(160, 167, 177, 0.2);
+  border-radius: 9999px;
+}
+
+.xoan-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 167, 177, 0.36);
+}
+
+.xoan-sidebar-scroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Custom range slider for UnifiedPlayer seek & volume */
+.xoan-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #2B323C;
+  outline: none;
+  cursor: pointer;
+}
+
+.xoan-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #F07845;
+  border: 2px solid #0D0F12;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms;
+}
+
+.xoan-range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+  background: #DC6336;
+}
+
+.xoan-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #F07845;
+  border: 2px solid #0D0F12;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Dropdown & menu entry animation */
+@keyframes xoanMenuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.xoan-dropdown-enter {
+  animation: xoanMenuEnter 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Restrained motion helper (120-220ms) */
+.xoan-transition {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

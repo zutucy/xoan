@@ -1,0 +1,2353 @@
+# PROMPT 4 — COMPLETE TECHNICAL ARCHITECTURE, MONOREPO, BACKEND, DATABASE, MEDIA INFRASTRUCTURE & FULL APPLICATION INTEGRATION
+
+## 1. Your Role
+
+Act as a principal software architect, senior full-stack engineer, backend engineer, database architect, infrastructure engineer and security-conscious engineering lead.
+
+Your responsibility is to design and implement the actual technical foundation and complete working application for the private Video Discovery, Sharing and Watching Platform.
+
+This is not a theoretical architecture exercise.
+
+I need a real, connected, functional software product.
+
+You must implement:
+
+- Frontend application.
+- Independent backend application.
+- REST APIs.
+- PostgreSQL database.
+- Database schemas and migrations.
+- Authentication and authorization.
+- Invitation system.
+- Video source integrations.
+- Device media uploads.
+- Image storage and processing.
+- Video storage and processing.
+- Video playback integration.
+- Watch-progress tracking.
+- Qualified-view calculations.
+- Search.
+- Trending.
+- Recommendations.
+- User statistics.
+- Admin functionality.
+- Real-time status updates where appropriate.
+- Background processing where required.
+- Frontend/backend integration.
+- Deployment configuration.
+
+Every implemented feature must have a real working implementation.
+
+Do not produce a collection of disconnected interfaces.
+
+Do not replace actual functionality with dummy data, fake APIs, mock analytics or in-memory storage.
+
+If an external service requires credentials, clearly document the required environment variables and setup steps. Implement the real integration, but never invent credentials or claim an unconfigured integration is operational.
+
+---
+
+# 2. SOURCE OF TRUTH AND LOCKED DECISIONS
+
+Before starting development, review and follow:
+
+1. Prompt 1 — Complete Product Overview.
+2. Prompt 2 — Complete Pages, Features and User Flows.
+3. Prompt 3 — Complete UI/UX Design System.
+4. The existing project documentation and supplied files.
+5. The actual repository contents, if an existing project is provided.
+
+Do not silently replace earlier approved requirements.
+
+### 2.1 Logo
+
+I will provide my own finished logo.
+
+Use the exact supplied asset.
+
+Do not create, redesign, replace or modify it.
+
+Do not distort its dimensions or proportions.
+
+Preserve the original artwork.
+
+### 2.2 Locked Colours
+
+The following palette must remain unchanged:
+
+| Purpose | HEX |
+|---|---|
+| Main Background | #0D0F12 |
+| Card Background | #15191F |
+| Elevated Surface | #1D232B |
+| Border | #2B323C |
+| Primary Text | #F5F5F2 |
+| Secondary Text | #A0A7B1 |
+| Primary Accent | #F07845 |
+| Accent Hover | #DC6336 |
+| Success | #55B88A |
+| Warning | #E8B65A |
+| Error | #E16A6A |
+
+### 2.3 Locked Design System
+
+- Primary font: Geist Sans.
+- Icon library: Lucide.
+- Existing approved animations and interaction style.
+- Existing card proportions and image presentation rules.
+- Existing responsive design specifications.
+
+Do not introduce another brand identity, font family, icon collection or colour palette.
+
+Technical implementation must respect Prompt 3.
+
+---
+
+# 3. FINAL TECHNICAL ARCHITECTURE
+
+Use one monorepo containing separate frontend and backend applications.
+
+The architecture should follow a modular monolith approach.
+
+Do not introduce unnecessary microservices.
+
+## 3.1 Approved Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js App Router |
+| UI | React |
+| Language | TypeScript |
+| Backend | Fastify |
+| Runtime | Node.js |
+| Database | Neon PostgreSQL |
+| ORM | Drizzle ORM |
+| Validation | Zod + compatible Fastify schemas |
+| Monorepo | pnpm Workspaces |
+| Build Orchestration | Turborepo |
+| API Communication | REST + JSON |
+| API Documentation | OpenAPI / Swagger |
+| Frontend API Client | Typed API client |
+| Server Cache | Carefully controlled caching |
+| Image Storage | Cloudflare R2 |
+| Video Storage and Encoding | Cloudflare Stream |
+| Video Upload Protocol | TUS where required |
+| Password Hashing | Argon2id |
+| Authentication | Secure server-managed sessions |
+| Charts | Recharts |
+| Testing | Vitest + Playwright |
+| Logging | Pino |
+| CI/CD | GitHub Actions |
+
+### Dependency Selection Rules
+
+Before installing packages:
+
+1. Check official documentation.
+2. Check supported Node.js versions.
+3. Check framework compatibility.
+4. Check peer dependencies.
+5. Select mutually compatible stable versions.
+6. Pin dependencies appropriately.
+7. Commit the package lockfile.
+
+Do not invent version numbers.
+
+Do not blindly install random latest packages.
+
+Avoid deprecated packages and abandoned dependencies.
+
+The project must have one consistent package-manager strategy.
+
+---
+
+# 4. MONOREPO IMPLEMENTATION
+
+Create the following production-oriented structure.
+
+```text
+friends-video-platform/
+│
+├── apps/
+│   │
+│   ├── web/
+│   │   ├── public/
+│   │   │   ├── brand/
+│   │   │   ├── images/
+│   │   │   ├── icons/
+│   │   │   └── fonts/
+│   │   │
+│   │   ├── src/
+│   │   │   ├── app/
+│   │   │   ├── components/
+│   │   │   ├── features/
+│   │   │   ├── hooks/
+│   │   │   ├── lib/
+│   │   │   │   ├── api/
+│   │   │   │   ├── auth/
+│   │   │   │   └── utils/
+│   │   │   ├── styles/
+│   │   │   └── middleware.ts
+│   │   │
+│   │   ├── tests/
+│   │   └── package.json
+│   │
+│   ├── api/
+│   │   ├── src/
+│   │   │   ├── server.ts
+│   │   │   ├── app.ts
+│   │   │   │
+│   │   │   ├── plugins/
+│   │   │   │   ├── database.ts
+│   │   │   │   ├── authentication.ts
+│   │   │   │   ├── cookies.ts
+│   │   │   │   ├── cors.ts
+│   │   │   │   ├── rate-limit.ts
+│   │   │   │   └── logger.ts
+│   │   │   │
+│   │   │   ├── modules/
+│   │   │   │   ├── auth/
+│   │   │   │   ├── invitations/
+│   │   │   │   ├── users/
+│   │   │   │   ├── videos/
+│   │   │   │   ├── media/
+│   │   │   │   ├── uploads/
+│   │   │   │   ├── storage/
+│   │   │   │   ├── providers/
+│   │   │   │   ├── categories/
+│   │   │   │   ├── tags/
+│   │   │   │   ├── feed/
+│   │   │   │   ├── discovery/
+│   │   │   │   ├── search/
+│   │   │   │   ├── playback/
+│   │   │   │   ├── analytics/
+│   │   │   │   ├── recommendations/
+│   │   │   │   ├── engagement/
+│   │   │   │   ├── collections/
+│   │   │   │   ├── reports/
+│   │   │   │   ├── notifications/
+│   │   │   │   └── admin/
+│   │   │   │
+│   │   │   ├── common/
+│   │   │   │   ├── errors/
+│   │   │   │   ├── permissions/
+│   │   │   │   ├── security/
+│   │   │   │   ├── utilities/
+│   │   │   │   └── pagination/
+│   │   │   │
+│   │   │   └── config/
+│   │   │
+│   │   ├── tests/
+│   │   └── package.json
+│   │
+│   └── worker/
+│       ├── src/
+│       │   ├── jobs/
+│       │   │   ├── analytics/
+│       │   │   ├── media-cleanup/
+│       │   │   ├── upload-cleanup/
+│       │   │   ├── invitation-cleanup/
+│       │   │   ├── monthly-recaps/
+│       │   │   └── source-health/
+│       │   │
+│       │   └── index.ts
+│       │
+│       └── package.json
+│
+├── packages/
+│   ├── db/
+│   │   ├── src/
+│   │   │   ├── schema/
+│   │   │   ├── relations/
+│   │   │   ├── queries/
+│   │   │   ├── client.ts
+│   │   │   └── index.ts
+│   │   ├── migrations/
+│   │   ├── seed/
+│   │   └── package.json
+│   │
+│   ├── contracts/
+│   │   ├── src/
+│   │   │   ├── auth/
+│   │   │   ├── users/
+│   │   │   ├── videos/
+│   │   │   ├── media/
+│   │   │   ├── playback/
+│   │   │   ├── analytics/
+│   │   │   └── common/
+│   │   └── package.json
+│   │
+│   ├── api-client/
+│   │   ├── src/
+│   │   │   ├── client.ts
+│   │   │   ├── endpoints/
+│   │   │   ├── errors.ts
+│   │   │   └── index.ts
+│   │   └── package.json
+│   │
+│   ├── storage/
+│   │   ├── src/
+│   │   │   ├── r2/
+│   │   │   ├── stream/
+│   │   │   ├── interfaces/
+│   │   │   └── index.ts
+│   │   └── package.json
+│   │
+│   ├── video-core/
+│   ├── ui/
+│   ├── shared/
+│   └── config/
+│
+├── docs/
+│
+├── scripts/
+│   ├── bootstrap-admins.ts
+│   ├── verify-env.ts
+│   ├── database-check.ts
+│   └── generate-types.ts
+│
+├── .github/
+│   └── workflows/
+│       ├── checks.yml
+│       └── deployment.yml
+│
+├── .env.example
+├── .gitignore
+├── package.json
+├── pnpm-workspace.yaml
+├── turbo.json
+├── tsconfig.base.json
+└── README.md
+```
+
+You may refine the structure if there is a strong technical reason, but maintain strict separation between applications and shared packages.
+
+### Monorepo Rules
+
+- `apps/web` owns the user interface.
+- `apps/api` owns business logic and database operations.
+- `apps/worker` owns scheduled/background jobs when required.
+- `packages/db` owns database schemas and connection configuration.
+- `packages/contracts` owns shared request and response schemas.
+- `packages/api-client` owns frontend communication.
+- `packages/storage` owns storage-provider integrations.
+- `packages/video-core` owns shared video provider types and capabilities.
+- `packages/ui` owns reusable interface components.
+
+The frontend must never import the database client.
+
+Database credentials must never be exposed to the browser.
+
+Do not duplicate business logic between frontend, API and worker.
+
+---
+
+# 5. FRONTEND AND BACKEND CONNECTION
+
+The frontend and backend must actually communicate.
+
+Use a versioned REST API:
+
+`/v1/...`
+
+Example architecture:
+
+```text
+Browser
+   |
+   v
+Next.js Frontend
+   |
+   | HTTPS + REST + JSON
+   v
+Fastify Backend
+   |
+   | Drizzle ORM
+   v
+Neon PostgreSQL
+```
+
+The backend is the single authority for:
+
+- Authentication.
+- Authorization.
+- Data validation.
+- Database writes.
+- Permissions.
+- Qualified views.
+- Analytics calculations.
+- Media ownership.
+- Invitation redemption.
+- Moderation.
+
+### API Client
+
+Create a reusable typed API client.
+
+It must provide:
+
+- Central base URL configuration.
+- Credential handling.
+- Consistent error parsing.
+- Request cancellation.
+- Timeout handling where appropriate.
+- Type-safe responses.
+- Safe retry policies for eligible requests.
+- Standard request identifiers.
+
+Do not put independent fetch implementations in every page.
+
+Use the shared client consistently.
+
+### Authentication-Aware Requests
+
+All authenticated browser requests must use the correct cookie credentials.
+
+Ensure frontend and API origins are configured correctly.
+
+Do not store authentication tokens in localStorage or expose session secrets to JavaScript.
+
+Implement appropriate CSRF protections for state-changing requests.
+
+---
+
+# 6. DATABASE ARCHITECTURE — NEON POSTGRESQL
+
+Use Neon PostgreSQL as the single primary application database.
+
+Do not introduce MongoDB.
+
+Do not store large media binaries directly in PostgreSQL.
+
+Use Drizzle ORM for database access and migrations.
+
+## 6.1 Database Connections
+
+Configure:
+
+- Pooled database connection for normal application traffic.
+- Direct database connection for schema migrations and operations requiring a direct connection.
+- Environment-specific credentials.
+- Proper connection limits.
+- Graceful connection shutdown.
+- Safe connection error handling.
+
+The runtime database driver must support the transaction behavior required by the application.
+
+Do not use a connection mode that silently breaks transactions or required PostgreSQL behavior.
+
+When using Neon transaction pooling, avoid relying on session-specific features that are not supported by that connection mode.
+
+## 6.2 Required Database Tables
+
+Build proper relational schemas, foreign keys, indexes, constraints and migration files.
+
+### Identity and Access
+
+- `users`
+- `sessions`
+- `admin_access`
+- `invitations`
+- `account_recovery_codes`
+
+### Video Content
+
+- `videos`
+- `video_providers`
+- `categories`
+- `video_categories`
+- `tags`
+- `video_tags`
+
+### Media Storage
+
+- `media_assets`
+- `media_variants`
+- `upload_intents`
+- `media_processing_events`
+- `provider_webhook_events`
+
+### Engagement
+
+- `video_likes`
+- `saved_videos`
+- `pinned_videos`
+- `collections`
+- `collection_items`
+
+### Watching
+
+- `watch_progress`
+- `playback_sessions`
+- `watch_segments`
+- `qualified_views`
+- `view_deduplication`
+
+### Analytics
+
+- `user_activity_sessions`
+- `user_activity_events`
+- `user_daily_stats`
+- `user_monthly_stats`
+- `video_daily_stats`
+- `monthly_personal_records`
+
+### Administration
+
+- `reports`
+- `notifications`
+- `admin_audit_logs`
+
+### Reliability
+
+- `idempotency_records`
+- `outbox_events`
+- `scheduled_job_records`
+
+Only introduce additional tables when a real requirement justifies them.
+
+## 6.3 Database Schema Requirements
+
+Every schema must define:
+
+- Primary key.
+- Foreign keys.
+- Correct column types.
+- Nullability.
+- Default values.
+- Unique constraints.
+- Indexes.
+- Creation timestamp.
+- Update timestamp where applicable.
+- Appropriate deletion behavior.
+
+Use UUID identifiers where appropriate.
+
+Use PostgreSQL timestamp types consistently and store timestamps in UTC.
+
+Convert timestamps to the user's timezone only for presentation and date-based reporting.
+
+Money fields are unnecessary unless an approved future feature requires them.
+
+Do not create fields that are never used.
+
+## 6.4 Data Ownership
+
+A video must retain an internal `submitted_by_user_id`.
+
+Public post responses must not expose uploader identity by default.
+
+The original user should still be able to find and manage their own posts in their profile.
+
+Administrators must be able to identify the internal owner for legitimate moderation.
+
+Do not accidentally leak ownership through API responses, search endpoints, logs or card metadata.
+
+## 6.5 Important Database Constraints
+
+Implement:
+
+- Unique usernames.
+- Unique likes per user/video.
+- Unique saved records per user/video.
+- Unique collection membership where appropriate.
+- Valid post ownership.
+- Valid invitation state transitions.
+- Unique provider asset IDs.
+- Valid media references.
+- Idempotent webhook processing.
+- Unique analytics aggregation keys.
+
+Use transactions for important multi-record changes.
+
+Use row locking where concurrent operations could otherwise cause duplicate records.
+
+## 6.6 Database Migrations
+
+Migrations are mandatory.
+
+Provide:
+
+- Initial schema migration.
+- Index migrations.
+- Constraint migrations.
+- Subsequent schema updates.
+- Migration verification.
+- Safe deployment instructions.
+- Rollback or recovery instructions where possible.
+
+Never rely on automatic schema synchronization as a substitute for migration history.
+
+Never delete production data just to make a migration pass.
+
+## 6.7 Database Seeding
+
+Provide safe seed scripts for:
+
+- Required initial categories.
+- Approved default configuration.
+- The two initially authorized administrator identities.
+
+Development-only demo records may be added behind an explicit development flag.
+
+Do not seed fake user analytics or pretend activity into production.
+
+---
+
+# 7. ADMIN AUTHENTICATION AND USER ACCESS
+
+Implement the actual access system.
+
+## 7.1 Two Administrator Accounts
+
+Exactly two administrator identities should be initially authorized.
+
+Use a controlled bootstrap command.
+
+Requirements:
+
+- Admin email allowlist.
+- Secure password input.
+- Argon2id password hashing.
+- Role assignment only through bootstrap or explicitly authorized administrative procedures.
+- Secure sessions.
+- Login rate limiting.
+- Audit logging.
+- No public admin registration.
+
+Never commit administrator credentials.
+
+Never hardcode a default password.
+
+## 7.2 Normal User Invitations
+
+Implement:
+
+- Seven-digit numeric invitation.
+- Seven-minute expiry.
+- Cryptographically secure random generation.
+- One-time redemption.
+- Secure code digest storage.
+- Configured invitation attempt limits.
+- Revocation.
+- Expiry verification.
+- Atomic redemption transaction.
+
+Use an HMAC digest with a secret pepper for stored invitation-code verification.
+
+Do not store raw invitation codes in the database.
+
+Do not reveal whether arbitrary users have accounts.
+
+### Atomic Redemption
+
+The backend must guarantee that two simultaneous requests cannot redeem the same invitation successfully.
+
+Use a transaction, appropriate row locking and a conditional state update.
+
+Only one request may succeed.
+
+## 7.3 Account Recovery
+
+Provide an administrative recovery flow for existing users.
+
+The recovery code must be linked to the existing user account.
+
+It must:
+
+- Be generated securely.
+- Expire.
+- Be single-use.
+- Be revocable.
+- Establish a new session.
+- Never create a duplicate profile.
+
+The administrator must confirm the identity of the existing member before issuing recovery access.
+
+Do not invent automatic identity verification.
+
+## 7.4 Session Management
+
+Implement:
+
+- Random session token generation.
+- Store only a cryptographic hash of the session token.
+- HttpOnly cookie.
+- Secure cookie in production.
+- Appropriate SameSite setting.
+- Server-side expiry.
+- Logout.
+- Session revocation.
+- Suspension-based session invalidation.
+- Session rotation where appropriate.
+
+Use Argon2id for administrator passwords.
+
+Implement CSRF protection and validate request origins for sensitive state-changing operations.
+
+---
+
+# 8. VIDEO PROVIDER ARCHITECTURE
+
+This is one of the most important technical modules.
+
+Build a modular provider-adapter system.
+
+Each video provider must be independent.
+
+Do not put every provider's logic inside one large service.
+
+Suggested structure:
+
+```text
+packages/video-core/
+  src/
+    providers/
+      youtube/
+      vimeo/
+      tiktok/
+      meta/
+      direct-media/
+      generic-external/
+    types/
+    capabilities/
+    validation/
+    normalization/
+```
+
+### Provider Interface
+
+Each provider should expose appropriate capabilities such as:
+
+- URL recognition.
+- Video ID extraction.
+- Metadata retrieval.
+- Thumbnail information.
+- Embed configuration.
+- Playback integration.
+- Duration availability.
+- Progress telemetry support.
+- Playback speed support.
+- Fullscreen support.
+- Captions support.
+- External-opening fallback.
+
+Do not assume every provider supports every operation.
+
+### Provider Capability Model
+
+Represent provider support explicitly.
+
+Example:
+
+```ts
+interface VideoCapabilities {
+  embeddable: boolean;
+  reliableDuration: boolean;
+  playbackProgress: boolean;
+  reliableWatchTime: boolean;
+  playbackSpeed: boolean;
+  captions: boolean;
+  pictureInPicture: boolean;
+  fullscreen: boolean;
+}
+```
+
+These values must come from actual provider capabilities, not arbitrary hardcoded assumptions.
+
+### External Source Flow
+
+URL submission:
+
+1. User pastes URL.
+2. Backend validates the URL format.
+3. Provider adapter recognizes supported source.
+4. Provider metadata is requested through permitted official methods.
+5. Metadata is normalized.
+6. Frontend receives an editable preview.
+7. User confirms the content.
+8. Backend stores the video record.
+
+Do not scrape arbitrary websites.
+
+Do not bypass source restrictions.
+
+Do not download and rehost third-party videos without authorization.
+
+Do not claim unsupported websites have full playback functionality.
+
+### Provider Error Handling
+
+Support:
+
+- Unsupported source.
+- Private video.
+- Removed video.
+- Embedding disabled.
+- Metadata unavailable.
+- Missing thumbnail.
+- Missing duration.
+- API quota exceeded.
+- Provider temporarily unavailable.
+- Invalid source URL.
+
+Provide the appropriate manual metadata or external-link fallback.
+
+---
+
+# 9. DEVICE MEDIA UPLOAD SYSTEM
+
+Users must be able to upload authorized videos and images directly from their devices.
+
+Supported devices:
+
+- Windows PC.
+- Laptop.
+- Android.
+- iPhone.
+- Tablet.
+- Supported browsers.
+
+Implement actual file selection and upload.
+
+Do not simulate uploading with a fake progress bar.
+
+## 9.1 Video Upload Architecture
+
+Use Cloudflare Stream for uploaded video storage, encoding and playback.
+
+Recommended upload flow:
+
+```text
+User Selects Video
+       |
+       v
+Frontend Validates Basic File Information
+       |
+       v
+Backend Creates Upload Intent
+       |
+       v
+Backend Requests One-Time Upload URL
+       |
+       v
+Cloudflare Stream Returns Upload URL
+       |
+       v
+Frontend Uploads Directly to Stream
+       |
+       v
+Cloudflare Processes Video
+       |
+       v
+Verified Webhook Updates Database
+       |
+       v
+Frontend Shows Processing Completion
+       |
+       v
+User Previews and Publishes Video
+```
+
+The backend must never expose its Cloudflare API token to the browser.
+
+### Upload Method
+
+Use the appropriate provider-supported upload method.
+
+- For smaller uploads with reliable connections, use the supported basic direct-upload method.
+- For uploads above 200 MB or unreliable connections, use resumable TUS uploads.
+- Prefer resumable uploads where users may have unstable connections.
+
+The application-level default maximum file size may start at 500 MiB, configurable through environment variables.
+
+This is an application policy, not an unconditional claim about the provider's account limits.
+
+Verify provider account capabilities, allowed maximum duration and configuration before accepting uploads.
+
+### Upload Features
+
+Implement:
+
+- File selection.
+- File validation.
+- Upload intent creation.
+- Upload progress.
+- Cancellation.
+- Resume where supported.
+- Retry.
+- Failure messages.
+- Processing status.
+- Processing completion.
+- Upload cleanup.
+- Ownership verification.
+
+Upload progress must come from actual transfer events.
+
+Never fabricate progress percentages.
+
+## 9.2 Media Processing
+
+Use the video provider's actual processing capability.
+
+Do not unnecessarily introduce a custom transcoding infrastructure.
+
+Verify video readiness using the provider's real status information.
+
+A video must only become playable when processing is genuinely complete.
+
+Handle processing failure explicitly.
+
+## 9.3 Provider Webhooks
+
+Create a dedicated secured webhook endpoint.
+
+Requirements:
+
+- Verify the actual provider signature.
+- Preserve the raw request body for signature verification.
+- Validate timestamps.
+- Use constant-time signature comparison.
+- Reject invalid signatures.
+- Make webhook processing idempotent.
+- Validate the provider asset ID.
+- Match the uploaded asset with the internal upload record.
+- Update database state in a transaction.
+- Log safe processing errors.
+
+Never trust browser-submitted processing status.
+
+Only mark a video as ready when the provider indicates that processing is complete and playback is available.
+
+Implement periodic reconciliation as a fallback in case a webhook is delayed or missed.
+
+Do not mark the upload as complete simply because the transfer finished.
+
+---
+
+# 10. IMAGE UPLOAD AND IMAGE PROCESSING
+
+Users can upload:
+
+- Custom video thumbnails.
+- Profile images.
+- Collection covers where supported.
+
+Use Cloudflare R2 for image storage.
+
+### Image Upload Flow
+
+```text
+Select Image
+    |
+    v
+Validate Image
+    |
+    v
+Create Upload Intent
+    |
+    v
+Generate Short-Lived Upload URL
+    |
+    v
+Upload Directly to R2
+    |
+    v
+Verify Uploaded Object
+    |
+    v
+Decode and Process Image
+    |
+    v
+Generate Optimized Variants
+    |
+    v
+Save Metadata in Neon
+    |
+    v
+Display Image
+```
+
+### Image Requirements
+
+- Supported JPEG, PNG and WebP formats.
+- Configurable maximum image size.
+- Validate actual file signatures.
+- Decode files through a maintained image-processing library.
+- Strip unnecessary EXIF and location metadata.
+- Preserve aspect ratio.
+- Never stretch images.
+- Never automatically crop important content.
+- Never blur images.
+- Never upscale beyond original resolution.
+- Generate optimized responsive variants.
+- Store metadata and references in PostgreSQL.
+
+Use an image processing library such as Sharp only after verifying compatibility with the selected Node.js deployment environment.
+
+### Image Variants
+
+Generate useful image sizes, for example:
+
+- Small preview.
+- Standard card thumbnail.
+- Larger detail view.
+
+Select actual dimensions based on the original image size and target usage.
+
+Do not create a larger image from a smaller image merely to claim higher resolution.
+
+### Thumbnail Presentation
+
+Standard landscape cards may use a 16:9 presentation frame.
+
+However:
+
+- Preserve the actual source image ratio.
+- Use `contain` when the complete source image must remain visible.
+- Do not automatically crop portrait images.
+- Do not introduce artificial blur backgrounds.
+- Use the approved neutral background for unused frame space.
+
+The supplied original logo must be preserved separately from ordinary user-uploaded images.
+
+Do not apply destructive image transformations to the logo.
+
+---
+
+# 11. STORAGE ABSTRACTION
+
+Create separate storage providers behind a common interface.
+
+Example:
+
+```ts
+interface StorageProvider {
+  createUploadIntent(input: UploadIntentInput):
+    Promise<UploadIntent>;
+
+  verifyUploadedObject(input: VerifyObjectInput):
+    Promise<VerifiedObject>;
+
+  createPrivateReadAccess(input: ReadAccessInput):
+    Promise<ReadAccess>;
+
+  deleteAsset(input: DeleteAssetInput):
+    Promise<void>;
+}
+```
+
+This interface represents the application's storage abstraction.
+
+Implement the necessary provider-specific functionality.
+
+### Cloudflare Stream
+
+Use for uploaded video assets.
+
+### Cloudflare R2
+
+Use for:
+
+- Custom thumbnails.
+- Profile images.
+- Collection covers.
+- Other authorized image assets.
+
+### Security
+
+- Generate object keys on the server.
+- Do not trust user-supplied filenames as storage paths.
+- Use restricted permissions.
+- Use short-lived presigned upload URLs.
+- Sign the intended content type.
+- Configure correct bucket CORS origins.
+- Verify object size and type after upload.
+- Maintain internal upload ownership.
+- Prevent unauthorized reads.
+- Clean up failed uploads and orphaned assets.
+
+A presigned URL is a temporary bearer credential and may be reused until it expires. Do not incorrectly describe it as inherently single-use.
+
+Use unique object keys, short expiry, upload-intent state and finalization checks.
+
+Keep private assets in private storage.
+
+Use appropriate authenticated or time-limited access for private media.
+
+---
+
+# 12. MEDIA DATABASE DESIGN
+
+Implement these tables.
+
+## `media_assets`
+
+Suggested fields:
+
+- id
+- owner_user_id
+- media_type
+- storage_provider
+- provider_asset_id
+- original_filename
+- mime_type
+- file_size_bytes
+- checksum
+- width
+- height
+- duration_seconds
+- aspect_ratio
+- processing_status
+- upload_status
+- visibility
+- created_at
+- updated_at
+- deleted_at
+
+## `media_variants`
+
+Suggested fields:
+
+- id
+- media_asset_id
+- variant_type
+- provider
+- object_key
+- width
+- height
+- format
+- file_size_bytes
+- created_at
+
+## `upload_intents`
+
+Suggested fields:
+
+- id
+- user_id
+- media_type
+- provider
+- provider_upload_id
+- object_key
+- expected_file_size
+- expected_mime_type
+- upload_status
+- expires_at
+- created_at
+- completed_at
+
+## `media_processing_events`
+
+Store:
+
+- Media asset ID.
+- Provider event type.
+- Processing state.
+- Safe processing information.
+- Received timestamp.
+- Processing outcome.
+
+## `provider_webhook_events`
+
+Store verified, deduplicated webhook events.
+
+Never store provider credentials or raw upload authorization secrets.
+
+Use database constraints and transactions.
+
+---
+
+# 13. VIDEO POST SYSTEM
+
+External and uploaded videos must use the same primary video-post model.
+
+A post should contain:
+
+- id
+- submitted_by_user_id
+- source_type
+- original_url
+- provider
+- external_video_id
+- media_asset_id
+- thumbnail_asset_id
+- title
+- description
+- duration_seconds
+- category relationships
+- tags
+- visibility
+- processing_status
+- publication_status
+- created_at
+- updated_at
+- published_at
+- deleted_at
+
+For external videos, store the source references and metadata.
+
+For uploaded videos, store the associated media asset reference.
+
+Do not duplicate video binaries or unnecessarily store the same metadata in multiple places.
+
+### Publication Rules
+
+External videos may be published after valid required metadata and source checks.
+
+Uploaded videos must not be published until verified processing completes.
+
+Failed media assets must not appear as normally playable videos.
+
+Provide a clear unavailable or failed state.
+
+---
+
+# 14. VIDEO PLAYBACK INTEGRATION
+
+Implement a unified player integration layer.
+
+The frontend should not contain separate complex player logic scattered across different pages.
+
+Create a reusable player module.
+
+### Player Responsibilities
+
+- Provider initialization.
+- Playback state.
+- Duration.
+- Current playback time.
+- Seek state.
+- Pause/play.
+- Speed where supported.
+- Volume where supported.
+- Fullscreen where supported.
+- Captions where supported.
+- Playback progress reporting.
+- Error handling.
+- Player destruction and cleanup.
+
+### Source Capability Handling
+
+Different providers expose different events and controls.
+
+Use capability checks.
+
+Do not show controls that cannot work.
+
+### Resume Playback
+
+Save the last valid playback position.
+
+Restore it when the user returns to the same video, if the provider supports it.
+
+If resume is unavailable, clearly show the limitation.
+
+### External Opening
+
+For unsupported in-platform playback:
+
+- Show a confirmation.
+- Display the original domain.
+- Open the approved URL in a new tab.
+- Use safe external-link attributes.
+- Record external opening separately from qualified views.
+
+Never claim external playback is fully tracked when it is not.
+
+---
+
+# 15. WATCH-TIME AND QUALIFIED-VIEW ENGINE
+
+Implement a dedicated analytics domain module.
+
+Do not calculate permanent view counts solely in the browser.
+
+The browser may report playback information, but the backend must validate events and apply the qualification rules.
+
+## 15.1 Required Metrics
+
+Keep these separate:
+
+1. Platform active time.
+2. Verified in-platform watch time.
+3. Watched content progress.
+4. Raw playback sessions.
+5. External video opens.
+6. Qualified views.
+
+Do not combine them into one misleading number.
+
+## 15.2 Qualified View Rule
+
+The approved qualification threshold is 15% of the actual video timeline.
+
+Formula:
+
+`Required Watch Coverage = Video Duration × 0.15`
+
+Example:
+
+- 100-second video: 15 seconds of unique content.
+- 200-second video: 30 seconds.
+- 600-second video: 90 seconds.
+
+A user who seeks forward must not instantly qualify.
+
+### Watched Segment Processing
+
+Track actual playback segments using supported provider events.
+
+Calculate the unique watched timeline, accounting for overlapping segments.
+
+Do not simply sum repeated viewing of the same timestamps to generate a higher completion percentage.
+
+### Qualification Rules
+
+- Valid playback session.
+- Valid user identity.
+- Known or verified duration.
+- Supported playback telemetry.
+- Actual eligible playback progress.
+- No immediate qualification from seeking.
+- No qualification from paused time.
+- No qualification from hidden background playback.
+- No duplicate event processing.
+- Apply the existing 24-hour per-user/per-video qualified-view deduplication rule.
+
+Repeated watching may still contribute to genuine watch-time statistics.
+
+Do not fabricate watch telemetry for unsupported providers.
+
+### Important Accuracy Limitation
+
+Browser-generated playback events can be manipulated by a determined user.
+
+Build reasonable server-side verification and anti-abuse controls.
+
+Do not claim the system can provide mathematically perfect proof of human attention.
+
+Use honest labels such as Verified In-Platform Watch Time and External Opens.
+
+---
+
+# 16. PLATFORM ACTIVE-TIME TRACKING
+
+Build a separate activity-tracking module.
+
+Measure platform activity based on:
+
+- Visible browser tab.
+- Active application state.
+- Meaningful user interaction.
+- Configurable idle threshold.
+- Proper session boundaries.
+
+Initial idle threshold: 60 seconds, configurable.
+
+Do not count a browser tab left open indefinitely as active usage.
+
+Do not count hidden tabs as active platform time.
+
+Ensure video watching is not counted twice in total activity calculations.
+
+Provide:
+
+- Daily summaries.
+- Weekly summaries.
+- Monthly summaries.
+- Yearly summaries.
+- Lifetime totals.
+- Personal record calculations.
+
+Calculate completed month totals using the user's configured timezone.
+
+### Monthly Record System
+
+When a newly completed month exceeds the user's previous personal best:
+
+1. Create a genuine record.
+2. Store its unique identifier.
+3. Store the comparison.
+4. Mark it as eligible to display.
+5. Show it on the user's next appropriate visit.
+6. Mark the celebration as displayed after successful delivery.
+7. Never show the same celebration repeatedly.
+
+The user must be able to disable celebrations.
+
+---
+
+# 17. SEARCH, FEED AND TRENDING ENGINE
+
+Implement these as separate backend modules.
+
+## 17.1 Search
+
+Use PostgreSQL search capabilities initially.
+
+Support:
+
+- Video title.
+- Description.
+- Category.
+- Hashtags.
+- Custom tags.
+- Source.
+- Relevant metadata.
+
+Implement appropriate:
+
+- Full-text indexes.
+- GIN indexes where useful.
+- Normalization.
+- Search pagination.
+- Search filters.
+- Sort options.
+
+Do not introduce a separate search service without a demonstrated need.
+
+## 17.2 Home Feed
+
+The home feed should combine:
+
+- Recent content.
+- Relevant categories.
+- Recommendations.
+- Continue Watching.
+- Popular videos.
+
+Avoid loading every record on every request.
+
+Use cursor pagination and proper indexes.
+
+## 17.3 Explore
+
+Support:
+
+- Newest.
+- Oldest.
+- Most viewed.
+- Most liked.
+- Most saved.
+- Categories.
+- Hashtags.
+- Sources.
+- Date filters.
+
+## 17.4 Trending
+
+Use aggregated recent statistics.
+
+Do not run expensive raw analytics queries across the entire watch-event history on every page request.
+
+Initial configurable ranking model:
+
+- Recent qualified views.
+- Unique viewers.
+- Recent view growth.
+- Verified watch time.
+- Completion rate.
+- Likes and saves.
+- Content freshness.
+
+The scoring implementation must be documented and configurable.
+
+Avoid fake rankings.
+
+## 17.5 Recommendations
+
+Start with rule-based recommendations.
+
+Do not introduce an AI model or external AI service initially.
+
+Use actual user preferences and activity.
+
+Exclude unavailable videos and avoid excessive repetition.
+
+Provide dismissal and interest-reset options.
+
+---
+
+# 18. API ARCHITECTURE
+
+Build a complete versioned REST API.
+
+Every endpoint must have:
+
+- Method.
+- Path.
+- Authentication requirement.
+- Required permission.
+- Request schema.
+- Response schema.
+- Error responses.
+- Pagination behavior where applicable.
+
+## Authentication APIs
+
+```text
+POST /v1/admin/auth/login
+POST /v1/admin/auth/logout
+
+POST /v1/invitations/redeem
+POST /v1/users/onboarding
+POST /v1/users/recovery/redeem
+
+GET  /v1/auth/session
+POST /v1/auth/logout
+```
+
+## Invitation APIs
+
+```text
+POST   /v1/admin/invitations
+GET    /v1/admin/invitations
+GET    /v1/admin/invitations/:id
+POST   /v1/admin/invitations/:id/revoke
+POST   /v1/admin/users/:id/recovery-code
+```
+
+## Video APIs
+
+```text
+POST   /v1/videos/preview
+POST   /v1/videos
+
+GET    /v1/videos/:id
+PATCH  /v1/videos/:id
+DELETE /v1/videos/:id
+
+GET    /v1/videos
+GET    /v1/users/me/videos
+```
+
+## Media APIs
+
+```text
+POST /v1/media/upload-intents
+GET  /v1/media/:id
+POST /v1/media/:id/finalize
+GET  /v1/media/:id/status
+POST /v1/media/:id/cancel
+DELETE /v1/media/:id
+```
+
+The upload authorization URL must be returned only to the authenticated owner who requested it.
+
+## Discovery APIs
+
+```text
+GET /v1/feed/home
+GET /v1/discovery/explore
+GET /v1/discovery/trending
+GET /v1/discovery/recommendations
+
+GET /v1/search
+GET /v1/categories
+GET /v1/categories/:slug/videos
+GET /v1/tags/:slug/videos
+```
+
+## Playback APIs
+
+```text
+POST /v1/playback/sessions
+POST /v1/playback/sessions/:id/heartbeat
+POST /v1/playback/sessions/:id/segments
+POST /v1/playback/sessions/:id/complete
+
+GET  /v1/me/watch-progress
+GET  /v1/me/history
+DELETE /v1/me/history/:id
+DELETE /v1/me/history
+GET  /v1/me/continue-watching
+```
+
+## Engagement APIs
+
+```text
+POST   /v1/videos/:id/like
+DELETE /v1/videos/:id/like
+
+POST   /v1/videos/:id/save
+DELETE /v1/videos/:id/save
+
+POST   /v1/videos/:id/pin
+DELETE /v1/videos/:id/pin
+```
+
+## Collections APIs
+
+```text
+GET    /v1/me/collections
+POST   /v1/me/collections
+GET    /v1/me/collections/:id
+PATCH  /v1/me/collections/:id
+DELETE /v1/me/collections/:id
+
+POST   /v1/me/collections/:id/items
+DELETE /v1/me/collections/:id/items/:itemId
+```
+
+## Statistics APIs
+
+```text
+GET /v1/me/statistics
+GET /v1/me/statistics/daily
+GET /v1/me/statistics/weekly
+GET /v1/me/statistics/monthly
+GET /v1/me/statistics/yearly
+GET /v1/me/statistics/personal-records
+```
+
+## Admin APIs
+
+```text
+GET  /v1/admin/dashboard
+GET  /v1/admin/users
+GET  /v1/admin/videos
+GET  /v1/admin/reports
+GET  /v1/admin/audit-logs
+GET  /v1/admin/system-health
+
+PATCH /v1/admin/users/:id/status
+POST  /v1/admin/videos/:id/moderate
+POST  /v1/admin/categories
+PATCH /v1/admin/categories/:id
+```
+
+## Webhook APIs
+
+```text
+POST /v1/webhooks/cloudflare/stream
+```
+
+Webhook routes must use their provider-specific signature verification.
+
+Do not apply user-session authentication to a verified provider webhook.
+
+Instead, authenticate it using the documented webhook signing mechanism.
+
+Implement every endpoint that is exposed by the frontend.
+
+Do not create routes that return hardcoded success responses.
+
+---
+
+# 19. API CONTRACTS AND ERROR HANDLING
+
+Create shared API contracts.
+
+Use shared Zod schemas for request and response validation.
+
+Integrate them with Fastify through a compatible validation and serialization approach.
+
+Keep database access out of validation schemas.
+
+Perform database-dependent authorization and business checks in the appropriate application layer.
+
+Create a consistent error response shape.
+
+Example:
+
+```ts
+interface ApiError {
+  code: string;
+  message: string;
+  requestId: string;
+  details?: unknown;
+}
+```
+
+Never expose:
+
+- Database connection details.
+- SQL stack traces.
+- Secret environment variables.
+- Authentication tokens.
+- Password hashes.
+- Private storage authorization.
+- Raw invitation secrets.
+
+Generate and maintain OpenAPI documentation.
+
+The documentation must match the actual implemented APIs.
+
+Do not document endpoints that do not exist.
+
+---
+
+# 20. REAL-TIME STATUS AND PERFORMANCE
+
+The application must feel responsive and should display genuine, up-to-date system states.
+
+However, do not introduce WebSockets unnecessarily.
+
+Use the simplest reliable communication mechanism for each use case.
+
+### Upload Progress
+
+Use actual browser upload progress events or the chosen upload protocol's progress callbacks.
+
+Do not invent upload percentages.
+
+### Media Processing Status
+
+Use:
+
+1. Provider webhook as the primary processing notification.
+2. Database update after verified webhook processing.
+3. Server-Sent Events for one-way status updates when supported by the deployment.
+4. Efficient short-interval polling with backoff as a fallback.
+
+### Background Jobs
+
+Use the worker for:
+
+- Daily statistics aggregation.
+- Monthly summaries.
+- Invitation expiry cleanup.
+- Expired upload cleanup.
+- Orphan media detection.
+- Broken-source reconciliation.
+- Retryable background tasks.
+
+All important jobs must be idempotent.
+
+Prevent the same scheduled job from applying the same update multiple times.
+
+### Real-Time Infrastructure Rules
+
+Do not introduce WebSockets for ordinary page navigation, search or standard upload progress.
+
+Use WebSockets only if a future feature genuinely requires persistent bidirectional communication.
+
+Do not assume an in-memory event bus works across multiple backend instances.
+
+If the application runs multiple replicas, use a suitable shared event transport when necessary.
+
+Keep Redis optional until a real workload or deployment requirement justifies it.
+
+### Data Consistency
+
+The database must remain the source of truth.
+
+Real-time messages should notify clients that data changed; they must not replace database validation.
+
+If a live update is lost, the client must be able to retrieve the correct current state.
+
+---
+
+# 21. DATABASE PERFORMANCE
+
+Implement performance through correct data design rather than random optimization.
+
+Required:
+
+- Connection pooling.
+- Correct query indexes.
+- Cursor pagination.
+- Efficient joins.
+- Database transactions.
+- Unique constraints.
+- Prepared/parameterized queries.
+- Query timeouts where appropriate.
+- Limited response sizes.
+- Aggregated statistics.
+- Safe caching.
+- No N+1 queries.
+
+### Query Design
+
+Do not retrieve every video and filter it inside the browser.
+
+Apply filters in PostgreSQL.
+
+Do not request a complete history for a user with hundreds or thousands of entries.
+
+Paginate all large collections.
+
+### Trending Queries
+
+Use aggregated daily video statistics.
+
+Do not repeatedly scan all historical playback events for every Trending request.
+
+### Search Queries
+
+Use properly indexed PostgreSQL search.
+
+Use separate indexes for frequently requested fields.
+
+### Caching
+
+Cache only appropriate data.
+
+Never share private user statistics through a public or incorrectly keyed cache.
+
+User-specific API responses must not be cached in ways that expose one user's data to another user.
+
+Keep private profile, history and account data explicitly protected.
+
+---
+
+# 22. SECURITY ENGINEERING
+
+Security must be included in implementation, not postponed until the final deployment.
+
+## 22.1 Authentication
+
+- Argon2id password hashing.
+- Secure administrator sessions.
+- HttpOnly cookies.
+- Secure production cookies.
+- CSRF protection.
+- Session expiration.
+- Session revocation.
+- Login rate limits.
+- Protected admin endpoints.
+
+## 22.2 Authorization
+
+Use explicit permission checks.
+
+Examples:
+
+- Only authorized admins can create invitations.
+- Only the video owner can edit their post.
+- Only the owner can delete their post.
+- Normal users cannot moderate other users' posts.
+- Private watch history is available only to its owner.
+- Only authorized admins can access administrative endpoints.
+
+Frontend button hiding is not a security mechanism.
+
+All permissions must be checked on the backend.
+
+## 22.3 File Upload Security
+
+Follow secure file-upload practices.
+
+- Check file size.
+- Validate MIME type.
+- Inspect file signatures.
+- Use strict format allowlists.
+- Generate server-side file names.
+- Restrict upload destinations.
+- Limit upload authorization lifetime.
+- Validate storage object ownership.
+- Avoid public bucket exposure.
+- Restrict file-processing resources.
+- Reject malformed media.
+- Remove unnecessary metadata.
+- Maintain upload quotas.
+
+Do not trust browser-supplied file metadata alone.
+
+## 22.4 External URL Security
+
+External URL metadata fetching must protect against SSRF.
+
+- Allow only intended HTTP/HTTPS provider endpoints.
+- Reject `file:`, `javascript:`, `data:` and other unsafe schemes.
+- Block localhost and private network destinations.
+- Validate DNS and redirect destinations.
+- Apply network-level restrictions.
+- Do not allow arbitrary redirects to internal services.
+- Use official provider APIs and embeds.
+- Apply request timeouts and response-size limits.
+
+Do not fetch arbitrary user-supplied HTML and execute it.
+
+## 22.5 Data Privacy
+
+- Private account details remain private.
+- Watch history is private.
+- Statistics are private by default.
+- Ownership is hidden from public post responses by default.
+- Admin audit logs must not contain credentials.
+- Sessions must be revocable.
+- User deletion must follow a documented data-retention policy.
+
+## 22.6 No-Download Policy
+
+The application must not implement a dedicated video-download feature or unauthorized extraction endpoints.
+
+Do not bypass third-party DRM or source restrictions.
+
+Do not claim that browser playback can be made completely download-proof.
+
+---
+
+# 23. STORAGE AND DELETION LIFECYCLE
+
+Build an actual media lifecycle.
+
+### Upload
+
+Create a media record in pending state.
+
+Authorize direct upload.
+
+Verify the uploaded object.
+
+Process the image or video.
+
+Update the asset record.
+
+### Publishing
+
+Only allow publishing after media readiness is confirmed.
+
+### Editing
+
+Changing a video title or description must not unnecessarily re-upload its media.
+
+Replacing a thumbnail must create the appropriate new media variant or asset reference.
+
+### Deletion
+
+When a user deletes a post:
+
+1. Verify ownership.
+2. Mark the post as deleted or otherwise unavailable.
+3. Remove it from normal discovery.
+4. Handle saved references and collection items according to the defined policy.
+5. Queue media deletion when no longer needed.
+6. Delete provider/storage assets using authenticated server-side operations.
+7. Record the appropriate audit information.
+
+Do not immediately delete a media asset that is still referenced by another valid record.
+
+### Cleanup
+
+Implement cleanup for:
+
+- Expired upload intents.
+- Abandoned uploads.
+- Failed processing records.
+- Orphan thumbnails.
+- Unused image variants.
+- Deleted media assets.
+- Expired sessions.
+
+Cleanup jobs must be safe to retry.
+
+---
+
+# 24. FRONTEND INTEGRATION REQUIREMENTS
+
+The frontend must consume the actual backend services.
+
+Connect every previously approved page to the corresponding API.
+
+### Home
+
+Real database-driven feed.
+
+### Explore
+
+Real filters and sorting.
+
+### Trending
+
+Real calculated rankings.
+
+### Search
+
+Real PostgreSQL search results.
+
+### Create Video
+
+Actual URL validation and file uploads.
+
+### Video Player
+
+Actual provider integration and playback progress.
+
+### Saved
+
+Real save and unsave operations.
+
+### Watch History
+
+Actual user-specific history.
+
+### Continue Watching
+
+Real saved resume positions.
+
+### Profile
+
+Actual stored account and post information.
+
+### Statistics
+
+Actual aggregated analytics.
+
+### Admin
+
+Actual secured administrative APIs.
+
+Do not leave a page connected to temporary JSON when its real API is available.
+
+Use shared loading, success and error handling.
+
+Use optimistic updates only where the operation can safely be rolled back when the server rejects it.
+
+---
+
+# 25. MONOREPO DEVELOPMENT COMMANDS
+
+Provide working root scripts.
+
+Examples:
+
+```bash
+# Install all workspace dependencies
+pnpm install
+
+# Start frontend and backend development
+pnpm dev
+
+# Start frontend only
+pnpm dev:web
+
+# Start backend only
+pnpm dev:api
+
+# Run background worker
+pnpm dev:worker
+
+# Build all applications and packages
+pnpm build
+
+# Run linting
+pnpm lint
+
+# Type checking
+pnpm typecheck
+
+# Unit tests
+pnpm test
+
+# Integration tests
+pnpm test:integration
+
+# End-to-end tests
+pnpm test:e2e
+
+# Generate database migrations
+pnpm db:generate
+
+# Apply database migrations
+pnpm db:migrate
+
+# Verify database connection
+pnpm db:check
+
+# Bootstrap initial administrators
+pnpm admin:bootstrap
+```
+
+Define these scripts in the actual root and package configurations.
+
+Do not provide commands that do not exist.
+
+If a worker is not enabled in a particular environment, make its setup optional without breaking the rest of the application.
+
+---
+
+# 26. ENVIRONMENT CONFIGURATION
+
+Create a complete `.env.example`.
+
+Suggested variables:
+
+```env
+NODE_ENV=
+PORT=
+
+WEB_ORIGIN=
+NEXT_PUBLIC_API_BASE_URL=
+
+DATABASE_URL=
+DATABASE_URL_DIRECT=
+
+SESSION_SECRET=
+INVITATION_CODE_PEPPER=
+
+ADMIN_ALLOWLIST_EMAIL_1=
+ADMIN_ALLOWLIST_EMAIL_2=
+
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_API_TOKEN=
+CLOUDFLARE_STREAM_WEBHOOK_SECRET=
+
+CLOUDFLARE_R2_ACCOUNT_ID=
+CLOUDFLARE_R2_ACCESS_KEY_ID=
+CLOUDFLARE_R2_SECRET_ACCESS_KEY=
+CLOUDFLARE_R2_BUCKET=
+
+R2_PUBLIC_ASSET_BASE_URL=
+
+MAX_VIDEO_UPLOAD_BYTES=
+MAX_IMAGE_UPLOAD_BYTES=
+MAX_VIDEO_DURATION_SECONDS=
+
+REDIS_URL=
+
+SENTRY_DSN=
+```
+
+Only include variables actually used by the application.
+
+Optional services should not be mandatory during basic local development.
+
+### Environment Rules
+
+- Never commit `.env`.
+- Never expose API secrets to frontend code.
+- Keep development and production credentials separate.
+- Validate required variables during startup.
+- Fail with a clear configuration error if a required credential is missing.
+- Do not silently replace missing integrations with fake functionality.
+
+Provide a safe setup guide for creating external provider credentials.
+
+Never ask the developer to paste production secrets into source code.
+
+---
+
+# 27. LOGGING AND ERROR MONITORING
+
+Use structured logging.
+
+Record:
+
+- Request ID.
+- Route.
+- Method.
+- Response status.
+- Safe processing information.
+- Duration.
+- Relevant error codes.
+
+For media processing, record safe state transitions.
+
+Never log:
+
+- Passwords.
+- Invitation codes.
+- Session tokens.
+- Presigned upload URLs.
+- Private API credentials.
+- Sensitive user data.
+
+Include:
+
+- Centralized error handling.
+- Production-safe error messages.
+- Request correlation.
+- Health endpoint.
+- Readiness endpoint.
+- Graceful shutdown.
+
+Use error monitoring when configured.
+
+---
+
+# 28. BACKGROUND WORKER
+
+Create a worker for operations that should not block normal API requests.
+
+Suggested tasks:
+
+### Media Tasks
+
+- Failed upload cleanup.
+- Unfinished asset reconciliation.
+- Orphaned image cleanup.
+- Media deletion jobs.
+- Provider status reconciliation.
+
+### Analytics Tasks
+
+- Daily user summaries.
+- Daily video summaries.
+- Monthly activity summaries.
+- Trending aggregates.
+- Personal record detection.
+
+### Maintenance Tasks
+
+- Expired invitation cleanup.
+- Expired session cleanup.
+- Scheduled source-health checks.
+- Failed job retry.
+
+Every job must have:
+
+- Defined input.
+- Defined output.
+- Idempotent execution.
+- Error handling.
+- Retry policy.
+- Logging.
+- Safe failure behavior.
+
+Do not run expensive processing inside ordinary API request handlers.
+
+Do not introduce a complex queue service without a justified need.
+
+A database-backed job or outbox approach is acceptable for the initial workload.
+
+Use Redis/BullMQ or another queue only if actual concurrency, retry or throughput requirements justify it.
+
+---
+
+# 29. DOCUMENTATION REQUIREMENTS
+
+Create and maintain the following technical documents:
+
+```text
+docs/
+  PRODUCT_ARCHITECTURE.md
+  MONOREPO_STRUCTURE.md
+  FRONTEND_ARCHITECTURE.md
+  BACKEND_ARCHITECTURE.md
+  DATABASE_SCHEMA.md
+  DATABASE_MIGRATIONS.md
+  API_DOCUMENTATION.md
+  AUTHENTICATION.md
+  AUTHORIZATION.md
+  INVITATION_SYSTEM.md
+  VIDEO_PROVIDER_ARCHITECTURE.md
+  MEDIA_UPLOADS.md
+  IMAGE_PROCESSING.md
+  VIDEO_PROCESSING.md
+  STORAGE_SECURITY.md
+  PLAYBACK_TRACKING.md
+  ANALYTICS_ENGINE.md
+  SEARCH_AND_TRENDING.md
+  REALTIME_UPDATES.md
+  BACKGROUND_JOBS.md
+  SECURITY_ARCHITECTURE.md
+  ENVIRONMENT_SETUP.md
+  LOCAL_DEVELOPMENT.md
+  DEPLOYMENT.md
+  BACKUP_AND_RECOVERY.md
+```
+
+Documentation must describe the actual implementation.
+
+Do not write hypothetical documentation as if the functionality already exists.
+
+Update documentation when code behavior changes.
+
+---
+
+# 30. REQUIRED IMPLEMENTATION DELIVERABLES
+
+At the end of this stage, provide:
+
+1. Complete monorepo source.
+2. Separate working frontend.
+3. Separate working backend.
+4. Shared workspace packages.
+5. Neon database integration.
+6. Drizzle schemas.
+7. Migration history.
+8. Safe seed and bootstrap scripts.
+9. Admin authentication.
+10. Invitation system.
+11. User sessions.
+12. Actual REST APIs.
+13. OpenAPI documentation.
+14. External video provider adapters.
+15. Video upload integration.
+16. Image upload integration.
+17. Video processing integration.
+18. Image processing integration.
+19. Storage-provider integration.
+20. Playback integration.
+21. Watch-progress tracking.
+22. Qualified-view engine.
+23. Statistics implementation.
+24. Search and trending implementation.
+25. Background jobs.
+26. Real-time media status updates where supported.
+27. Environment example.
+28. Local development commands.
+29. Deployment configuration.
+30. Technical documentation.
+
+Provide a clear implementation status for every feature.
+
+Mark a feature as:
+
+- Implemented and verified.
+- Implemented but awaiting credentials.
+- Partially implemented.
+- Not implemented.
+- Blocked by provider limitations.
+
+Never mark something complete just because its interface exists.
+
+---
+
+# 31. NON-NEGOTIABLE ENGINEERING RULES
+
+1. Never create fake backend responses.
+2. Never use fake production analytics.
+3. Never simulate successful media uploads.
+4. Never bypass actual provider processing.
+5. Never store video binaries in Neon.
+6. Never expose database credentials.
+7. Never expose provider API tokens.
+8. Never invent provider capabilities.
+9. Never fabricate qualified views.
+10. Never ignore database ownership constraints.
+11. Never trust client-side permissions.
+12. Never use in-memory data as production persistence.
+13. Never leave frontend controls disconnected from their APIs.
+14. Never silently swallow errors.
+15. Never use unrestricted URL fetching.
+16. Never break the existing approved visual identity.
+17. Never introduce unnecessary microservices.
+18. Never create duplicate implementations of the same business logic.
+19. Never destroy existing working project data without an explicit migration plan.
+20. Never claim a feature is tested without running the appropriate test.
+
+All important operations must be real, verifiable and maintainable.
+
+---
+
+# 32. FINAL OBJECTIVE
+
+Build the complete technical system behind the private Video Discovery Platform.
+
+The finished application must have a properly connected frontend, backend, database, media-storage infrastructure, actual video processing, secure authentication, real playback tracking, real analytics and functional administrative controls.
+
+The system must be:
+
+- Fast.
+- Reliable.
+- Secure.
+- Responsive.
+- Maintainable.
+- Modular.
+- Data-consistent.
+- Provider-aware.
+- Efficient with database queries.
+- Ready for controlled growth.
+
+The monorepo must remain organized with separate frontend and backend applications.
+
+The application must preserve the exact existing logo, colour palette, font, icon family and animation direction.
+
+**The most important rule: implement real functionality, not a convincing-looking demo.**
+
+When something requires credentials, external services or a provider-specific limitation, explain the exact requirement and implement the correct integration path. Never fake the result.
+
+Build the application in coherent engineering phases, verify that each component connects correctly, and maintain accurate documentation of what is actually working.

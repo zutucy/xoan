@@ -1,0 +1,1350 @@
+# PROMPT 7 — LEGAL PAGES, TERMS OF SERVICE, PRIVACY POLICY, COPYRIGHT PROTECTION & PRIVATE PLATFORM GOVERNANCE
+
+## 1. YOUR ROLE
+
+Act as a professional legal-documentation specialist, privacy-focused product architect, software intellectual-property documentation specialist and senior frontend engineer.
+
+Your task is to add complete, professionally written legal and privacy documentation to the existing private Video Discovery Platform.
+
+This is an existing project.
+
+You must inspect the existing product, previous project specifications, actual features, architecture, data collection practices and Google Cloud integrations before writing any legal documents.
+
+Do not create generic template pages.
+
+Do not use robotic, artificial or obviously AI-generated language.
+
+The documents should read like carefully written, understandable and professionally prepared policies for a real private software product.
+
+The language must be natural, precise, transparent and easy to understand.
+
+Do not change existing working functionality.
+
+Do not modify the approved visual identity.
+
+Do not introduce unrelated features.
+
+---
+
+# 2. PROJECT PRIVACY AND ACCESS PRINCIPLES
+
+This platform is a private, invitation-only application.
+
+It is intended only for the owner, the authorized administrators and personally invited members.
+
+### Mandatory Rules
+
+- No public registration.
+- No open membership.
+- No public member directory.
+- No unauthorized access.
+- No advertisements.
+- No public comments.
+- No direct messaging.
+- No public exposure of personal watch history.
+- No public exposure of private analytics.
+- No unauthorized video downloading.
+- No unauthorized copying or distribution of members' uploaded content.
+- No harassment, abuse, impersonation, malicious activity or illegal use.
+- No attempts to bypass authentication or access restrictions.
+
+Only people with valid authorization can use the application's protected features.
+
+### Important Legal-Page Exception
+
+The following read-only legal pages may be accessible without an invitation:
+
+- Terms of Service.
+- Privacy Policy.
+- Copyright and Content Policy.
+
+This is only to allow invited and prospective members to review the platform rules.
+
+Public access to these documents must NOT provide access to:
+
+- Home.
+- Explore.
+- Trending.
+- Search results.
+- Video content.
+- User profiles.
+- Statistics.
+- Administrative pages.
+- Private APIs.
+- Media files.
+
+All actual platform features must remain protected by the existing invitation-only authentication system.
+
+---
+
+# 3. CREATE THREE PROFESSIONAL LEGAL PAGES
+
+Implement the following routes:
+
+### Terms of Service
+
+`/legal/terms`
+
+### Privacy Policy
+
+`/legal/privacy`
+
+### Copyright and Content Policy
+
+`/legal/copyright`
+
+Each document must have:
+
+- Clear page title.
+- Short introduction.
+- Last updated date.
+- Effective date.
+- Version number.
+- Proper heading hierarchy.
+- Table of contents for long documents.
+- Readable paragraphs.
+- Consistent typography.
+- Appropriate internal section links.
+- Print-friendly layout.
+- Clear contact or request information where configured.
+
+The content must be written in professional, natural English.
+
+Avoid unnecessary legal jargon.
+
+Do not copy generic website policies.
+
+Do not invent business information, company addresses, registrations, contact details, legal identities or contractual terms.
+
+Use only verified project information.
+
+If legally important operator information has not been provided, mark it as a configuration requirement and do not silently publish fabricated information.
+
+---
+
+# 4. PAGE DESIGN AND NEW-TAB BEHAVIOUR
+
+Follow the already approved design system exactly.
+
+### Existing Brand Colours
+
+| Purpose | HEX |
+|---|---|
+| Background | #0D0F12 |
+| Card Surface | #15191F |
+| Elevated Surface | #1D232B |
+| Border | #2B323C |
+| Primary Text | #F5F5F2 |
+| Secondary Text | #A0A7B1 |
+| Orange Accent | #F07845 |
+| Accent Hover | #DC6336 |
+| Success | #55B88A |
+| Warning | #E8B65A |
+| Error | #E16A6A |
+
+### Existing Brand Assets
+
+- Use my exact supplied logo.
+- Do not redesign the logo.
+- Keep the approved Geist Sans typography.
+- Keep Lucide icons.
+- Maintain the existing animation style.
+- Do not introduce new colours or decorative visual identities.
+
+### Legal Page Visual Direction
+
+The legal pages should feel like real documentation pages, not promotional landing pages.
+
+Use:
+
+- A clean page title.
+- Comfortable content width.
+- Clear headings.
+- Readable paragraph spacing.
+- Subtle section dividers.
+- Well-organized lists.
+- Consistent navigation.
+- Clear document version information.
+
+Suggested content width: approximately 760–880px on desktop.
+
+On mobile, use appropriate horizontal padding and readable text sizes.
+
+Avoid:
+
+- Giant decorative illustrations.
+- Unnecessary gradients.
+- Excessive animations.
+- Random icons beside every heading.
+- Promotional marketing language.
+- Cards around every paragraph.
+- Artificial AI-style layouts.
+
+The focus must be readability and trust.
+
+## New-Tab Requirement
+
+Every Terms of Service, Privacy Policy and Copyright link must open in a new browser tab.
+
+Implement safe new-tab behavior using:
+
+`target="_blank"`
+
+and:
+
+`rel="noopener noreferrer"`
+
+Add legal links in:
+
+1. Invitation entry screen.
+2. User onboarding.
+3. Admin login screen.
+4. Main application footer.
+5. Settings.
+6. Relevant account and legal-information sections.
+
+Use actual functional routes.
+
+Do not use dead links or placeholder URLs.
+
+### Route Accessibility
+
+Legal pages must be read-only and publicly accessible.
+
+All non-legal application routes must remain invitation-protected.
+
+Add appropriate `noindex` and `nofollow` metadata to avoid intentionally indexing this private platform's pages.
+
+Search-engine restrictions are not a substitute for authentication.
+
+---
+
+# 5. TERMS OF SERVICE — COMPLETE CONTENT
+
+Create a complete Terms of Service document.
+
+Suggested title:
+
+**Terms of Service**
+
+Write it as a real agreement for this specific private platform.
+
+Include the following sections.
+
+## 5.1 Introduction
+
+Explain:
+
+- What the platform is.
+- Its private invitation-only purpose.
+- What users can do.
+- What the document governs.
+- How acceptance works.
+
+Do not describe the service as a public social network.
+
+## 5.2 Eligibility and Access
+
+Explain:
+
+- Only approved invitees can join.
+- Access requires a valid invitation.
+- Invitations are temporary and one-time.
+- Members must not share access with unauthorized individuals.
+- Accounts are personal and cannot be transferred without authorization.
+- Access can be suspended for serious rule violations.
+
+Do not create a false age requirement.
+
+Determine appropriate age and guardian requirements using the applicable law and actual intended audience.
+
+If minors are permitted, include appropriate protections and any legally required guardian processes.
+
+## 5.3 Account Responsibilities
+
+Explain:
+
+- Users must provide accurate account information.
+- Users must protect their accounts.
+- Users must not impersonate others.
+- Users must not attempt unauthorized access.
+- Users should report suspicious account activity.
+- Users may request recovery through the approved recovery process.
+
+Do not promise recovery without a verified procedure.
+
+## 5.4 Acceptable Use
+
+Clearly explain prohibited behavior.
+
+Include:
+
+- Illegal use.
+- Harassment.
+- Threats.
+- Impersonation.
+- Privacy violations.
+- Unauthorized access.
+- Malware distribution.
+- Spam.
+- Platform abuse.
+- Attempts to manipulate statistics.
+- Unauthorized downloads or copying.
+- Uploading content without appropriate rights.
+- Sharing harmful or inappropriate material.
+- Circumventing technical restrictions.
+
+Keep the rules direct and understandable.
+
+Do not write unnecessarily aggressive or vague restrictions.
+
+## 5.5 User-Submitted Content
+
+Clearly distinguish between external URLs and uploaded files.
+
+### External URLs
+
+Users may submit video URLs from supported third-party providers.
+
+The platform does not automatically own or acquire copyright in those external videos.
+
+External content remains subject to its original owner's rights and the source website's terms.
+
+### Uploaded Media
+
+Users may upload only media they own or have permission to use.
+
+They must not upload unauthorized copyrighted videos, images or other protected material.
+
+Users retain their rights in content they own.
+
+### Limited Platform Permission
+
+Explain the limited permission necessary for operating the service.
+
+For example, users authorize the platform to:
+
+- Store their authorized uploaded content.
+- Process and transcode it.
+- Generate necessary thumbnails and playback variants.
+- Display the content to authorized members.
+- Maintain technical backups.
+- Provide the application features requested by the user.
+
+This permission must be limited to operating the platform.
+
+Do not claim ownership of user-created content.
+
+Do not introduce an unnecessary perpetual, exclusive or commercial licence.
+
+Do not claim rights over third-party videos submitted only through URLs.
+
+## 5.6 Copyright and Intellectual Property
+
+Explain:
+
+- Users must respect other people's intellectual property.
+- Unauthorized reproduction or distribution is not allowed.
+- The platform's original source code, branding and original design assets are subject to their applicable intellectual-property rights.
+- Third-party components and media remain subject to their respective licences and ownership.
+- Users must not claim ownership of third-party material.
+
+Do not claim that every idea, feature, common interface pattern or generic website layout is exclusively protected.
+
+Do not claim that the platform owns third-party content merely because a URL was shared.
+
+## 5.7 External Websites
+
+Explain:
+
+- Videos may originate from external websites.
+- Some providers permit embedding.
+- Others require external playback.
+- External providers control their own services.
+- Their availability and policies can change.
+- Their own cookies, trackers or advertisements may appear within embedded content.
+- The platform cannot guarantee every external video's availability or playback controls.
+
+Do not falsely claim complete control over YouTube, Vimeo, TikTok or other providers.
+
+## 5.8 Video Views and Statistics
+
+Explain clearly:
+
+- Platform views are internally calculated metrics.
+- Qualified views follow the platform's defined viewing threshold.
+- The initial threshold is 15% of verified unique video timeline coverage.
+- Seeking alone does not generate a qualified view.
+- Unsupported external sources may not expose reliable watch-time information.
+- Internal platform views are not the official view counts of the original provider.
+
+Do not misrepresent statistics.
+
+## 5.9 Upload and Storage Rules
+
+Explain:
+
+- Supported file formats and configured upload limits.
+- Uploads may fail because of network or provider problems.
+- Processing may take time.
+- Uploaded content must finish processing before normal publication.
+- Users must not upload unauthorized or harmful material.
+- Deleted content follows the platform's documented deletion and retention process.
+
+Do not promise unlimited storage or guaranteed processing times.
+
+## 5.10 Content Moderation
+
+Explain administrator responsibilities and moderation actions.
+
+Administrators may:
+
+- Review reported content.
+- Remove unauthorized or harmful posts.
+- Suspend accounts when necessary.
+- Revoke unauthorized access.
+- Respond to security incidents.
+- Process copyright complaints.
+
+Explain that serious violations may result in access suspension or removal.
+
+## 5.11 Copyright Complaints and Takedown Requests
+
+Include a clear reporting process.
+
+Explain what information a report should contain:
+
+- Relevant video or post URL.
+- Description of the concern.
+- Explanation of the rights or issue involved.
+- Contact details for follow-up.
+- Relevant supporting information.
+
+Provide a functioning report or contact route.
+
+Do not invent a copyright agent or legal representative.
+
+If designated contact details are missing, mark them as required before production.
+
+## 5.12 Service Availability
+
+Explain:
+
+- The service is private and may be maintained or updated.
+- External providers may become unavailable.
+- Processing or infrastructure problems may temporarily affect the experience.
+- Maintenance may occur.
+- Features may be improved or discontinued through an appropriate update process.
+
+Do not promise uninterrupted availability.
+
+## 5.13 Account Suspension and Deletion
+
+Explain:
+
+- When accounts may be suspended.
+- How users can request account deletion.
+- How access is revoked.
+- How personal data and user content are handled after deletion.
+- Which information may need to be retained for legitimate security, legal or backup purposes.
+
+The text must match the actual implementation.
+
+## 5.14 Changes to Terms
+
+Include:
+
+- Version number.
+- Effective date.
+- Last updated date.
+- How material changes are communicated.
+- When renewed acceptance may be required.
+
+Do not silently update legally important terms without the appropriate notice or acknowledgement mechanism.
+
+## 5.15 Liability and Applicable Law
+
+Use clear and balanced language.
+
+Do not invent a company, registered entity, address or governing jurisdiction.
+
+Determine the actual responsible operator and applicable law before publishing final enforceable wording.
+
+Do not include blanket clauses that incorrectly claim to remove all responsibilities under applicable law.
+
+Require appropriate legal review before production release.
+
+---
+
+# 6. PRIVACY POLICY — COMPLETE CONTENT
+
+Create a separate document.
+
+Suggested title:
+
+**Privacy Policy**
+
+It must explain exactly what information the platform handles, why it is handled, where it is stored, who can access it and what controls users have.
+
+Use clear, honest language.
+
+Do not claim the platform collects no personal data, because it uses accounts, sessions, uploads and activity records.
+
+## 6.1 Privacy Introduction
+
+Explain:
+
+- This is a private invitation-only platform.
+- No public registration is available.
+- No first-party advertising is intended.
+- Personal information is handled to operate, protect and maintain the platform.
+- User watch history and individual analytics are private by default.
+
+## 6.2 Information We Collect
+
+List only information actually collected by the implemented application.
+
+Possible categories:
+
+### Account Information
+
+- Firebase user ID.
+- Email address where used.
+- Display name.
+- Username.
+- Profile image.
+- Bio.
+- Account status.
+- Account creation date.
+
+### Invitation Information
+
+- Invitation verification hash.
+- Expiry.
+- Redemption status.
+- Issuing administrator.
+- Redemption record.
+
+Do not expose raw invitation secrets.
+
+### User Content
+
+- External video URLs.
+- Video titles.
+- Descriptions.
+- Categories.
+- Hashtags.
+- Uploaded file metadata.
+- Custom thumbnails.
+- Storage references.
+- Publishing status.
+
+### Watching Activity
+
+- Video playback sessions.
+- Playback progress.
+- Watch-history records.
+- Qualified views.
+- Saves.
+- Likes.
+- Collection activity.
+- Search history.
+- Personal statistics.
+
+### Technical and Security Information
+
+Only list information actually collected, such as:
+
+- Device/browser information.
+- Request timestamps.
+- IP information if logged.
+- Security events.
+- Error logs.
+- Session information.
+
+Do not claim that the application collects GPS location, contacts, camera access, microphone recordings or unnecessary device information if those features are not implemented.
+
+## 6.3 How Information Is Used
+
+Explain purposes such as:
+
+- Account creation.
+- Authentication.
+- Access control.
+- Invitation management.
+- Video sharing.
+- Video processing.
+- Playback.
+- Watch history.
+- Personal statistics.
+- Search.
+- Recommendations.
+- Security.
+- Abuse prevention.
+- Technical troubleshooting.
+- Account recovery.
+- Moderation.
+
+Connect every described purpose to an actual feature.
+
+Do not add speculative marketing or advertising purposes.
+
+## 6.4 Google Infrastructure and Third-Party Processing
+
+The current proposed Google infrastructure may include:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Google Cloud Storage.
+- Google Cloud Transcoder API.
+- Google Cloud Pub/Sub.
+- Google Cloud Run.
+- Google Cloud Secret Manager.
+- Google Cloud Monitoring and Logging.
+
+Only list services that are actually configured and used.
+
+Explain the actual role of each relevant service.
+
+Do not claim all data remains within India unless the deployed service regions and applicable configurations have been verified.
+
+If third-party providers process data, explain this accurately.
+
+Do not claim that Google or other providers have no access whatsoever to data they process under their respective service arrangements.
+
+Do not claim that data is sold or shared for advertising when the platform has no such implemented business purpose.
+
+## 6.5 Third-Party Video Sources
+
+Explain that:
+
+- A user may share external video URLs.
+- External websites may receive visits when the original source is opened.
+- Embedded players may load third-party resources.
+- Third-party providers may use their own cookies or tracking mechanisms.
+- Their privacy policies apply to their own services.
+- The platform cannot control their independent data practices.
+
+Do not promise zero third-party tracking while external video players are supported.
+
+## 6.6 Watch History and Personal Analytics
+
+Explicitly explain:
+
+- What playback information is tracked.
+- How qualified views are calculated.
+- Which sources expose verifiable playback events.
+- Why external sources may have limited tracking.
+- How progress is saved.
+- How long history is retained.
+- How users may clear or manage their history.
+
+Private watch history must never be described as publicly visible.
+
+## 6.7 Cookies and Sessions
+
+Explain the use of authentication cookies and necessary technical storage.
+
+Identify:
+
+- Authentication sessions.
+- Security tokens or session references where applicable.
+- Preferences.
+- Necessary application storage.
+
+Do not claim the platform uses no cookies if Firebase or the application actually uses cookies.
+
+Do not introduce advertising cookies.
+
+## 6.8 Data Retention
+
+Create an actual retention schedule.
+
+Include:
+
+- Account data.
+- User-created posts.
+- Uploaded media.
+- Watch history.
+- Playback events.
+- Security logs.
+- Invitation records.
+- Administrative audit records.
+- Backup copies.
+
+Retention periods must match real application cleanup jobs and configured cloud-service retention.
+
+Do not invent arbitrary periods.
+
+If exact periods have not been configured, mark this as a production requirement.
+
+## 6.9 Data Security
+
+Describe measures actually implemented:
+
+- Authentication.
+- Authorization.
+- Restricted access.
+- Private media storage.
+- Secure sessions.
+- Rate limiting.
+- Validation.
+- Protected API credentials.
+- Administrative audit logs.
+- Data deletion procedures.
+
+Do not claim encryption or security controls unless they are genuinely supported and configured.
+
+Do not make absolute claims such as unbreakable security or complete protection against all attacks.
+
+## 6.10 User Privacy Controls and Rights
+
+Explain the available procedures for:
+
+- Accessing personal information.
+- Correcting account information.
+- Updating profile information.
+- Clearing watch history.
+- Requesting account deletion.
+- Requesting appropriate removal of personal data.
+- Raising a privacy complaint.
+- Contacting the responsible platform operator.
+
+Any legal rights and response deadlines must be checked against the laws applicable on the actual effective date.
+
+Do not invent statutory deadlines.
+
+## 6.11 Minors and Age-Appropriate Privacy
+
+The platform is intended for a private group.
+
+Do not automatically describe all users as adults.
+
+Determine minimum-age and guardian-consent requirements based on the applicable law and actual intended participants.
+
+If minors are intended to use the platform:
+
+- Apply appropriate age-related privacy safeguards.
+- Do not collect unnecessary age information.
+- Do not falsely claim parental or guardian consent has been obtained.
+- Provide the legally required consent and safety process where applicable.
+- Do not allow sexual exploitation, explicit material or harmful conduct.
+
+Require responsible adult and legal review before deployment to other people if the requirements are uncertain.
+
+## 6.12 Privacy Contact and Complaints
+
+Provide a clear privacy-request and complaint process.
+
+Use a configurable official contact address.
+
+Important:
+
+Do not automatically publish the Owner Administrator's login email as a public privacy contact.
+
+Use a designated privacy/support contact only after the owner has configured and approved it.
+
+Do not invent an email address or physical address.
+
+## 6.13 Privacy Policy Changes
+
+Include:
+
+- Policy version.
+- Effective date.
+- Last updated date.
+- Notice of material changes.
+- Updated acknowledgement when appropriate.
+
+---
+
+# 7. INDIA LEGAL RESEARCH AND ACCURACY
+
+The platform is being developed in India.
+
+Before preparing the final Terms and Privacy documents, verify the relevant current legal requirements.
+
+Use official and primary legal sources wherever possible.
+
+### Research References
+
+1. Digital Personal Data Protection Act, 2023.
+2. Digital Personal Data Protection Rules, 2025.
+3. Official commencement notifications.
+4. Applicable amendments and subsequent government notifications.
+5. Information Technology Act and other applicable laws where relevant.
+6. Copyright Act, 1957 and applicable amendments.
+
+Official starting points:
+
+- MeitY Gazette — DPDP Rules, 2025:
+  https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+
+- Government of India — DPDP Rules backgrounder:
+  https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&lang=1&reg=3
+
+- IP India Copyright FAQ:
+  https://www.ipindia.gov.in/pages/copyright/learn/faqs
+
+- IP India Copyright Acts:
+  https://www.ipindia.gov.in/copyright-acts
+
+### Legal Accuracy Requirements
+
+- Verify the exact provisions currently in force.
+- Check the staged commencement of the DPDP Act and Rules.
+- Check subsequent amendments, notifications and corrigenda.
+- Verify applicability to the actual platform operator and intended use.
+- Do not assume every provision commenced on the date the Rules were published.
+- Do not describe a proposed safeguard as an existing legal obligation unless verified.
+- Do not claim full DPDP compliance merely because a Privacy Policy exists.
+
+The Gazette specifies phased commencement for the DPDP Rules. Check the relevant commencement dates rather than treating the entire ruleset as simultaneously effective.
+
+Use current official sources at the time of deployment.
+
+Clearly separate:
+
+- Legal requirements.
+- Product privacy commitments.
+- Recommended safeguards.
+- Features that are actually implemented.
+
+The generated legal pages are a working draft and must receive appropriate legal review before being treated as final legal documents.
+
+---
+
+# 8. COPYRIGHT AND CONTENT POLICY PAGE
+
+Create a separate page:
+
+`/legal/copyright`
+
+This page should explain the platform's intellectual-property rules.
+
+### Original Platform Materials
+
+Include a clear statement that the platform's original code, original branding assets and original creative materials are protected by applicable intellectual-property laws to the extent they qualify for protection.
+
+### User Content
+
+Explain:
+
+- Users remain responsible for content they submit.
+- Uploading content does not transfer ownership to the platform.
+- External videos remain subject to their original owners' rights.
+- Unauthorized reproduction and distribution are prohibited.
+- Users must have appropriate permission for uploaded media.
+
+### Platform Content Restrictions
+
+Users must not:
+
+- Copy or distribute other members' uploaded files without authorization.
+- Re-upload protected content without permission.
+- Use the platform to facilitate infringement.
+- Remove or falsify ownership information.
+
+### Reporting Process
+
+Provide a simple copyright complaint mechanism through the application's report system.
+
+Do not invent a designated legal representative.
+
+---
+
+# 9. COPYRIGHT NOTICE IN EVERY FIRST-PARTY SOURCE FILE
+
+This is a mandatory project requirement.
+
+Add a clear copyright and private-project notice at the top of every first-party source-code file created or maintained by the project.
+
+Use this neutral copyright notice:
+
+`Copyright © 2026. All rights reserved.`
+
+Additional notice:
+
+`Private and proprietary project. Unauthorized copying, modification, distribution or public disclosure is not permitted without authorization.`
+
+Do not invent or insert an individual name or company name.
+
+Do not write a fictitious owner identity.
+
+Do not add a new brand name.
+
+### File-Type Appropriate Headers
+
+Use valid comment syntax for each file type.
+
+Examples:
+
+JavaScript / TypeScript:
+
+```ts
+/**
+ * Copyright © 2026. All rights reserved.
+ * Private and proprietary project.
+ */
+```
+
+CSS:
+
+```css
+/*
+ * Copyright © 2026. All rights reserved.
+ * Private and proprietary project.
+ */
+```
+
+HTML:
+
+```html
+<!--
+Copyright © 2026. All rights reserved.
+Private and proprietary project.
+-->
+```
+
+Python:
+
+```py
+# Copyright © 2026. All rights reserved.
+# Private and proprietary project.
+```
+
+SQL:
+
+```sql
+-- Copyright © 2026. All rights reserved.
+-- Private and proprietary project.
+```
+
+Shell scripts:
+
+```bash
+# Copyright © 2026. All rights reserved.
+# Private and proprietary project.
+```
+
+JSON files do not support comments.
+
+Never insert invalid comment syntax into JSON.
+
+For formats that do not support comments, maintain ownership and notice information in the relevant project metadata or a separate notice document.
+
+For Markdown files, use valid Markdown or HTML comment syntax where appropriate.
+
+Preserve shebang lines as the first line of executable scripts.
+
+### Files That Must Not Be Modified
+
+Do not inject copyright headers into:
+
+- `node_modules`.
+- Third-party packages.
+- Vendor code.
+- Generated bundles.
+- Minified third-party scripts.
+- Binary image files.
+- Fonts belonging to third parties.
+- Package lockfiles.
+- Automatically generated build output.
+
+Do not alter third-party licence notices.
+
+### Repository Copyright Files
+
+Create:
+
+- `COPYRIGHT_NOTICE.md`
+- `THIRD_PARTY_NOTICES.md`
+- `LICENSE`
+
+The project's LICENSE file should be a private proprietary notice, not an MIT, Apache or other open-source licence.
+
+Do not falsely claim ownership of third-party dependencies, fonts, icons or external assets.
+
+Include the licences and attribution requirements of installed third-party components where applicable.
+
+---
+
+# 10. SOURCE CODE AND PROJECT PRIVACY
+
+The project is private.
+
+Configure the source repository as private.
+
+Only authorized collaborators should have repository access.
+
+Implement:
+
+- Private GitHub repository.
+- Restricted collaborator permissions.
+- Protected production branches where appropriate.
+- No public source-code publishing.
+- No exposed environment files.
+- No exposed service credentials.
+- No public administrative configuration.
+- No unnecessary source-map publishing.
+- No unintended public media buckets.
+
+Do not use misleading security tricks such as disabling right-click and claiming that code cannot be copied.
+
+Browser-delivered frontend code can be inspected by visitors with technical access.
+
+Copyright notices provide an ownership warning, not a technical guarantee against copying.
+
+Keep sensitive business logic and secrets on the backend.
+
+Do not claim that the application prevents every possible screenshot, recording or copying method.
+
+---
+
+# 11. COPYRIGHT NOTICE IN THE APPLICATION
+
+Display a small, unobtrusive copyright notice in the legal pages and suitable application footer.
+
+Use:
+
+`© 2026. All rights reserved.`
+
+Do not append an invented person's name.
+
+Do not display a fictitious company or registered organization.
+
+Use the current configured project identity where appropriate without inventing a new name.
+
+The notice must remain visually subtle.
+
+It should not overpower the application interface.
+
+Keep the existing colours and typography.
+
+---
+
+# 12. LEGAL ACCEPTANCE AND VERSION MANAGEMENT
+
+Implement real legal-document version tracking.
+
+Create a suitable backend data structure.
+
+For example:
+
+```text
+legalDocuments/
+  terms/
+    current
+
+  privacy/
+    current
+
+legalAcceptances/
+  {acceptanceId}
+```
+
+Each acceptance record should contain:
+
+- User ID.
+- Document type.
+- Document version.
+- Acceptance timestamp.
+- Relevant acknowledgement status.
+
+Use server timestamps.
+
+Do not record unnecessary personal information.
+
+### User Onboarding
+
+After successful invitation validation and before completing normal account onboarding:
+
+- Present Terms of Service.
+- Present Privacy Policy.
+- Provide links that open in new tabs.
+- Require a clear, unchecked acknowledgement control where appropriate.
+- Record the correct document versions.
+- Store the acceptance against the authenticated user.
+
+Do not pre-check required acceptance boxes.
+
+Do not bundle optional unrelated consent into a mandatory agreement.
+
+Where law requires specific consent, use a separate, specific and informed mechanism.
+
+### Policy Updates
+
+When material legal documents change:
+
+1. Update the version.
+2. Update effective date.
+3. Preserve the previous document.
+4. Determine whether renewed acceptance is required.
+5. Notify affected users appropriately.
+6. Store new acknowledgements where applicable.
+
+Do not overwrite historical acceptance information.
+
+---
+
+# 13. IMPORTANT PRIVACY AND DATA-MINIMIZATION RULES
+
+The platform must only collect information necessary for its actual operation.
+
+### Do Not Collect Unnecessary Information
+
+Do not add:
+
+- Location tracking.
+- Contact-list access.
+- Microphone access.
+- Camera access.
+- Unnecessary personal identifiers.
+- Advertising identifiers.
+- Unnecessary behavioral tracking.
+
+Do not introduce analytics trackers solely for marketing.
+
+Do not introduce third-party advertising scripts.
+
+If optional analytics or monitoring tools are implemented, document exactly what they collect and why.
+
+### Public Versus Private Information
+
+Public video cards must not expose the uploader's identity by default.
+
+Personal watch history must remain private.
+
+Personal statistics must remain private by default.
+
+Account information must never be included in public API responses unless explicitly approved.
+
+---
+
+# 14. NO UNAUTHORIZED CONTENT OR MISUSE
+
+The Terms and platform rules must clearly prohibit:
+
+- Illegal content.
+- Unauthorized copyrighted media.
+- Harassment.
+- Threats.
+- Impersonation.
+- Privacy violations.
+- Doxxing.
+- Malicious links.
+- Malware.
+- Spam.
+- Attempts to bypass invitations.
+- Abuse of media storage.
+- Manipulation of analytics.
+- Unauthorized distribution of private content.
+- Sexual exploitation or explicit sexual content.
+- Harmful or otherwise inappropriate content.
+
+Administrators must have an appropriate report-review and moderation process.
+
+The platform should remain suitable for a private group of friends.
+
+Do not promise that user-submitted content has been independently verified unless such verification actually occurs.
+
+---
+
+# 15. LEGAL PAGE LOADING AND ERROR STATES
+
+Ensure the legal pages load reliably.
+
+### Loading
+
+Show a stable document loading state if content is retrieved from the backend.
+
+### Content Not Found
+
+Display a clear legal-document unavailable state.
+
+### Version Error
+
+Do not display an incorrect or outdated policy as the latest version.
+
+### Offline
+
+If the current version is safely available locally, it may be displayed with an appropriate status. Otherwise show a retry option.
+
+### 404
+
+Provide a professional Not Found page with a way to return to the invitation screen.
+
+Do not expose protected application content.
+
+---
+
+# 16. LEGAL PAGE TESTING
+
+Test the following.
+
+### Route Access
+
+- Terms can open without a user session.
+- Privacy can open without a user session.
+- Copyright can open without a user session.
+- Private application routes remain protected.
+- Public legal pages do not expose private data.
+- Admin pages remain protected.
+
+### New Tabs
+
+- Terms links open in a new tab.
+- Privacy links open in a new tab.
+- Copyright links open in a new tab.
+- Safe `noopener noreferrer` behavior is present.
+- Original page remains open.
+
+### Policy Accuracy
+
+- Version displayed correctly.
+- Effective date correct.
+- Last updated date correct.
+- Contact information is real.
+- Google services listed only when actually used.
+- No fictional retention periods.
+- No false legal-compliance claims.
+- No invented company identity.
+- No contradictory privacy statements.
+
+### Legal Acceptance
+
+- Required acknowledgement is not pre-checked.
+- Correct document versions are recorded.
+- Duplicate acceptance records are handled.
+- Historical versions remain available.
+- Material policy updates trigger appropriate handling.
+
+### Copyright
+
+- First-party code headers are present.
+- Comment syntax is valid.
+- Third-party files are untouched.
+- JSON remains valid.
+- License is not accidentally open source.
+- Public copyright notice contains no invented name.
+
+---
+
+# 17. FINAL IMPLEMENTATION DOCUMENTATION
+
+Create:
+
+```text
+docs/
+  TERMS_OF_SERVICE.md
+  PRIVACY_POLICY.md
+  COPYRIGHT_AND_CONTENT_POLICY.md
+  COPYRIGHT_AND_LICENSE.md
+  LEGAL_CONFIGURATION.md
+  LEGAL_VERSIONING.md
+  DATA_RETENTION_POLICY.md
+  THIRD_PARTY_DATA_PROCESSORS.md
+  LEGAL_PAGE_TEST_REPORT.md
+```
+
+These documents must reflect the actual application.
+
+Also include a production configuration checklist for missing legal details.
+
+Do not leave fake placeholders in a production legal page.
+
+If necessary operator details, contact information, legal jurisdiction or retention decisions are missing, report them as deployment blockers rather than inventing answers.
+
+---
+
+# 18. FINAL ACCEPTANCE CHECKLIST
+
+- [ ] Terms of Service implemented.
+- [ ] Privacy Policy implemented.
+- [ ] Copyright and Content Policy implemented.
+- [ ] All legal pages use natural professional English.
+- [ ] Existing logo preserved.
+- [ ] Existing colour palette unchanged.
+- [ ] Approved font unchanged.
+- [ ] Approved icon library unchanged.
+- [ ] Terms opens in a new tab.
+- [ ] Privacy opens in a new tab.
+- [ ] Copyright opens in a new tab.
+- [ ] Legal links available on invitation screen.
+- [ ] Legal links available in Settings.
+- [ ] Private application routes remain protected.
+- [ ] User acknowledgement works.
+- [ ] Document version tracking works.
+- [ ] No invented personal or company name.
+- [ ] No fabricated contact information.
+- [ ] Privacy disclosures match actual data collection.
+- [ ] Google service disclosures match actual integrations.
+- [ ] Retention information matches real configuration.
+- [ ] Copyright headers added to first-party source files.
+- [ ] Third-party licence notices preserved.
+- [ ] Private repository configuration checked.
+- [ ] No unsupported legal-compliance claims.
+- [ ] Legal pages tested on mobile and desktop.
+
+---
+
+# 19. FINAL EXECUTION INSTRUCTIONS
+
+Do not rebuild the application.
+
+Do not replace existing pages.
+
+Do not change existing navigation beyond adding the required legal links.
+
+Do not modify the approved logo, colours, font or icon system.
+
+Do not break the invitation-only access model.
+
+Do not make any private video, profile, user or administrative information publicly accessible.
+
+Do not introduce comments, direct messages, advertisements or unrelated social features.
+
+Do not invent legal facts, operator identity, contact information or retention periods.
+
+Do not claim a legal document is final or legally approved without appropriate review.
+
+Do not copy third-party proprietary legal templates.
+
+Use plain, specific, natural English.
+
+Review the actual code and services before describing them in the policies.
+
+Implement the legal pages, versioning, links, copyright notices, acceptance workflow and tests.
+
+### Required Final Report
+
+Provide:
+
+1. Terms of Service status.
+2. Privacy Policy status.
+3. Copyright Policy status.
+4. New-tab link verification.
+5. Invite-only access verification.
+6. Legal acceptance implementation status.
+7. Copyright source-file audit.
+8. Third-party licence audit.
+9. Privacy data-collection audit.
+10. Legal research references.
+11. Missing owner configuration details.
+12. Outstanding legal-review requirements.
+13. Mobile and desktop testing.
+14. Known limitations.
+
+**FINAL OBJECTIVE**
+
+Add genuine, clear, professionally prepared Terms of Service, Privacy Policy and Copyright documentation to this existing private project.
+
+Protect the privacy of invited users.
+
+Keep the platform restricted to authorized members.
+
+Protect original project code and assets through appropriate ownership notices, private repository permissions and secure engineering practices.
+
+Do not misrepresent legal protection, user privacy or technical security.
+
+Preserve the entire approved product and its existing functionality.

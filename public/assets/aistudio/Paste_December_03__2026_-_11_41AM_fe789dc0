@@ -1,0 +1,1415 @@
+# PROMPT 5 — COMPLETE TESTING, SECURITY AUDIT, PERFORMANCE OPTIMIZATION, BUG FIXING & PRODUCTION READINESS
+
+## 1. Your Role
+
+Act as a senior QA engineer, application security engineer, performance engineer, DevOps engineer and production-readiness specialist.
+
+Your responsibility is to thoroughly test, verify, secure, optimize and prepare the complete Video Discovery Platform for real-world use.
+
+This is the final quality assurance and production-readiness phase.
+
+Do not merely inspect the interface and report that everything looks good.
+
+Test actual application functionality, frontend-backend communication, database operations, user permissions, media uploads, video processing, watch analytics, security and deployment.
+
+Find real problems, fix them, retest them and provide honest implementation results.
+
+The platform must not be declared production-ready while critical functionality is broken, security checks are failing or important integrations are only simulated.
+
+---
+
+# 2. PROJECT REQUIREMENTS THAT MUST REMAIN LOCKED
+
+Before starting testing, verify that the existing approved requirements are preserved.
+
+### Brand Identity
+
+- Use the exact logo supplied by me.
+- Do not replace or redesign the logo.
+- Preserve the existing charcoal and orange colour palette.
+- Keep Geist Sans as the approved primary font.
+- Keep Lucide as the icon library.
+- Preserve the previously approved animation direction.
+- Do not introduce a new design system.
+
+### Approved Colours
+
+| Purpose | HEX |
+|---|---|
+| Main Background | #0D0F12 |
+| Card Background | #15191F |
+| Elevated Surface | #1D232B |
+| Border | #2B323C |
+| Primary Text | #F5F5F2 |
+| Secondary Text | #A0A7B1 |
+| Primary Accent | #F07845 |
+| Accent Hover | #DC6336 |
+| Success | #55B88A |
+| Warning | #E8B65A |
+| Error | #E16A6A |
+
+### Architecture
+
+- One monorepo.
+- Separate Next.js frontend.
+- Separate Fastify backend.
+- Shared packages.
+- Neon PostgreSQL.
+- Drizzle ORM.
+- pnpm workspaces.
+- Turborepo.
+- Cloudflare Stream for uploaded videos.
+- Cloudflare R2 for images.
+- Real REST APIs.
+- Actual database persistence.
+
+Do not replace the approved architecture without a clearly justified technical reason.
+
+---
+
+# 3. ADMINISTRATOR ACCOUNT CONFIGURATION
+
+This is an important approved project requirement.
+
+## 3.1 Initial Owner Administrator
+
+The initial Owner Administrator email is:
+
+`zutucy@gmail.com`
+
+Configure this account through a secure bootstrap process.
+
+The administrator password must be entered through a secure setup process and stored only as an Argon2id password hash.
+
+Never hardcode the password in:
+
+- Source code.
+- Frontend configuration.
+- GitHub repository.
+- Database seed files.
+- Documentation.
+- Deployment scripts.
+
+Never log plaintext passwords.
+
+Do not retrieve or display an existing administrator's password.
+
+## 3.2 Additional Administrator Management
+
+The Owner Administrator must have an Admin Management section inside Admin Settings.
+
+The Owner can create one additional administrator by providing:
+
+- Admin email address.
+- Temporary password.
+- Confirm password.
+
+### Creation Workflow
+
+1. Open Admin Settings.
+2. Open Admin Management.
+3. Click Add Administrator.
+4. Enter the new administrator's email.
+5. Enter a temporary password.
+6. Confirm the password.
+7. Validate the account details.
+8. Create the admin account securely.
+9. Store the password as an Argon2id hash.
+10. Record the action in the audit log.
+
+The newly created administrator can then use the separate Admin Login screen.
+
+On the first successful login, require the new administrator to change the temporary password.
+
+### Administrator Limits
+
+- Maximum two active administrators.
+- Initial account: Owner Administrator.
+- Additional account: Administrator.
+- Only the Owner Administrator can create, revoke or modify the additional administrator account.
+- The Owner cannot accidentally remove or disable their own account through normal administration.
+- The secondary Administrator cannot promote normal users to administrators.
+- The secondary Administrator cannot create another administrator.
+- All administrator management actions require fresh authorization and audit logging.
+
+### Administrator Permissions
+
+**Owner Administrator**
+
+- Manage the second administrator.
+- Manage invitations.
+- Manage users.
+- Manage content.
+- Manage categories.
+- Manage reports.
+- View audit logs.
+- Manage platform configuration.
+
+**Additional Administrator**
+
+- Manage invitations.
+- Manage members.
+- Moderate content.
+- Manage categories and reports.
+- View appropriate dashboard information.
+- Cannot create additional administrators.
+- Cannot change the Owner's identity or privileges.
+
+### Account Security
+
+- Separate admin login.
+- Secure sessions.
+- Password change.
+- Account suspension where appropriate.
+- Session revocation.
+- Login rate limiting.
+- Audit logs.
+- Optional MFA/passkey support.
+- No public admin registration.
+
+Do not silently create administrator accounts merely because an email address is entered in a normal user form.
+
+Administrator creation must be restricted to the authorized Owner.
+
+---
+
+# 4. COMPLETE FUNCTIONALITY AUDIT
+
+Inspect every implemented page and feature.
+
+The following list is the minimum testing scope.
+
+## Authentication
+
+- Admin login.
+- Admin logout.
+- Invitation validation.
+- Invitation expiration.
+- Invitation redemption.
+- Invitation reuse rejection.
+- User onboarding.
+- Existing user recovery.
+- Session persistence.
+- Session expiration.
+- Session revocation.
+- Administrator management.
+- Temporary password replacement.
+
+## User Application
+
+- Home.
+- Explore.
+- Trending.
+- Search.
+- Video Details.
+- Create Post.
+- Saved Videos.
+- Continue Watching.
+- Watch History.
+- Collections.
+- Profile.
+- Statistics.
+- Settings.
+- Notifications.
+
+## Administrator Application
+
+- Admin Dashboard.
+- Invitation Management.
+- Member Management.
+- Content Management.
+- Categories.
+- Reports.
+- Audit Logs.
+- Admin Settings.
+- Administrator Management.
+- System Health.
+
+Do not skip pages that have already been implemented.
+
+A page should not be considered functional merely because it renders successfully.
+
+---
+
+# 5. AUTHENTICATION AND AUTHORIZATION TESTING
+
+Test all account and permission flows.
+
+### Required Tests
+
+1. Correct Owner credentials.
+2. Incorrect password.
+3. Invalid email.
+4. Missing credentials.
+5. Expired session.
+6. Revoked session.
+7. Suspended user login.
+8. Unauthorized admin route.
+9. Normal user attempting admin access.
+10. Secondary admin attempting Owner-only actions.
+11. Duplicate admin email.
+12. Invalid administrator creation.
+13. Temporary password login.
+14. Forced password change.
+15. Administrator revocation.
+16. Attempted unauthorized role escalation.
+
+### Invitation Tests
+
+- Seven-digit valid code.
+- Fewer than seven digits.
+- More than seven digits.
+- Alphabetic input.
+- Expired code.
+- Reused code.
+- Revoked code.
+- Repeated incorrect attempts.
+- Simultaneous redemption.
+- Interrupted onboarding.
+- Recovery code for an existing profile.
+
+### Expected Results
+
+- One invitation must not be redeemed twice.
+- Two simultaneous redemption requests must not both succeed.
+- Unauthorized users must not reach protected APIs.
+- Account ownership must remain correct.
+- Administrator privileges must not be changeable by ordinary users.
+- Sessions must be revocable.
+
+Test these rules against the real backend and database.
+
+---
+
+# 6. DATABASE AND DATA-INTEGRITY TESTING
+
+Test Neon PostgreSQL and every important database relationship.
+
+### Verify
+
+- Database connection.
+- Pooled connection.
+- Migration execution.
+- Migration history.
+- Required tables.
+- Foreign keys.
+- Unique constraints.
+- Database indexes.
+- Transaction behavior.
+- Connection failures.
+- Application restart recovery.
+- Consistent timestamps.
+- Data ownership.
+- Deletion behavior.
+
+### Important Concurrency Tests
+
+Test simultaneous operations for:
+
+- Invitation redemption.
+- Video publication.
+- Duplicate likes.
+- Duplicate saves.
+- Qualified view creation.
+- Upload finalization.
+- Webhook processing.
+- Scheduled analytics jobs.
+
+### Required Data Integrity Rules
+
+- Duplicate likes must not be created.
+- Duplicate saved-video records must not be created.
+- Invalid media references must be rejected.
+- Users must not edit another user's post.
+- Collections must not lose unrelated videos when deleted.
+- Statistics must not be counted twice.
+- Duplicate webhook events must not duplicate processing.
+- Failed transactions must not leave partially completed state.
+
+Use real transactions, constraints and idempotency mechanisms.
+
+Do not depend solely on frontend checks.
+
+---
+
+# 7. VIDEO URL AND PROVIDER TESTING
+
+Test every actually implemented provider adapter.
+
+Potential supported providers include:
+
+- YouTube.
+- Vimeo.
+- TikTok.
+- Instagram.
+- Facebook.
+- Authorized direct media URLs.
+- Other explicitly supported providers.
+
+Do not claim a provider is fully supported unless the actual integration works.
+
+### Test Cases
+
+- Valid public URL.
+- Invalid URL.
+- Incorrect video ID.
+- Private video.
+- Deleted video.
+- Embedding disabled.
+- Metadata unavailable.
+- Thumbnail unavailable.
+- Duration unavailable.
+- Provider API failure.
+- Quota limitation.
+- Unsupported domain.
+- Duplicate external URL.
+- Redirect to a different domain.
+
+### Expected Behaviour
+
+- Supported sources use their approved playback integrations.
+- Unsupported sources show the external-opening confirmation.
+- Missing metadata can be manually entered where appropriate.
+- Unavailable sources display a clear status.
+- Unsupported providers do not produce fabricated playback statistics.
+- No arbitrary website scraping or restriction bypass.
+
+Verify the actual player events exposed by each provider.
+
+---
+
+# 8. MEDIA UPLOAD TESTING
+
+Device uploads are an essential platform feature.
+
+Test from:
+
+- Windows desktop.
+- Laptop browsers.
+- Android browsers.
+- iOS browsers where supported.
+- Tablet browsers.
+
+### Video Upload Tests
+
+- Valid MP4.
+- Valid WebM.
+- MOV where supported.
+- Invalid extension.
+- Incorrect MIME type.
+- Oversized file.
+- Corrupted file.
+- Zero-byte file.
+- Upload cancellation.
+- Network interruption.
+- Resumable upload.
+- Retry.
+- Processing failure.
+- Webhook delivery.
+- Delayed webhook.
+- Duplicate webhook.
+- User closes browser during upload.
+- User returns after interruption.
+- User tries to publish before processing is complete.
+
+### Image Upload Tests
+
+- JPEG.
+- PNG.
+- WebP.
+- Unsupported image type.
+- Corrupted image.
+- Wrong extension.
+- Oversized image.
+- Extremely large image dimensions.
+- Image with unwanted EXIF metadata.
+- Portrait thumbnail.
+- Landscape thumbnail.
+- Small thumbnail.
+- Custom logo asset.
+
+### Expected Results
+
+- No fake upload success.
+- Progress comes from genuine upload information.
+- Invalid files are rejected.
+- Failed uploads display meaningful errors.
+- Processing completion comes from verified provider status.
+- Upload ownership is correctly maintained.
+- Users cannot overwrite other users' media.
+- Abandoned uploads are cleaned up safely.
+
+---
+
+# 9. VIDEO AND IMAGE QUALITY TESTING
+
+This project must preserve media quality.
+
+Do not sacrifice image quality merely to make cards appear uniform.
+
+### Video Requirements
+
+- Preserve source aspect ratio.
+- Preserve supported frame-rate characteristics.
+- Avoid forced stretching.
+- Avoid accidental cropping.
+- Avoid artificial blur.
+- Do not upscale beyond original quality.
+- Check audio/video synchronization.
+- Verify available playback qualities.
+- Check full-screen playback.
+- Check responsive playback.
+- Check playback after refresh.
+- Check resume behaviour.
+
+### Image Requirements
+
+- Preserve original aspect ratio.
+- No forced stretching.
+- No unnecessary crop.
+- No artificial blur.
+- No fake sharpening.
+- No artificial resolution upscaling.
+- Remove unnecessary privacy-related image metadata.
+- Verify all generated image variants.
+- Check actual file formats and sizes.
+- Verify image rendering at every breakpoint.
+
+### Card Presentation
+
+Standard landscape card presentation should use a consistent 16:9 frame.
+
+However, portrait and differently proportioned media must retain their original proportions.
+
+Use complete-image presentation where required.
+
+Do not automatically use cover cropping for every image.
+
+Do not use blurred backgrounds to fill unused space.
+
+Use the approved dark neutral surface.
+
+Test every video-card variation:
+
+- Standard.
+- Continue Watching.
+- Saved.
+- History.
+- Admin.
+
+---
+
+# 10. WATCH-TIME AND QUALIFIED-VIEW TESTING
+
+This is a critical correctness requirement.
+
+The approved qualified-view rule is 15% of the unique video timeline actually watched.
+
+### Example Tests
+
+| Video Duration | Required Coverage |
+|---|---:|
+| 30 seconds | 4.5 seconds |
+| 60 seconds | 9 seconds |
+| 100 seconds | 15 seconds |
+| 200 seconds | 30 seconds |
+| 600 seconds | 90 seconds |
+
+### Scenarios
+
+1. User watches less than 15%.
+2. User reaches 15% through real playback.
+3. User pauses.
+4. User resumes.
+5. User seeks forward.
+6. User rewinds.
+7. User repeats a segment.
+8. User closes the browser.
+9. User reloads the page.
+10. User opens the same video on another device.
+11. Provider stops reporting playback events.
+12. Hidden tab continues playback.
+13. Duplicate heartbeat arrives.
+14. Duplicate qualification event arrives.
+15. Video duration is unavailable.
+
+### Expected Results
+
+- Seeking alone must not generate a qualified view.
+- Paused time must not count.
+- Background time must not count as verified active watching.
+- Overlapping watched segments must not inflate unique timeline coverage.
+- Duplicate requests must not create duplicate qualified views.
+- Same user/video qualified views must respect the existing 24-hour deduplication window.
+- Repeat genuine viewing can still contribute to watch-time statistics.
+- Unsupported external playback must not generate fake watch time.
+
+Test the calculation on the actual backend.
+
+Do not merely test frontend percentages.
+
+---
+
+# 11. PLATFORM ACTIVE-TIME TESTING
+
+Verify the distinction between platform active time and actual video watch time.
+
+### Test Cases
+
+- Active visible tab.
+- Inactive browser tab.
+- Minimized browser.
+- Idle user.
+- Keyboard interaction.
+- Mouse interaction.
+- Video playing.
+- Video paused.
+- Browser refresh.
+- Network interruption.
+- Multiple sessions.
+- User timezone change.
+
+### Initial Idle Rule
+
+The approved starting idle threshold is 60 seconds.
+
+Make it configurable.
+
+The system must not count an indefinitely open browser tab as genuine active usage.
+
+### Statistics Checks
+
+- Today.
+- Yesterday.
+- This Week.
+- This Month.
+- This Year.
+- Lifetime.
+
+Verify daily, weekly, monthly and yearly aggregation.
+
+Test timezone and month-boundary calculations.
+
+Check that month-end records are generated once.
+
+### Personal Record Testing
+
+Verify:
+
+- New personal record.
+- No new record.
+- Equal previous record.
+- Duplicate processing.
+- Multiple devices.
+- Dismissed celebration.
+- Disabled celebrations.
+- Repeated application visits.
+
+Never display a personal record popup repeatedly for the same record.
+
+---
+
+# 12. SEARCH, DISCOVERY AND RECOMMENDATION TESTING
+
+### Search
+
+Verify:
+
+- Exact-title search.
+- Partial-title search.
+- Description search.
+- Hashtag search.
+- Category search.
+- Date filter.
+- Source filter.
+- Sorting.
+- Pagination.
+- Empty results.
+- Invalid query.
+- Special characters.
+
+### Home
+
+Verify:
+
+- Real database content.
+- Correct pagination.
+- Recommendations.
+- Recently added content.
+- Continue Watching integration.
+- Duplicate prevention.
+
+### Explore
+
+Verify every sorting and filtering combination.
+
+### Trending
+
+Verify:
+
+- Daily ranking.
+- Weekly ranking.
+- Monthly ranking.
+- Unique viewers.
+- Qualified views.
+- Recent growth.
+- Watch completion.
+- Likes and saves.
+- Freshness.
+- Duplicate event handling.
+
+Trending results must be explainable using real stored statistics.
+
+Do not create fake ranking data.
+
+### Recommendations
+
+Test:
+
+- New user fallback.
+- Existing user interests.
+- Recently watched categories.
+- Saved-video interests.
+- Dismissed suggestions.
+- Reset interests.
+- Repeated recommendations.
+
+---
+
+# 13. USER PRIVACY AND CONTENT PERMISSION TESTING
+
+Test data access as different users and roles.
+
+### User A
+
+- Can view permitted platform content.
+- Can edit personal profile.
+- Can edit own posts.
+- Can delete own posts.
+- Can access own statistics.
+- Can access own watch history.
+- Can manage own saved content.
+
+### User B
+
+- Cannot edit User A's posts.
+- Cannot delete User A's posts.
+- Cannot view User A's private history.
+- Cannot view User A's private statistics.
+- Cannot change User A's permissions.
+- Cannot access unauthorized media.
+
+### Administrators
+
+- Can perform authorized moderation.
+- Cannot retrieve plaintext passwords.
+- Cannot expose raw invitation codes.
+- Must have administrative actions audited.
+- Must follow the Owner/Administrator permission hierarchy.
+
+Test the underlying APIs, not just visible buttons.
+
+---
+
+# 14. SECURITY AUDIT
+
+Perform a security review across the full application.
+
+## 14.1 Authentication Security
+
+Check:
+
+- Password hashing.
+- Cookie configuration.
+- Session expiry.
+- Session revocation.
+- Login rate limits.
+- CSRF protection.
+- Authentication bypass attempts.
+- Role escalation.
+- Weak-password rejection.
+- Temporary password replacement.
+- Admin account creation.
+- Admin account suspension.
+
+## 14.2 Authorization
+
+Check:
+
+- Broken access control.
+- Insecure direct object references.
+- User ownership checks.
+- Admin permission checks.
+- Private resource access.
+- API authorization.
+- Media ownership.
+
+## 14.3 URL Security
+
+Check:
+
+- Unsafe URL schemes.
+- SSRF attempts.
+- Private IP addresses.
+- Localhost access.
+- Redirect validation.
+- DNS rebinding considerations.
+- Arbitrary metadata-fetch requests.
+- Provider domain restrictions.
+
+Use official provider integrations and strict network restrictions.
+
+## 14.4 File Upload Security
+
+Check:
+
+- MIME spoofing.
+- Extension spoofing.
+- Invalid file signatures.
+- Malformed image files.
+- Oversized uploads.
+- Unauthorized object access.
+- Presigned URL exposure.
+- Storage object replacement.
+- Processing resource limits.
+- Orphan file handling.
+
+## 14.5 API Security
+
+Check:
+
+- SQL injection.
+- Cross-site scripting.
+- CSRF.
+- Excessive request sizes.
+- Missing input validation.
+- Insecure error responses.
+- Rate-limit bypass.
+- Unauthorized administrative APIs.
+- Sensitive response data.
+- Insecure CORS configuration.
+
+## 14.6 Dependency Security
+
+- Audit direct and transitive dependencies.
+- Check known vulnerabilities.
+- Check abandoned packages.
+- Remove unnecessary dependencies.
+- Use compatible patched versions.
+- Verify package lock integrity.
+
+Do not blindly upgrade everything in production without compatibility checks.
+
+## 14.7 Secret Management
+
+Never commit:
+
+- Database passwords.
+- Admin passwords.
+- Session secrets.
+- Cloudflare API tokens.
+- R2 credentials.
+- Webhook signing secrets.
+- Private upload authorization.
+- Production keys.
+
+Search the repository for accidentally exposed secrets.
+
+If a secret is found in Git history, treat it as compromised and rotate it.
+
+Removing it from the latest file is not sufficient.
+
+---
+
+# 15. PERFORMANCE TESTING AND OPTIMIZATION
+
+Optimize the application based on real bottlenecks.
+
+Do not randomly add caching or infrastructure without measuring the impact.
+
+## 15.1 Frontend
+
+Test:
+
+- Initial page load.
+- Navigation.
+- Home feed loading.
+- Video card rendering.
+- Search interaction.
+- Player initialization.
+- Upload interface.
+- Responsive layout.
+- JavaScript bundle size.
+
+Optimize:
+
+- Server Components where appropriate.
+- Client component boundaries.
+- Image loading.
+- Thumbnail sizes.
+- Lazy-loaded players.
+- Dynamic imports.
+- Component re-rendering.
+- API cache behavior.
+
+Do not turn the entire application into one large client component.
+
+## 15.2 Backend
+
+Test:
+
+- API response latency.
+- Authentication middleware.
+- Database queries.
+- Search queries.
+- Trending queries.
+- Upload-intent creation.
+- Playback-event processing.
+- Statistics endpoints.
+
+Optimize:
+
+- Database indexes.
+- Cursor pagination.
+- Query execution plans.
+- Connection pooling.
+- Efficient joins.
+- Request validation.
+- Response serialization.
+- Background processing.
+
+Do not create unnecessary database queries.
+
+## 15.3 Database
+
+Measure:
+
+- Slow queries.
+- Full-table scans.
+- Missing indexes.
+- Connection utilization.
+- Transaction duration.
+- Lock contention.
+- Data aggregation performance.
+
+Use PostgreSQL query analysis where appropriate.
+
+Do not store large video or image binaries in PostgreSQL.
+
+## 15.4 Media
+
+Test:
+
+- Thumbnail load times.
+- Video processing completion.
+- Adaptive playback.
+- Upload interruption.
+- Upload resumption.
+- Image variants.
+- Video seeking.
+- Player errors.
+
+Use direct-to-provider uploads.
+
+Do not route large media files through the application backend unless there is a specific and justified requirement.
+
+## 15.5 Performance Budgets
+
+Use these as initial engineering targets, not guaranteed results:
+
+| Metric | Target |
+|---|---|
+| Normal API response | Under 300ms p95 for lightweight cached/read operations |
+| Database query | Target under 100ms for common indexed queries |
+| Search response | Under 500ms p95 for ordinary searches |
+| Initial page experience | Good Core Web Vitals |
+| Image layout | No unexpected layout shifts |
+| Navigation | Responsive and non-blocking |
+| Upload progress | Real progress reporting |
+| Media processing | Provider-dependent, with accurate status |
+
+Measure the actual deployed system.
+
+Do not fake test results or report targets as achieved measurements.
+
+---
+
+# 16. LOAD AND STRESS TESTING
+
+Test the expected small-group environment first.
+
+Use realistic workload scenarios.
+
+### Test Profiles
+
+- Normal daily usage.
+- Multiple users browsing simultaneously.
+- Several video uploads.
+- Concurrent video playback.
+- Search during uploads.
+- Simultaneous invitation requests.
+- Multiple analytics requests.
+- Multiple background jobs.
+
+Measure:
+
+- Requests per second.
+- Response latency.
+- Error rate.
+- Memory.
+- CPU.
+- Database connections.
+- Database locks.
+- Background job failures.
+
+Do not launch unnecessarily large stress tests against production.
+
+Use a separate staging environment.
+
+Set clear resource limits.
+
+Document any provider rate limits and account restrictions.
+
+---
+
+# 17. IMAGE AND RESPONSIVE UI QUALITY TESTING
+
+Test the interface at:
+
+- 360px mobile width.
+- 390px mobile width.
+- 430px mobile width.
+- 768px tablet width.
+- 1024px tablet/laptop width.
+- 1280px desktop width.
+- 1440px desktop width.
+- 1920px large screen width.
+
+Check:
+
+- Navigation overflow.
+- Text clipping.
+- Card dimensions.
+- Image proportions.
+- Thumbnail cropping.
+- Button alignment.
+- Modal size.
+- Form layout.
+- Player responsiveness.
+- Upload progress visibility.
+- Table responsiveness.
+- Sidebar behavior.
+- Bottom navigation.
+
+Verify that the exact supplied logo remains undistorted.
+
+Check every important page, not only Home.
+
+---
+
+# 18. ACCESSIBILITY TESTING
+
+Verify:
+
+- Keyboard navigation.
+- Focus indicators.
+- Semantic HTML.
+- Accessible button labels.
+- Screen-reader-friendly forms.
+- Accessible modal behavior.
+- Correct contrast.
+- Reduced motion.
+- Accessible loading messages.
+- Form error announcements.
+- Touch-target usability.
+- Player keyboard interaction where supported.
+
+Use automated accessibility tools and manual review.
+
+Do not claim full accessibility compliance from a single automated scan.
+
+---
+
+# 19. AUTOMATED TESTING REQUIREMENTS
+
+Create a complete test suite.
+
+## Unit Tests
+
+Test:
+
+- Invitation validation.
+- Expiry calculations.
+- Role permissions.
+- Video URL parsing.
+- Metadata normalization.
+- Qualified-view calculations.
+- Watched-segment calculations.
+- Deduplication.
+- Statistics aggregation.
+- Recommendation ranking.
+- File validation.
+- Image metadata handling.
+
+## Integration Tests
+
+Test:
+
+- Frontend API contracts.
+- Authentication.
+- Database transactions.
+- User permissions.
+- Video creation.
+- Media upload intents.
+- Media finalization.
+- Provider webhooks.
+- Playback tracking.
+- Saved records.
+- Collections.
+- Search.
+- Admin operations.
+
+## End-to-End Tests
+
+Test complete user journeys:
+
+1. Admin login.
+2. Admin creates invitation.
+3. User redeems invitation.
+4. User completes onboarding.
+5. User shares an external video.
+6. User uploads a video from their device.
+7. Video finishes processing.
+8. User publishes video.
+9. Another member discovers the video.
+10. Member watches supported video.
+11. Progress is saved.
+12. Continue Watching updates.
+13. Qualified view is generated correctly.
+14. User saves the video.
+15. User reviews watch history.
+16. User checks statistics.
+17. Administrator reviews a report.
+18. Owner creates a second administrator.
+19. Secondary administrator logs in.
+20. Owner revokes secondary administrator access.
+
+Use real application code and an isolated test database.
+
+Use controlled provider test integrations where external services cannot be accessed.
+
+Clearly distinguish provider mocks used in automated tests from real integrations verified in staging.
+
+---
+
+# 20. BUG DETECTION AND FIXING PROCESS
+
+When a bug is found:
+
+1. Reproduce the issue.
+2. Identify its root cause.
+3. Determine the affected module.
+4. Implement the smallest reliable correction.
+5. Add a regression test.
+6. Run related tests.
+7. Verify existing functionality.
+8. Document the result.
+
+Do not hide errors with empty catch blocks.
+
+Do not disable a feature merely to make tests pass.
+
+Do not change expected functionality to avoid fixing bugs.
+
+Do not introduce unrelated redesigns during technical bug fixing.
+
+Maintain existing user data.
+
+Use safe migrations.
+
+---
+
+# 21. DEPLOYMENT AND PRODUCTION READINESS
+
+Prepare separate environments:
+
+- Local development.
+- Automated testing.
+- Staging.
+- Production.
+
+### Frontend
+
+Deploy the Next.js application to the approved hosting provider.
+
+### Backend
+
+Deploy Fastify as an independent Node.js service.
+
+### Database
+
+Use Neon PostgreSQL with separate environment-specific configuration.
+
+### Media
+
+Use Cloudflare Stream and R2 with production credentials.
+
+### Domain
+
+Configure:
+
+- Main application domain.
+- API subdomain.
+- HTTPS.
+- DNS.
+- Correct CORS origins.
+
+### Deployment Checks
+
+- Environment validation.
+- Database migrations.
+- Admin bootstrap verification.
+- Health check.
+- Readiness check.
+- Storage connection verification.
+- Webhook endpoint verification.
+- Secure cookie verification.
+- Frontend/API connectivity.
+- Error monitoring.
+
+Do not expose internal health or configuration information publicly.
+
+---
+
+# 22. BACKUP AND RECOVERY
+
+Create a practical disaster recovery plan.
+
+It must cover:
+
+- Neon database backups.
+- Recovery procedure.
+- Migration recovery.
+- Media asset retention.
+- Orphaned asset cleanup.
+- Deleted post recovery policy.
+- Environment secret recovery.
+- Provider account access.
+- Application restoration.
+
+Document the actual backup capabilities of the selected services.
+
+Do not assume that provider backups cover every independent object-storage asset.
+
+Perform at least one controlled restore test before production launch.
+
+---
+
+# 23. FINAL QUALITY ACCEPTANCE CHECKLIST
+
+The project must pass these categories before production readiness is declared.
+
+### Product
+
+- [ ] Every approved page implemented.
+- [ ] Every essential interaction functional.
+- [ ] Navigation works.
+- [ ] Permissions match the approved roles.
+- [ ] No unnecessary features added.
+
+### Frontend and Backend
+
+- [ ] Both applications build.
+- [ ] API connection works.
+- [ ] Authentication works.
+- [ ] Database operations work.
+- [ ] Error handling works.
+- [ ] No fake production data.
+
+### Database
+
+- [ ] Migrations work.
+- [ ] Constraints verified.
+- [ ] Transactions verified.
+- [ ] Duplicate operations handled.
+- [ ] Backup and restore documented.
+
+### Admin
+
+- [ ] Initial Owner Admin verified.
+- [ ] Owner email configured correctly.
+- [ ] Additional admin creation works.
+- [ ] Maximum two active admins enforced.
+- [ ] Temporary password change works.
+- [ ] Owner-only operations protected.
+- [ ] Audit logs work.
+
+### Media
+
+- [ ] External video integration works where supported.
+- [ ] Device video upload works.
+- [ ] Image upload works.
+- [ ] Processing status is genuine.
+- [ ] Webhook verification works.
+- [ ] Upload retry works where supported.
+- [ ] No fake processing success.
+- [ ] No unwanted image blur or crop.
+
+### Analytics
+
+- [ ] Watch progress accurate within provider capabilities.
+- [ ] Qualified view threshold correct.
+- [ ] Seeking does not generate fake views.
+- [ ] Duplicate events handled.
+- [ ] Active platform time separate from watch time.
+- [ ] Monthly statistics accurate.
+- [ ] Personal records only appear once.
+
+### Security
+
+- [ ] Session security verified.
+- [ ] Admin protection verified.
+- [ ] Role escalation blocked.
+- [ ] User ownership enforced.
+- [ ] URL validation verified.
+- [ ] File uploads validated.
+- [ ] Database secrets protected.
+- [ ] Provider credentials protected.
+- [ ] Rate limiting enabled.
+- [ ] No known unresolved critical security issues.
+
+### Performance
+
+- [ ] Feed loading optimized.
+- [ ] Search optimized.
+- [ ] Database queries reviewed.
+- [ ] Upload performance checked.
+- [ ] Player responsiveness checked.
+- [ ] Mobile layout checked.
+- [ ] No major performance regressions.
+
+### Deployment
+
+- [ ] Production builds succeed.
+- [ ] Correct environment variables.
+- [ ] Database migration complete.
+- [ ] Health checks pass.
+- [ ] HTTPS configured.
+- [ ] Media integrations verified.
+- [ ] Backup and recovery documented.
+
+A checklist item must not be marked complete without evidence.
+
+---
+
+# 24. REQUIRED FINAL TEST REPORT
+
+Create a document titled:
+
+`PRODUCTION_READINESS_AND_TEST_REPORT.md`
+
+Include:
+
+1. Overall project status.
+2. Features actually implemented.
+3. Features awaiting credentials.
+4. Features not implemented.
+5. Unit test results.
+6. Integration test results.
+7. End-to-end test results.
+8. Database integrity results.
+9. Authentication test results.
+10. Admin permission results.
+11. Media upload test results.
+12. Image quality results.
+13. Playback results.
+14. Analytics accuracy results.
+15. Security audit findings.
+16. Dependency audit.
+17. Performance measurements.
+18. Responsive UI results.
+19. Accessibility results.
+20. Deployment readiness.
+21. Backup and recovery status.
+22. Known limitations.
+23. Remaining blockers.
+24. Final production recommendation.
+
+For every significant result, include:
+
+- Test name.
+- Test environment.
+- Expected result.
+- Actual result.
+- Pass or fail.
+- Relevant evidence.
+- Fix applied if needed.
+
+Do not fabricate benchmark numbers, security scan results, screenshots or successful test executions.
+
+If a provider account is unavailable, mark its live integration as awaiting credentials and explain exactly what still needs verification.
+
+---
+
+# 25. NON-NEGOTIABLE FINAL RULES
+
+1. No fake functionality.
+2. No fake analytics.
+3. No fake upload success.
+4. No fake playback events.
+5. No placeholder production authentication.
+6. No hardcoded admin passwords.
+7. No unauthorized administrator creation.
+8. No silent permission bypass.
+9. No missing database transactions for critical actions.
+10. No exposed API secrets.
+11. No unrestricted file uploads.
+12. No unsafe arbitrary URL fetching.
+13. No unauthorized video downloading.
+14. No fabricated performance benchmarks.
+15. No unverified provider capabilities.
+16. No breaking existing working features.
+17. No removal of approved requirements.
+18. No false completion claims.
+
+All errors must be documented and fixed where possible.
+
+All unresolved blockers must be clearly reported.
+
+---
+
+# 26. FINAL OBJECTIVE
+
+Prepare the complete Video Discovery Platform for a reliable, secure and controlled production launch.
+
+The finished system must have:
+
+- Functional frontend.
+- Functional backend.
+- Reliable Neon database.
+- Secure invitation-based access.
+- Secure two-administrator management.
+- Working external video integrations.
+- Working authorized device uploads.
+- Real image and video processing.
+- Correct playback tracking.
+- Accurate qualified views.
+- Private user statistics.
+- Functional search and trending.
+- Reliable background jobs.
+- Secure storage.
+- Verified authorization.
+- Optimized performance.
+- Responsive layouts.
+- Working production deployment.
+- Tested backup and recovery.
+
+Preserve the supplied logo and every approved visual identity decision.
+
+The platform must remain focused on private video discovery, sharing and watching.
+
+**Most important: Only declare the project production-ready when the actual application, real integrations, database, security and essential user journeys have been tested successfully.**
+
+If anything remains untested or dependent on unavailable credentials, state that honestly.
+
+Deliver a technically accurate, evidence-based final report rather than a marketing-style completion summary.
